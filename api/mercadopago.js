@@ -1,4 +1,4 @@
-const { MercadoPagoConfig, Payment } = require('mercadopago');
+const { MercadoPagoConfig, Payment, Preference } = require('mercadopago');
 const crypto = require('crypto');
 const { prisma } = require('../lib/db');
 const { verifyToken } = require('../lib/auth');
@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
   const { action } = req.query;
 
   try {
-    if (req.method === 'POST' && action === 'create-pix') {
+    if (req.method === 'POST' && action === 'create-checkout') {
       const decoded = verifyToken(req);
       if (!decoded) return res.status(401).json({ error: 'Faça login ou crie sua conta primeiro.' });
 
@@ -27,69 +27,72 @@ module.exports = async function handler(req, res) {
       await prisma.user.update({ where: { id: user.id }, data: { cpf: cleanCpf } });
 
       const amount = includeBump ? 44.80 : 24.90;
+      const title = includeBump ? 'InfluVerso · Mapa do Criador + Agenda das Marcas' : 'InfluVerso · Mapa do Criador (Acesso Vitalício)';
       const client = getMPClient();
-      const paymentApi = new Payment(client);
       const appUrl = process.env.APP_URL || `https://${req.headers.host}`;
       const nameParts = user.name.trim().split(' ');
 
-      const mpResponse = await paymentApi.create({
+      const dbPayment = await prisma.payment.create({
+        data: {
+          userId: user.id,
+          method: 'checkout-pro',
+          status: 'pending',
+          amount,
+          includeBump: Boolean(includeBump)
+        }
+      });
+
+      const preferenceApi = new Preference(client);
+      const prefResponse = await preferenceApi.create({
         body: {
-          transaction_amount: amount,
-          description: includeBump ? 'InfluVerso · Mapa do Criador + Agenda das Marcas' : 'InfluVerso · Mapa do Criador (Acesso Vitalício)',
-          payment_method_id: 'pix',
-          notification_url: `${appUrl}/api/mercadopago?action=webhook`,
-          external_reference: user.id,
-          metadata: { user_id: user.id, include_bump: Boolean(includeBump) },
+          items: [{ id: dbPayment.id, title, quantity: 1, unit_price: amount, currency_id: 'BRL' }],
           payer: {
             email: user.email,
             first_name: nameParts[0] || 'Criador',
             last_name: nameParts.slice(1).join(' ') || 'InfluVerso',
             identification: { type: 'CPF', number: cleanCpf }
-          }
+          },
+          external_reference: user.id,
+          notification_url: `${appUrl}/api/mercadopago?action=webhook`,
+          back_urls: {
+            success: `${appUrl}/#checkout?payment=pending&paymentId=${dbPayment.id}`,
+            pending: `${appUrl}/#checkout?payment=pending&paymentId=${dbPayment.id}`,
+            failure: `${appUrl}/#checkout?payment=failure&paymentId=${dbPayment.id}`
+          },
+          auto_return: 'approved',
+          metadata: { user_id: user.id, payment_id: dbPayment.id, include_bump: Boolean(includeBump) }
         }
       });
 
-      const txData = mpResponse.point_of_interaction?.transaction_data || {};
-      const dbPayment = await prisma.payment.create({
-        data: {
-          userId: user.id,
-          mpPaymentId: String(mpResponse.id),
-          method: 'pix',
-          status: mpResponse.status || 'pending',
-          amount,
-          includeBump: Boolean(includeBump),
-          pixQrCode: txData.qr_code || '',
-          pixQrBase64: txData.qr_code_base64 || ''
-        }
-      });
+      const isTestToken = process.env.MP_ACCESS_TOKEN.startsWith('TEST-');
+      const checkoutUrl = isTestToken && prefResponse.sandbox_init_point
+        ? prefResponse.sandbox_init_point
+        : prefResponse.init_point;
 
-      return res.status(200).json({
-        paymentId: dbPayment.id,
-        mpPaymentId: dbPayment.mpPaymentId,
-        amount,
-        qrCode: dbPayment.pixQrCode,
-        qrCodeBase64: dbPayment.pixQrBase64
-      });
+      return res.status(200).json({ paymentId: dbPayment.id, checkoutUrl });
     }
 
     if (req.method === 'GET' && action === 'status') {
       const decoded = verifyToken(req);
       if (!decoded) return res.status(401).json({ error: 'Não autenticado.' });
 
-      const { mpPaymentId } = req.query;
-      if (!mpPaymentId) return res.status(400).json({ error: 'mpPaymentId obrigatório.' });
+      const { mpPaymentId, paymentId } = req.query;
+      if (!mpPaymentId && !paymentId) return res.status(400).json({ error: 'paymentId obrigatório.' });
 
-      const dbPay = await prisma.payment.findUnique({ where: { mpPaymentId: String(mpPaymentId) } });
+      const dbPay = paymentId
+        ? await prisma.payment.findUnique({ where: { id: String(paymentId) } })
+        : await prisma.payment.findUnique({ where: { mpPaymentId: String(mpPaymentId) } });
       if (!dbPay || dbPay.userId !== decoded.userId) return res.status(404).json({ error: 'Pagamento não encontrado.' });
       if (dbPay.status === 'approved') return res.status(200).json({ status: 'approved', includeBump: dbPay.includeBump });
+      if (!dbPay.mpPaymentId) return res.status(200).json({ status: 'pending' });
 
       const client = getMPClient();
       const paymentApi = new Payment(client);
-      const mpInfo = await paymentApi.get({ id: String(mpPaymentId) });
+      const mpInfo = await paymentApi.get({ id: dbPay.mpPaymentId });
 
       if (mpInfo.status === 'approved') {
         await prisma.$transaction([
-          prisma.payment.update({ where: { id: dbPay.id }, data: { status: 'approved' } }),
+          prisma.payment.update({ where: { id: dbPay.id }, data: { status: 'approved', mpPaymentId: dbPay.mpPaymentId || String(mpInfo.id) } }),
           prisma.user.update({ where: { id: dbPay.userId }, data: { hasAccess: true, hasBumpAgenda: dbPay.includeBump ? true : undefined } })
         ]);
         return res.status(200).json({ status: 'approved', includeBump: dbPay.includeBump });
@@ -120,10 +123,19 @@ module.exports = async function handler(req, res) {
         const mpInfo = await paymentApi.get({ id: String(dataId) });
 
         if (mpInfo.status === 'approved') {
-          const dbPay = await prisma.payment.findUnique({ where: { mpPaymentId: String(dataId) } });
+          let dbPay = await prisma.payment.findUnique({ where: { mpPaymentId: String(dataId) } });
+          if (!dbPay && mpInfo.metadata?.payment_id) {
+            dbPay = await prisma.payment.findUnique({ where: { id: String(mpInfo.metadata.payment_id) } });
+          }
+          if (!dbPay && mpInfo.external_reference) {
+            dbPay = await prisma.payment.findFirst({
+              where: { userId: String(mpInfo.external_reference), status: 'pending', method: 'checkout-pro' },
+              orderBy: { createdAt: 'desc' }
+            });
+          }
           if (dbPay && dbPay.status !== 'approved') {
             await prisma.$transaction([
-              prisma.payment.update({ where: { id: dbPay.id }, data: { status: 'approved' } }),
+              prisma.payment.update({ where: { id: dbPay.id }, data: { status: 'approved', mpPaymentId: String(dataId) } }),
               prisma.user.update({ where: { id: dbPay.userId }, data: { hasAccess: true, hasBumpAgenda: dbPay.includeBump ? true : undefined } })
             ]);
           }

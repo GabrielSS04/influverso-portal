@@ -73,11 +73,14 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === 'GET' && action === 'status') {
+      const decoded = verifyToken(req);
+      if (!decoded) return res.status(401).json({ error: 'Não autenticado.' });
+
       const { mpPaymentId } = req.query;
       if (!mpPaymentId) return res.status(400).json({ error: 'mpPaymentId obrigatório.' });
 
       const dbPay = await prisma.payment.findUnique({ where: { mpPaymentId: String(mpPaymentId) } });
-      if (!dbPay) return res.status(404).json({ error: 'Pagamento não encontrado.' });
+      if (!dbPay || dbPay.userId !== decoded.userId) return res.status(404).json({ error: 'Pagamento não encontrado.' });
       if (dbPay.status === 'approved') return res.status(200).json({ status: 'approved', includeBump: dbPay.includeBump });
 
       const client = getMPClient();
@@ -97,7 +100,8 @@ module.exports = async function handler(req, res) {
 
     if (req.method === 'POST' && action === 'webhook') {
       const topic = req.query.topic || req.body?.type;
-      const dataId = req.query['data.id'] || req.body?.data?.id;
+      const dataId = req.query['data.id'] || req.query.id || req.body?.data?.id;
+      const bodyAction = typeof req.body?.action === 'string' ? req.body.action : '';
 
       if (process.env.MP_WEBHOOK_SECRET && req.headers['x-signature']) {
         const xSignature = req.headers['x-signature'];
@@ -110,7 +114,7 @@ module.exports = async function handler(req, res) {
         }
       }
 
-      if ((topic === 'payment' || req.body?.action?.startsWith('payment.')) && dataId) {
+      if ((topic === 'payment' || bodyAction.startsWith('payment.')) && dataId) {
         const client = getMPClient();
         const paymentApi = new Payment(client);
         const mpInfo = await paymentApi.get({ id: String(dataId) });

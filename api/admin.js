@@ -2,7 +2,7 @@ const { prisma } = require('../lib/db');
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
-  const adminKey = req.headers['x-admin-secret'] || req.query.secret;
+  const adminKey = req.headers['x-admin-secret'];
   if (!process.env.ADMIN_SECRET || adminKey !== process.env.ADMIN_SECRET) {
     return res.status(401).json({ error: 'Acesso administrativo não autorizado.' });
   }

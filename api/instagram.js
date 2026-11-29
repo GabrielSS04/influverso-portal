@@ -1,5 +1,5 @@
 const { prisma } = require('../lib/db');
-const { verifyToken } = require('../lib/auth');
+const { verifyToken, signState, verifyState } = require('../lib/auth');
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -16,14 +16,16 @@ module.exports = async function handler(req, res) {
       if (!appId) return res.status(500).json({ error: 'META_APP_ID não configurado.' });
 
       const scopes = ['instagram_business_basic', 'instagram_business_manage_insights'].join(',');
-      const authUrl = `https://www.instagram.com/oauth/authorize?enable_fb_login=0&force_authentication=1&client_id=${encodeURIComponent(appId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scopes)}&state=${encodeURIComponent(decoded.userId)}`;
+      const authUrl = `https://www.instagram.com/oauth/authorize?enable_fb_login=0&force_authentication=1&client_id=${encodeURIComponent(appId)}&redirect_uri=${encodeURIComponent(redirectUri)}&response_type=code&scope=${encodeURIComponent(scopes)}&state=${encodeURIComponent(signState({ userId: decoded.userId }))}`;
 
       return res.status(200).json({ url: authUrl });
     }
 
     if (req.method === 'GET' && action === 'callback') {
-      const { code, state: userId, error_description } = req.query;
+      const { code, state, error_description } = req.query;
       const appUrl = process.env.APP_URL || `https://${req.headers.host}`;
+      const stateData = verifyState(state);
+      const userId = stateData && stateData.userId;
       if (error_description || !code || !userId) return res.redirect(`${appUrl}/#ferramenta-insta?ig_error=1`);
 
       const redirectUri = process.env.INSTAGRAM_REDIRECT_URI || `${appUrl}/api/instagram?action=callback`;
@@ -43,8 +45,9 @@ module.exports = async function handler(req, res) {
       const accessToken = longData.access_token || tokenData.access_token;
       const expiresIn = longData.expires_in || 5184000;
 
-      const profileRes = await fetch(`https://graph.instagram.com/v21.0/me?fields=user_id,username,name,biography,followers_count,follows_count,media_count&access_token=${accessToken}`);
+      const profileRes = await fetch(`https://graph.instagram.com/v21.0/me?fields=id,username,name,biography,followers_count,follows_count,media_count&access_token=${accessToken}`);
       const profile = await profileRes.json();
+      if (profile.error) return res.redirect(`${appUrl}/#ferramenta-insta?ig_error=profile`);
 
       const mediaRes = await fetch(`https://graph.instagram.com/v21.0/me/media?fields=id,media_type,like_count,comments_count,timestamp&limit=12&access_token=${accessToken}`);
       const mediaJson = await mediaRes.json();
@@ -79,7 +82,7 @@ module.exports = async function handler(req, res) {
         where: { id: String(userId) },
         data: {
           igConnected: true,
-          igUserId: String(profile.user_id || tokenData.user_id || ''),
+          igUserId: String(profile.id || tokenData.user_id || ''),
           igUsername: profile.username || '',
           igAccessToken: accessToken,
           igTokenExpiresAt: new Date(Date.now() + expiresIn * 1000),

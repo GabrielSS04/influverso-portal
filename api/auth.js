@@ -1,6 +1,27 @@
 const bcrypt = require('bcryptjs');
+const crypto = require('crypto');
 const { prisma } = require('../lib/db');
 const { signToken, verifyToken } = require('../lib/auth');
+
+const rateLimits = new Map();
+function isRateLimited(key, max) {
+  const now = Date.now();
+  const rec = rateLimits.get(key);
+  if (!rec || now - rec.startedAt > 15 * 60 * 1000) {
+    rateLimits.set(key, { startedAt: now, count: 1 });
+    return false;
+  }
+  if (rec.count >= max) return true;
+  rec.count += 1;
+  return false;
+}
+
+function codeMatches(expected, provided) {
+  const a = String(expected || '');
+  const b = String(provided || '');
+  if (a.length !== b.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+}
 
 async function sendVerificationEmail(email, name, code) {
   if (!process.env.RESEND_API_KEY) {
@@ -40,7 +61,7 @@ module.exports = async function handler(req, res) {
       const codeExpiresAt = new Date(Date.now() + 30 * 60 * 1000);
 
       const user = existing
-        ? await prisma.user.update({ where: { email: cleanEmail }, data: { name: cleanName, passwordHash, verificationCode: code, codeExpiresAt } })
+        ? await prisma.user.update({ where: { email: cleanEmail }, data: { name: cleanName, passwordHash, verificationCode: code, codeExpiresAt, emailVerified: false } })
         : await prisma.user.create({ data: { name: cleanName, email: cleanEmail, passwordHash, verificationCode: code, codeExpiresAt } });
 
       const mailRes = await sendVerificationEmail(cleanEmail, cleanName.split(' ')[0], code);
@@ -56,11 +77,18 @@ module.exports = async function handler(req, res) {
     if (req.method === 'POST' && action === 'verify') {
       const { email, code } = req.body || {};
       const cleanEmail = String(email || '').trim().toLowerCase();
+      const decoded = verifyToken(req);
+      if (!decoded || decoded.email !== cleanEmail) return res.status(401).json({ error: 'Não autenticado.' });
+
+      const rateKey = 'verify:' + cleanEmail;
+      if (isRateLimited(rateKey, 10)) return res.status(429).json({ error: 'Muitas tentativas. Tente novamente em alguns minutos.' });
+
       const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
       if (!user) return res.status(404).json({ error: 'Conta não encontrada.' });
-      if (user.verificationCode !== String(code || '').trim()) return res.status(400).json({ error: 'Código incorreto.' });
+      if (!codeMatches(user.verificationCode, String(code || '').trim())) return res.status(400).json({ error: 'Código incorreto.' });
       if (user.codeExpiresAt && new Date() > user.codeExpiresAt) return res.status(400).json({ error: 'Código expirado.' });
 
+      rateLimits.delete(rateKey);
       await prisma.user.update({ where: { id: user.id }, data: { emailVerified: true, verificationCode: null, codeExpiresAt: null } });
       return res.status(200).json({ ok: true });
     }
@@ -68,6 +96,10 @@ module.exports = async function handler(req, res) {
     if (req.method === 'POST' && action === 'resend') {
       const { email } = req.body || {};
       const cleanEmail = String(email || '').trim().toLowerCase();
+      const decoded = verifyToken(req);
+      if (!decoded || decoded.email !== cleanEmail) return res.status(401).json({ error: 'Não autenticado.' });
+      if (isRateLimited('resend:' + cleanEmail, 5)) return res.status(429).json({ error: 'Muitos reenvios. Tente novamente em alguns minutos.' });
+
       const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
       if (!user) return res.status(404).json({ error: 'Conta não encontrada.' });
 

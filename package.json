@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "Portal InfluVerso - Mapa do Criador",
+  "engines": { "node": ">=20" },
   "scripts": {
     "postinstall": "prisma generate",
     "dev": "vercel dev",

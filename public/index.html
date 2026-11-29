@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InfluVerso · Mapa do Criador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8FB;--surf:#fff;--ink:#1B0B2E;--mut:#6B5A7E;--line:#EBDDF3;--glass:rgba(255,248,251,.85);--pri:#7B3FF2;--pink:#FF3D8B;--lime:#D7FF4A;--grad:linear-gradient(135deg,#7B3FF2,#FF3D8B 62%,#FF9F6E);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12081F;--surf:#1E1233;--ink:#FAF3FF;--mut:#BBA8D0;--line:#3A2757;--glass:rgba(18,8,31,.85)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12081F;--surf:#1E1233;--ink:#FAF3FF;--mut:#BBA8D0;--line:#3A2757;--glass:rgba(18,8,31,.85)}
+html{scroll-padding-top:70px;scroll-behavior:smooth}*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque','Plus Jakarta Sans',sans-serif;line-height:1.05;margin:0 0 .5em;letter-spacing:-.025em;font-weight:800}
+h1{font-size:clamp(2.3rem,5.2vw,3.8rem)}h2{font-size:clamp(1.7rem,4vw,2.6rem)}h3{font-size:1.2rem}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:68px}
+.logo{font:800 1.25rem 'Bricolage Grotesque',sans-serif;text-decoration:none;margin-right:auto;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav a{font-size:.95rem;text-decoration:none;color:var(--mut);margin-right:14px;font-weight:600}
+.btn{display:inline-block;border:0;border-radius:99px;padding:14px 26px;font:700 1rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;text-decoration:none;background:var(--grad);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.lime{background:var(--lime);color:#1B0B2E}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}.btn.sm{padding:9px 16px;font-size:.88rem}.btn[disabled]{opacity:.6;cursor:not-allowed}
+.view{display:none;padding:40px 0 110px}.view.on{display:block}
+.hero{background:var(--grad);color:#fff;border-radius:32px;padding:clamp(28px,6vw,72px);display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;overflow:hidden}
+.hero .sub{font-size:1.15rem;opacity:.95}.chip{display:inline-block;background:rgba(255,255,255,.22);border-radius:99px;padding:5px 14px;font-size:.85rem;font-weight:700;margin-bottom:14px}
+.phone{width:240px;margin:auto;background:#12081F;border-radius:36px;padding:9px;transform:rotate(4deg);box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative}
+.scr{background:var(--surf);color:var(--ink);border-radius:28px;padding:14px}
+.sts{display:flex;gap:8px;margin-bottom:12px}.ring{width:42px;height:42px;border-radius:50%;padding:3px;background:conic-gradient(#FF3D8B,#FFB27A,#7B3FF2,#FF3D8B)}.ring span{width:100%;height:100%;border-radius:50%;background:var(--surf);display:grid;place-items:center;font-size:1.1rem}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.feed i{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:1.5rem}
+.stk{position:absolute;background:var(--lime);color:#1B0B2E;font-weight:700;font-size:.78rem;padding:7px 12px;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+section.s{margin-top:clamp(72px,10vw,120px)}.sub2{color:var(--mut)}
+.two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.box{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:28px}
+.grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.cover{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px 16px;color:#fff;font-size:3rem}.cover b{font:700 .78rem 'Plus Jakarta Sans';background:rgba(0,0,0,.28);border-radius:99px;padding:4px 12px}
+.card .in{padding:22px 22px 26px;display:flex;flex-direction:column;gap:12px;flex:1}.card .in p{font-size:.92rem;color:var(--mut);margin:0}.card .btn{margin-top:auto;text-align:center}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .4s}.tag{font-size:.82rem;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mut);font-size:.9rem}
+label{display:block;font-weight:600;font-size:.9rem;margin:16px 0 6px}
+input,select{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit}
+.pix{display:none;text-align:center;margin-top:18px}.qr-img{width:200px;height:200px;margin:12px auto;border-radius:16px;border:6px solid #fff;background:#fff;display:block}
+.mod{display:grid;grid-template-columns:minmax(220px,260px) 1fr;gap:32px;align-items:start}.steps{display:flex;flex-direction:column;gap:10px}
+.steps button{text-align:left;background:var(--surf);border:2px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:16px;font:600 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.steps button[aria-current=true]{border-color:var(--pink);background:var(--bg)}
+.script{background:var(--bg);border:2px dashed var(--pri);border-radius:16px;padding:14px;margin:8px 0;white-space:pre-wrap;font-size:.94rem;word-break:break-word}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:500;font-size:1rem}.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--pink);flex:none}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.tool{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:26px;margin:28px 0}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 18px}
+.kitc{background:var(--grad);color:#fff;border-radius:22px;padding:28px;margin:16px 0}.kitc h3{font-size:1.6rem;margin:0}.kitc div{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-weight:700}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px;margin:16px 0}.res div{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.res b{display:block;font:800 1.5rem 'Bricolage Grotesque',sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}.row span{flex:1;font-weight:600}.row select{width:auto;padding:6px 8px}.row small{color:var(--mut);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}
+.kpis{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:28px}.kpis b{display:block;font:800 1.7rem 'Bricolage Grotesque',sans-serif}
+.note{background:var(--lime);color:#1B0B2E;border-radius:14px;padding:10px 16px;font-size:.88rem;margin-bottom:20px;font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+@media(max-width:820px){.mod{grid-template-columns:1fr}nav{display:none}.phone{transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+body{overflow-x:clip}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);z-index:20}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgba(255,61,139,.2),rgba(123,63,242,.12) 40%,transparent 68%);pointer-events:none;z-index:1}
+.hero{position:relative}.hero>*{position:relative}.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(520px circle at var(--hx,72%) var(--hy,28%),rgba(255,255,255,.38),transparent 62%);pointer-events:none}
+.phone{transform:perspective(900px) rotateY(calc(var(--px,0)*-9deg)) rotateX(calc(var(--py,0)*7deg)) rotate(4deg);transition:transform .2s;box-shadow:0 30px 60px rgba(0,0,0,.35),0 0 70px rgba(215,255,74,.28)}
+.stk{transform:translate(calc(var(--px,0)*-24px),calc(var(--py,0)*-24px));transition:transform .2s}
+@keyframes mq{to{transform:translateX(-50%)}}@keyframes blink{50%{opacity:.35}}
+.card,[data-tilt]{position:relative;transition:transform .2s ease,box-shadow .25s}
+.card::before,[data-tilt]::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.4),transparent 62%);opacity:0;transition:opacity .25s;pointer-events:none;z-index:2}
+.card:hover::before,[data-tilt]:hover::before{opacity:1}.card:hover,[data-tilt]:hover{box-shadow:0 22px 50px rgba(123,63,242,.3),0 0 0 2px rgba(255,61,139,.55)}
+.mq{overflow:hidden;margin-top:32px;border-block:1px solid var(--line);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq div{display:flex;width:max-content;animation:mq 30s linear infinite}.mq:hover div{animation-play-state:paused}
+.mq span{font:800 1.3rem 'Bricolage Grotesque',sans-serif;display:flex;align-items:center;gap:36px;padding-right:36px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime),0 0 22px var(--pink);animation:blink 2s infinite}
+.panel{background:#12081F;color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);box-shadow:0 0 0 1px rgba(215,255,74,.35),0 24px 60px rgba(123,63,242,.3)}.panel label{color:#D7FF4A;font-size:1rem;margin-top:0}.panel p{opacity:.8}
+input[type=range]{padding:0;border:0;background:transparent;accent-color:#D7FF4A;height:32px;margin:6px 0 24px}
+.leds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:16px}.leds div{background:rgba(255,255,255,.06);border:1px solid rgba(215,255,74,.35);border-radius:18px;padding:16px 18px}.leds span{display:block;opacity:.75;font-size:.9rem}.leds b{display:block}
+.ln{font:800 clamp(1.7rem,4vw,2.4rem) 'Bricolage Grotesque',sans-serif;color:#D7FF4A;text-shadow:0 0 10px rgba(215,255,74,.85),0 0 28px rgba(215,255,74,.5)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:820px){.phone,.stk{transform:none}}
+@media (prefers-reduced-motion:reduce){.mq div,.dot{animation:none}.js .rv{opacity:1;transform:none}#glow{display:none}}
+.tg{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.tc{display:flex;gap:14px;align-items:flex-start;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:18px}
+.tc .ic{font-size:1.7rem;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--bg);flex:none}
+.tc h3{font-size:1.05rem;margin:0 0 2px}.tc p{margin:0 0 6px;font-size:.9rem;color:var(--mut)}.tc small{font-weight:700;color:var(--mut);font-size:.78rem}
+.pl{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:.78rem;font-weight:600;margin:0 4px 4px 0}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));background:var(--surf);border:1px solid var(--line);border-radius:32px;overflow:hidden;box-shadow:0 30px 70px rgba(123,63,242,.2)}
+.plan-l{background:#12081F;color:#fff;padding:clamp(28px,5vw,52px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}.plan-l p{margin:0;opacity:.85}.plan-l small{opacity:.7}
+.plan-l .chip{margin:0;background:rgba(215,255,74,.15);color:#D7FF4A}
+.pv{font:800 clamp(3rem,8vw,4.4rem)/1 'Bricolage Grotesque',sans-serif;color:#D7FF4A;text-shadow:0 0 24px rgba(215,255,74,.35)}
+.plan-r{list-style:none;margin:0;padding:clamp(28px,5vw,52px);display:grid;gap:14px;align-content:center}.plan-r li{display:flex;gap:12px;font-weight:600}
+.plan-r li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);color:#12081F;display:grid;place-items:center;font-size:.85rem;font-weight:800}
+.faq{display:grid;gap:12px 20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start}
+.faq details{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px 20px;transition:border-color .2s}.faq details[open]{border-color:var(--pink)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:12px}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-weight:800;color:var(--pink)}.faq details[open] summary::after{content:"–"}.faq p{margin:10px 0 0;color:var(--mut)}
+.cs{display:none}.cs.on{display:block}
+.stp{display:flex;gap:8px;list-style:none;padding:0;margin:0 0 20px;counter-reset:s}
+.stp li{flex:1;text-align:center;padding:8px;border-radius:99px;background:var(--surf);border:2px solid var(--line);font-weight:700;font-size:.85rem;counter-increment:s}
+.stp li::before{content:counter(s) ". "}.stp li.on{background:var(--grad);color:#fff;border-color:transparent}.stp li.ok{border-color:var(--pri)}
+.bump{border:2px dashed var(--pink);border-radius:16px;padding:14px 16px;margin:18px 0}.bump .chk{margin:0;font-weight:400}.bump .chk b{font-weight:700}
+#side,#ov,.hb{display:none}
+.hb{background:none;border:2px solid var(--line);border-radius:12px;width:42px;height:42px;font-size:1.2rem;color:var(--ink);cursor:pointer}
+body.portal #side{display:block;position:fixed;left:0;top:calc(68px + env(safe-area-inset-top,0px));bottom:0;width:268px;overflow-y:auto;padding:16px 14px 40px;background:var(--surf);border-right:1px solid var(--line);z-index:4}
+body.portal main.wrap{margin-left:268px;max-width:none;padding:0 clamp(18px,4vw,48px)}
+body.portal footer{margin-left:268px}body.portal .view{max-width:1040px}
+.si{display:flex;gap:10px;align-items:center;text-decoration:none;padding:10px 12px;border-radius:14px;font-weight:600;font-size:.92rem;line-height:1.25;margin-bottom:4px;color:var(--ink);transition:background .15s}
+.si span{font-size:1.2rem;width:28px;text-align:center;flex:none}.si div{flex:1}.si small{display:block;color:var(--mut);font-weight:500;font-size:.75rem}.si em{font-style:normal;font-size:.75rem;font-weight:700;color:var(--mut)}
+.si:hover{background:var(--bg)}.si.on{background:var(--grad);color:#fff}.si.on small,.si.on em{color:#fff;opacity:.9}
+.sh{margin:20px 12px 6px;font:800 .85rem 'Bricolage Grotesque',sans-serif;color:var(--mut)}
+@media(max-width:900px){body.portal main.wrap,body.portal footer{margin-left:0}body.portal main.wrap{padding:0 clamp(18px,4vw,48px)}body.portal .hb{display:block}
+body.portal #side{transform:translateX(-100%);transition:transform .25s;width:min(300px,86vw)}body.open #side{transform:none;box-shadow:0 0 40px rgba(0,0,0,.35)}
+body.open #ov{display:block;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:3}}
+.lp{margin-right:auto;font-size:.8rem;font-weight:700;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}.logo{margin-right:0}
+@media(max-width:560px){.lp{display:none}.logo{margin-right:auto}}
+.mh{color:#fff;border-radius:28px;padding:clamp(20px,4vw,32px);display:flex;gap:20px;align-items:center;margin-bottom:24px}.mh .me{font-size:3.4rem}.mh h2{margin:2px 0 6px}.mh p{margin:0 0 12px;opacity:.95}.mh .bar{background:rgba(255,255,255,.3)}.mh .bar i{background:#fff}
+@media(max-width:600px){.mh{flex-direction:column;align-items:flex-start}}
+.steps button small{display:block;color:var(--mut);font-weight:500;margin-top:2px}
+.tipb{background:rgba(215,255,74,.28);border-left:4px solid var(--lime);border-radius:12px;padding:12px 16px;margin:14px 0}
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0}.exg div{border-radius:14px;padding:12px 14px;font-size:.95rem}.exg b{display:block;font-size:.8rem;margin-bottom:4px}
+.exg .no{background:rgba(255,61,139,.12);border:1px solid rgba(255,61,139,.45)}.exg .yes{background:rgba(30,160,100,.12);border:1px solid rgba(30,160,100,.5)}
+.qz{background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:18px 0}.qq{display:block;margin-bottom:10px}
+.qo{display:block;width:100%;text-align:left;background:var(--surf);border:2px solid var(--line);color:var(--ink);border-radius:12px;padding:10px 14px;margin:6px 0;font:600 .95rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}.qo:hover{border-color:var(--pri)}
+.qo.ok{border-color:#1EA064;background:rgba(30,160,100,.15)}.qo.bad{border-color:var(--pink);background:rgba(255,61,139,.12)}
+textarea{width:100%;min-height:96px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.stt{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-bottom:22px}.ln2{display:block;font:800 2.2rem 'Bricolage Grotesque',sans-serif;line-height:1.1;margin:4px 0 8px}
+.bd{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.bd span{display:grid;place-items:center;gap:2px;width:92px;padding:10px 4px;border-radius:16px;background:var(--bg);font-size:1.7rem;filter:grayscale(1);opacity:.45}.bd span.on{filter:none;opacity:1;border:2px solid var(--lime)}.bd small{font-size:.68rem;font-weight:600;text-align:center;color:var(--ink)}
+.cf{position:fixed;top:-30px;z-index:30;font-style:normal;font-size:1.6rem;animation:fall 2s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.cf{display:none}}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div><div id="prog"></div>
+<header class="top"><div class="wrap"><button class="hb" id="hb" aria-label="Abrir menu" aria-expanded="false">☰</button><a class="logo" href="#home">InfluVerso</a><span class="lp">Mapa do Criador</span>
+<nav><a href="#home" data-s="modulos">Módulos</a><a href="#home" data-s="oferta">Oferta</a><a href="#home" data-s="duvidas">Dúvidas</a></nav>
+<a class="btn ghost sm" id="nav-auth" href="#entrar">Área do aluno</a></div></header>
+<aside id="side" aria-label="Menu do portal"></aside><div id="ov"></div>
+<main class="wrap">
+
+<div class="view" id="v-home">
+<div class="hero"><div><span class="chip">✨ InfluVerso · Mapa do Criador</span>
+<h1>Seu perfil já tem cara de marca. Agora ele precisa render.</h1>
+<p class="sub">Um portal com ferramentas prontas: calculadora de preço, gerador de mídia kit, scripts para marcas, CRM de parcerias e calendário de 30 dias. Tudo dentro do site.</p>
+<a class="btn lime" href="#checkout">Quero acesso imediato</a></div>
+<div style="position:relative"><div class="phone"><div class="scr"><div class="sts"><div class="ring"><span>🧑‍🎤</span></div><div class="ring"><span>💄</span></div><div class="ring"><span>🏋️</span></div><div class="ring"><span>🍳</span></div></div>
+<div class="feed"><i style="background:linear-gradient(135deg,#FF9F6E,#FF3D8B)">🎬</i><i style="background:linear-gradient(135deg,#7B3FF2,#4DA3FF)">📸</i><i style="background:linear-gradient(135deg,#D7FF4A,#4DD6A0)">✨</i><i style="background:linear-gradient(135deg,#FF3D8B,#7B3FF2)">🛍️</i><i style="background:linear-gradient(135deg,#FFB27A,#D7FF4A)">💸</i><i style="background:linear-gradient(135deg,#4DA3FF,#FF3D8B)">🔥</i></div></div>
+<span class="stk" style="top:30px;left:-34px">Proposta enviada ✅</span><span class="stk" style="bottom:50px;right:-30px">Campanha paga 💸</span></div></div></div>
+
+<div class="mq" aria-hidden="true"><div></div></div>
+<section class="s"><div class="two"><div class="box"><h3>Ainda não comecei 🌱</h3><p class="sub2">Comece pelo Módulo 0: nicho, bio e primeiros posts.</p></div>
+<div class="box"><h3>Já posto e quero ganhar com marcas 🚀</h3><p class="sub2">Siga dos Módulos 1 a 5: mídia kit, preço, prospecção, campanhas e relatório.</p></div></div></section>
+
+<section class="s rv"><div class="panel"><h2>Teste: quanto você poderia cobrar?</h2><p>Arraste e veja uma estimativa para Reels e Stories. Na calculadora completa você ajusta engajamento e horas.</p><label for="sl">Seguidores: <b id="slv">5.000</b></label><input type="range" id="sl" min="500" max="100000" step="500" value="5000"><div class="leds"><div><span>1 Reels</span><b class="ln" id="d1"></b></div><div><span>3 Stories</span><b class="ln" id="d2"></b></div><div><span>Combo Reels + Stories</span><b class="ln" id="d3"></b></div></div></div></section>
+<section class="s" id="modulos"><h2>6 módulos para seguir passo a passo</h2><p class="sub2">Cada módulo tem etapas curtas, checklist que salva seu progresso e ferramentas para usar na hora.</p><div class="grid" id="vit" style="margin-top:26px"></div>
+<h2 style="margin-top:80px">Caixa com 13 ferramentas</h2><p class="sub2">Algumas ficam dentro dos módulos. Outras você abre quando quiser, sem seguir ordem.</p><div class="tg" id="ltools" style="margin-top:26px"></div></section>
+
+<section class="s rv"><h2>Como funciona o Mapa</h2><div class="two" style="margin-top:24px"><div class="box" data-tilt><h3>🧭 Você se posiciona</h3><p class="sub2">Nicho, bio e mídia kit prontos com as ferramentas, sem travar na página em branco.</p></div><div class="box" data-tilt><h3>💸 Você sabe quanto cobrar</h3><p class="sub2">Calculadora de preço e de permuta para negociar sem se desvalorizar.</p></div><div class="box" data-tilt><h3>🤝 Você fecha e entrega</h3><p class="sub2">Scripts, proposta, CRM e relatório para transformar um contato em parceria recorrente.</p></div></div></section>
+<section class="s rv" id="oferta"><div class="plan"><div class="plan-l"><span class="chip">Acesso completo</span><div class="pv">R$ 24,90</div><p>Pagamento único, sem mensalidade. Pix ou cartão.</p><a class="btn lime" href="#checkout">Quero acesso imediato</a><small>Garantia de 7 dias: se não fizer sentido para você, devolvemos o valor.</small></div>
+<ul class="plan-r"><li>6 módulos com etapas e checklists que salvam seu progresso</li><li>13 ferramentas: preço, permuta, proposta, mídia kit, CRM e mais</li><li>Scripts prontos para copiar e colar</li><li>Acesso imediato pelo celular ou computador</li><li>Atualizações futuras incluídas</li><li>Sem aplicativo para instalar</li></ul></div></section>
+
+<section class="s" id="duvidas"><h2>Dúvidas frequentes</h2><p class="sub2">Não encontrou a sua? Fale com o suporte pelo rodapé do site.</p><div class="faq" style="margin-top:26px"><details><summary>O que é o InfluVerso?</summary><p>O InfluVerso é a plataforma de ferramentas para criadores. O Mapa do Criador é o programa que você compra, e ele libera todos os módulos e ferramentas da plataforma.</p></details><details><summary>O InfluVerso acessa o meu Instagram?</summary><p>Só se você conectar pela API oficial do Instagram (conta profissional/criador), sem pedir sua senha. Você também pode preencher manualmente se preferir.</p></details><details><summary>Preciso baixar algum aplicativo?</summary><p>Não. Tudo funciona no navegador do celular ou do computador. Se quiser, dá para adicionar o site à tela inicial do celular.</p></details><details><summary>Quando recebo o acesso?</summary><p>Na hora. Assim que o pagamento Pix é confirmado pelo Mercado Pago, seu acesso vitalício libera automaticamente no próprio site.</p></details><details><summary>Funciona com poucos seguidores?</summary><p>Sim. As ferramentas se ajustam ao seu tamanho atual, e o Módulo 1 mostra como montar um mídia kit convincente mesmo começando pequeno.</p></details><details><summary>É mensalidade?</summary><p>Não. O pagamento é único, e as atualizações futuras estão incluídas.</p></details></div></section>
+</div>
+
+<div class="view" id="v-checkout">
+<div style="max-width:560px;margin:0 auto"><h2>Criar sua conta</h2>
+<ol class="stp" id="stp"><li>Conta</li><li>E-mail</li><li>Pagamento</li></ol>
+<div class="box">
+<div class="cs" id="c1">
+<label for="n">Nome completo</label><input type="text" id="n" autocomplete="name">
+<label for="e">E-mail</label><input type="email" id="e" autocomplete="email">
+<label for="pw">Senha (mínimo de 8 caracteres)</label><input type="password" id="pw" autocomplete="new-password">
+<label for="pw2">Confirmar senha</label><input type="password" id="pw2" autocomplete="new-password">
+<button class="btn lime" id="b1" style="width:100%;margin-top:18px">Criar conta e continuar</button></div>
+<div class="cs" id="c2"><p>Enviamos um código de 6 dígitos para <b id="em"></b>. Digite abaixo para confirmar seu e-mail.</p>
+<div class="note" id="demo" style="display:none"></div>
+<label for="cd">Código de confirmação</label><input type="text" id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+<div class="acts"><button class="btn lime" id="b2">Confirmar e-mail</button><button class="btn ghost sm" id="rs">Reenviar código</button></div></div>
+<div class="cs" id="c3"><p><b>E-mail confirmado.</b> Gere o Pix pelo Mercado Pago abaixo. Assim que pagar, seu acesso abre na hora.</p>
+<label for="c">CPF (obrigatório para Pix Mercado Pago)</label><input type="text" id="c" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
+<div class="bump"><label class="chk"><input type="checkbox" id="bump"><span><b>Adicionar a Agenda das Marcas por + R$ 19,90</b><br>Calendário do ano com as datas em que as marcas mais investem, o melhor momento de abordar cada tipo de marca e ideias de campanha para cada data.</span></label></div>
+<p style="margin:12px 0"><b>Total: <span id="tot">R$ 24,90</span></b></p>
+<button class="btn lime" id="gen" style="width:100%">Gerar Pix no Mercado Pago</button>
+<div class="pix" id="pix">
+  <img id="qr-img" class="qr-img" alt="QR Code Pix Mercado Pago" style="display:none">
+  <p style="margin:8px auto">Escaneie o QR Code ou copie o código Pix abaixo. A liberação é automática:</p>
+  <div class="script" id="pix-code" style="font-size:.8rem;max-height:84px;overflow:auto"></div>
+  <div class="acts" style="justify-content:center">
+    <button class="btn ghost sm" id="cp">Copiar código Pix</button>
+    <button class="btn sm" id="check-pay">Já paguei · Verificar agora</button>
+  </div>
+</div></div>
+<p class="tag" id="err" role="alert" style="color:#D3123F;margin-top:12px"></p></div>
+<p class="tag" style="text-align:center;margin-top:16px">Já tem conta? <a href="#entrar">Entrar</a></p></div></div>
+
+<div class="view" id="v-entrar"><div style="max-width:460px;margin:0 auto"><h2>Entrar na área do aluno</h2><div class="box">
+<label for="le">E-mail</label><input type="email" id="le" autocomplete="username">
+<label for="lp">Senha</label><input type="password" id="lp" autocomplete="current-password">
+<button class="btn lime" id="lb" style="width:100%;margin-top:18px">Entrar</button>
+<p class="tag" id="lerr" role="alert" style="color:#D3123F;margin-top:10px"></p>
+<p class="tag">Ainda não tem conta? <a href="#checkout">Criar conta e comprar</a></p></div></div></div>
+
+<div class="view" id="v-app"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px"><h2 id="hi" style="margin:0">Olá</h2><button class="btn ghost sm" id="logout-btn">Sair da conta</button></div><div id="stats"></div>
+<div class="box" style="margin-bottom:22px"><b>Progresso geral: <span id="pg">0%</span></b><div class="bar" style="margin-top:8px"><i id="pgb"></i></div></div>
+<div class="box" style="margin-bottom:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 4px">🧰 Caixa de ferramentas</h3><p class="sub2" style="margin:0">Diagnóstico oficial do Instagram, Radar de marcas, ganchos, permuta e proposta. Use quando quiser.</p></div><a class="btn lime" href="#ferramentas">Abrir ferramentas</a></div>
+<div class="grid" id="grid"></div></div>
+<div class="view" id="v-mod"></div>
+<div class="view" id="v-ferramentas"></div>
+
+<div class="view" id="v-admin"><h2>Painel administrativo</h2>
+<div class="box" style="max-width:460px;margin-bottom:24px" id="adm-auth">
+  <label for="adm-sec">Chave de Administrador (ADMIN_SECRET)</label>
+  <input type="password" id="adm-sec" placeholder="Digite a chave do .env">
+  <button class="btn lime sm" id="adm-load" style="margin-top:12px">Carregar métricas reais</button>
+</div>
+<div id="adm-body" style="display:none">
+  <div class="kpis"><div class="box"><span class="tag">Faturamento (30 dias)</span><b id="k-rev">R$ 0</b></div><div class="box"><span class="tag">Vendas aprovadas</span><b id="k-app">0</b></div><div class="box"><span class="tag">Pix pendentes</span><b id="k-pen">0</b></div><div class="box"><span class="tag">Alunos ativos</span><b id="k-usr">0</b></div></div>
+  <div class="box" style="overflow-x:auto"><table><thead><tr><th>Aluno</th><th>E-mail</th><th>Método</th><th>Status</th><th>Valor</th></tr></thead><tbody id="adm-rows"></tbody></table></div>
+</div></div>
+</main>
+<footer><div class="wrap">InfluVerso · Mapa do Criador · Termos · Privacidade · Reembolso · Suporte por WhatsApp · <a href="#admin">Admin</a></div></footer>
+<div id="toast" role="status"></div>
+
+<script>
+const G=['#7B3FF2,#4DA3FF','#FF3D8B,#FF9F6E','#FF9F6E,#D7A400','#4DA3FF,#7B3FF2','#FF3D8B,#7B3FF2','#4DD6A0,#4DA3FF'];
+const M=[
+{s:'modulo-0',e:'🚀',t:'Do zero absoluto: tornando-se um criador',tag:'Módulo 0',d:'Nicho, bio e primeiros posts para atrair marcas.',L:[
+ {t:'Escolha seu nicho',min:6,b:[{p:'Nicho é o assunto que você aborda e o público que acompanha. Marcas patrocinam quem tem foco claro, porque sabem para quem o conteúdo chega.'},{tip:'Teste dos 3 círculos: o que você gosta, o que você sabe e o que as pessoas procuram. Onde os três se encontram está o seu nicho.'},{ex:['Falo de tudo um pouco','Mostro rotinas rápidas de skincare para pele sensível']},{q:'Qual descrição de nicho atrai mais marcas?',o:['Vida e variedades','Receitas rápidas para quem trabalha o dia todo','Qualquer coisa que viralize'],a:1,w:'Foco e público definidos mostram à marca onde ela se encaixa.'},{task:'Escreva seu nicho em uma frase: assunto + para quem.',ph:'Ex.: receitas rápidas para quem trabalha o dia todo'}]},
+ {t:'Monte sua bio',min:8,b:[{p:'A bio responde em 3 segundos: quem é você, o que entrega e como falar com você. Use o gerador e ajuste com a sua voz.'},{tool:'bio'},{q:'O que não pode faltar na bio de quem quer parcerias?',o:['Uma frase de efeito','Uma forma de contato para parcerias','A data de aniversário'],a:1,w:'Sem contato, a marca desiste antes de tentar.'},{tip:'Conecte seu Instagram oficial na Caixa de ferramentas para receber nota automática e sugestões personalizadas.'},{chk:['Atualizei minha bio','Coloquei contato para parcerias','Criei 3 destaques']}]},
+ {t:'Seus 15 primeiros posts',min:7,b:[{p:'Constância vale mais que perfeição. Divida seus posts em 3 pilares: ensinar, mostrar bastidores e provar resultado.'},{tip:'Grave 3 vídeos de uma vez. Trocar de roupa e de cenário rende uma semana de conteúdo.'},{q:'Qual combinação de pilares mantém o perfil variado?',o:['Só vendas','Ensinar, bastidores e resultado','Apenas memes'],a:1,w:'Misturar pilares educa, aproxima e gera prova social.'},{task:'Liste 5 ideias de posts para a sua primeira semana.',ph:'1. ...'},{chk:['Defini meus 3 pilares','Gravei meu primeiro vídeo']}]}]},
+{s:'modulo-1',e:'🎞️',t:'Portfólio e mídia kit que convencem',tag:'Módulo 1',d:'Um mídia kit profissional, mesmo com poucos seguidores.',L:[
+ {t:'Para que serve o mídia kit',min:5,b:[{p:'O mídia kit é a vitrine do criador: mostra quem você é, quem te acompanha e o que a marca ganha. Ele encurta a negociação.'},{ex:['Mandar prints de números soltos no direct','Enviar um mídia kit de uma página com público, formatos e exemplos']},{q:'O que mais convence uma marca além do número de seguidores?',o:['A cor do layout','O perfil do público e exemplos de resultado','Quantos stories você posta por dia'],a:1,w:'A marca quer saber quem vai ver o anúncio e o que aconteceu antes.'}]},
+ {t:'Monte o seu',min:10,b:[{p:'Preencha os dados abaixo (ou conecte seu Instagram para puxar automaticamente).'},{tool:'kit'},{task:'Escolha 3 posts que melhor representam seu trabalho e diga por quê.',ph:'Post 1: ... porque ...'},{chk:['Preenchi meus números','Copiei o texto do mídia kit']}]},
+ {t:'Poucos seguidores? Use isso a seu favor',min:5,b:[{p:'Microcriadores costumam ter engajamento alto e público fiel. Destaque taxa de engajamento, comentários reais e um nicho específico.'},{q:'Com poucos seguidores, o que destacar?',o:['Pedir desculpas pelo tamanho','Engajamento e proximidade com o público','Esconder os números'],a:1,w:'Público próximo converte bem, e as marcas sabem disso.'},{task:'Escreva uma frase que destaque o seu ponto forte.',ph:'Ex.: meu público responde e compra o que eu indico'}]}]},
+{s:'modulo-2',e:'🧮',t:'Precificação: quanto cobrar sem medo',tag:'Módulo 2',d:'Calcule seus valores e negocie com segurança.',L:[
+ {t:'Como pensar em preço',min:6,b:[{p:'O preço combina seu tempo de produção, o alcance do conteúdo e os direitos de uso. Cobrar pouco demais sinaliza que o seu trabalho vale pouco.'},{tip:'Nunca fale o preço antes de saber o objetivo da campanha.'},{q:'O que entra no preço além do tempo de produção?',o:['A idade da marca','Alcance e uso de imagem','A cor do produto'],a:1,w:'Quanto mais a marca usa e distribui seu conteúdo, maior o valor.'}]},
+ {t:'Calcule seus valores',min:8,b:[{tool:'price'},{task:'Defina seu valor mínimo por Reels. Abaixo disso, você recusa.',ph:'Ex.: R$ 250'},{chk:['Calculei meus valores','Montei 2 combos']}]},
+ {t:'Negociação e permuta',min:9,b:[{p:'Permuta pode valer a pena quando o produto cobre o seu trabalho ou abre portas. Use a calculadora para decidir.'},{tool:'permuta'},{sc:'Oi! Obrigado pelo interesse. Para montar a proposta certa, qual é o objetivo da ação: vendas, divulgação ou lançamento? Com isso te envio as opções e valores ainda hoje.'},{q:'A marca oferece só um produto de R$ 100 para 4 horas de trabalho. O que fazer?',o:['Aceitar sempre','Propor complemento em dinheiro ou reduzir as entregas','Ignorar a marca'],a:1,w:'Permuta boa é a que cobre o seu trabalho.'}]}]},
+{s:'modulo-3',e:'🔎',t:'Prospecção de marcas e patrocínios',tag:'Módulo 3',d:'Ache marcas, aborde do jeito certo e crie rotina.',L:[
+ {t:'Onde achar marcas',min:8,b:[{p:'Comece perto: lojas locais, marcas que você já usa e marcas que patrocinam criadores parecidos com você.'},{tool:'radar'},{q:'Qual é um bom primeiro alvo?',o:['Gigantes globais','Marcas locais e médias do seu nicho','Perfis sem nenhum contato'],a:1,w:'Marcas menores respondem mais rápido e decidem sozinhas.'}]},
+ {t:'Abordagem que funciona',min:8,b:[{p:'Mensagem curta, específica e com um próximo passo claro.'},{ex:['Oi, vamos fechar uma parceria?','Oi! Amei o produto X. Meu público é de [nicho]. Posso enviar uma proposta?']},{tool:'script'},{chk:['Gerei os 3 scripts','Enviei 5 mensagens']}]},
+ {t:'Rotina semanal de prospecção',min:6,b:[{p:'Meta: 5 contatos novos por semana e follow-up depois de 3 dias. Registre tudo no CRM.'},{tool:'crm1'},{task:'Defina o dia e o horário fixo da sua prospecção semanal.',ph:'Ex.: terça, 19h'}]}]},
+{s:'modulo-4',e:'🤝',t:'Execução, briefing, contrato e cobrança',tag:'Módulo 4',d:'Alinhe tudo antes de gravar e receba sem dor de cabeça.',L:[
+ {t:'Briefing e combinados',min:6,b:[{p:'Antes de gravar, alinhe prazo, roteiro, número de ajustes, direito de imagem e pagamento. Tudo por escrito.'},{q:'Quando cobrar o sinal?',o:['Só no fim','Antes de começar a produzir','Nunca'],a:1,w:'O sinal protege seu tempo e confirma o compromisso da marca.'},{chk:['Prazo combinado','Roteiro aprovado','Ajustes limitados','Uso de imagem definido','Sinal combinado']}]},
+ {t:'Proposta e cobrança',min:8,b:[{p:'Uma proposta clara evita ruído. Monte a sua e envie com o prazo e a forma de pagamento.'},{tool:'prop'}]},
+ {t:'Controle de campanhas',min:6,b:[{p:'Acompanhe cada campanha da primeira conversa até o pagamento.'},{tool:'crm2'},{task:'Que regra você vai seguir para nunca gravar sem combinar o pagamento?',ph:'Minha regra: ...'}]}]},
+{s:'modulo-5',e:'📈',t:'Conteúdo recorrente e relatório pós-campanha',tag:'Módulo 5',d:'Constância sem bloqueio e relatórios que geram renovação.',L:[
+ {t:'Constância sem bloqueio',min:7,b:[{p:'Use pilares de conteúdo e um banco de ideias. Digite seu nicho e receba uma ideia por dia, e marque o que já postou.'},{tool:'cal'}]},
+ {t:'Ganchos que prendem',min:6,b:[{p:'Os primeiros segundos decidem se o vídeo será visto. Teste vários ganchos para o mesmo tema.'},{tool:'hooks'},{q:'Em quanto tempo o gancho precisa prender a atenção?',o:['Nos primeiros segundos','No final do vídeo','Depois dos 30 segundos'],a:0,w:'Quem não se interessa logo no início rola a tela.'}]},
+ {t:'Relatório que gera renovação',min:7,b:[{p:'Mostre alcance, interações e cliques e termine com uma proposta para o próximo mês.'},{tool:'rel'},{task:'Escreva a proposta de continuidade que você faria a uma marca.',ph:'Para o próximo mês, sugiro...'}]}]}
+];
+
+const $=s=>document.querySelector(s);
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const blk=(h,x)=>`<b>${h}</b><div class="script">${esc(x)}</div><button class="btn ghost sm" data-cp>Copiar</button>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+
+let USER = null;
+let S = {done:{},chk:{},v:{},r:{},q:{},tx:{},sk:{d:'',n:0},ig:null};
+const getToken = () => localStorage.getItem('iv_token') || '';
+const setToken = t => t ? localStorage.setItem('iv_token', t) : localStorage.removeItem('iv_token');
+const me = () => USER ? USER.name.split(' ')[0] : '';
+
+async function api(path, opts = {}) {
+  const headers = Object.assign({ 'Content-Type': 'application/json' }, opts.headers || {});
+  const tk = getToken();
+  if (tk) headers['Authorization'] = 'Bearer ' + tk;
+  const r = await fetch(path, Object.assign({}, opts, { headers }));
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'Erro na requisição.');
+  return data;
+}
+
+let saveTimer = null;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    if (!getToken()) return;
+    api('/api/progress', { method: 'POST', body: JSON.stringify({ progressState: S }) }).catch(() => {});
+  }, 450);
+}
+
+const T={
+bio:{h:'✍️ Gerador de bio',f:[['n','Seu nicho','receitas rápidas'],['p','Quem você ajuda','quem tem pouco tempo'],['r','Resultado que entrega','comer bem em 20 minutos'],['k','Contato para parcerias','link na bio']],o:v=>blk('Sua bio',`${v.n} ✨
+Ajudo ${v.p} a ${v.r}
+💌 Parcerias: ${v.k}`)},
+kit:{h:'🎞️ Gerador de mídia kit',f:[['n','Seu nome','Ana Souza'],['u','@ do perfil','@anacria'],['x','Nicho','lifestyle'],['s','Seguidores','3500','number'],['g','Engajamento (%)','5','number'],['p','Seu público','mulheres 18-30']],o:v=>`<div class="kitc"><h3>${esc(v.n)}</h3>${esc(v.u)} · ${esc(v.x)}<div><span>👥 ${(+v.s||0).toLocaleString('pt-BR')} seguidores</span><span>❤️ ${esc(v.g)}% engajamento</span></div><p style="margin:12px 0 0">Público: ${esc(v.p)}</p></div>`+blk('Texto para copiar',`Olá! Sou ${v.n} (${v.u}), criador(a) de ${v.x}. Tenho ${v.s} seguidores com ${v.g}% de engajamento. Meu público: ${v.p}. Posso enviar uma proposta de parceria?`)},
+price:{h:'🧮 Calculadora de preço',f:[['s','Seguidores','3500','number'],['g','Engajamento (%)','5','number'],['h','Horas por vídeo','3','number'],['vh','Seu valor por hora (R$)','30','number']],o:v=>{const cpm=8+(+v.g||0)*2,r=Math.round((+v.h||0)*(+v.vh||0)+(+v.s||0)/1000*cpm),st=Math.round(r*.4),cb=Math.round(r+st*.9);return`<div class="res"><div>Reels / TikTok<b>${brl(r)}</b></div><div>3 Stories<b>${brl(st)}</b></div><div>Combo Reels + Stories<b>${brl(cb)}</b></div><div>Combo com uso de imagem (30 dias)<b>${brl(cb*1.3)}</b></div></div><p class="tag">Estimativa baseada em tempo de produção e alcance. Use como ponto de partida na negociação.</p>`}},
+script:{h:'💬 Gerador de scripts',f:[['m','Nome da marca','Loja Aurora'],['pr','Produto que você curte','os kits de skincare'],['x','Seu nicho','beleza']],o:v=>{const n=me()||'[seu nome]';return blk('DM',`Oi, equipe ${v.m}! Acompanho vocês e adorei ${v.pr}. Sou ${n}, criador(a) de ${v.x}, e meu público combina com a marca. Posso enviar uma proposta de parceria?`)+blk('E-mail',`Assunto: Proposta de parceria com ${v.m}
+
+Olá! Me chamo ${n} e crio conteúdo sobre ${v.x}. Uso ${v.pr} e vejo muito encaixe com meu público. Preparei uma proposta com formatos e valores. Posso enviar?
+
+Abraço, ${n}`)+blk('Follow-up (3 dias depois)',`Oi! Passando para saber se conseguiram ver minha proposta para ${v.m}. Fico à disposição para ajustar ao objetivo de vocês.`)}},
+rel:{h:'📊 Relatório pós-campanha',f:[['m','Marca','Loja Aurora'],['a','Alcance','18000','number'],['i','Interações','1250','number'],['c','Cliques no link','340','number']],o:v=>blk('Relatório para enviar',`Relatório da campanha com ${v.m}
+
+Alcance: ${(+v.a||0).toLocaleString('pt-BR')}
+Interações: ${(+v.i||0).toLocaleString('pt-BR')}
+Cliques: ${(+v.c||0).toLocaleString('pt-BR')}
+
+O conteúdo gerou ótimo engajamento. Posso propor um pacote mensal para manter o resultado?`)}
+};
+T.hooks={h:'🎣 Gerador de ganchos',f:[['t','Tema do vídeo','minha rotina de skincare'],['n','Seu nicho','beleza']],o:v=>blk('10 ganchos para começar o vídeo',[`Ninguém te conta isso sobre ${v.t}`,`Pare de fazer isso em ${v.t} agora`,`3 coisas que eu queria saber antes de ${v.t}`,`Testei ${v.t} por 7 dias e olha o resultado`,`Se você curte ${v.n}, precisa ver isso sobre ${v.t}`,`O erro número 1 em ${v.t}`,`${v.t}: o que eu faria se começasse do zero`,`Você está fazendo ${v.t} do jeito mais difícil`,`Antes de ${v.t}, assista isso`,`Salve este vídeo se você curte ${v.t}`].map((x,i)=>`${i+1}. ${x}`).join('
+'))};
+T.permuta={h:'⚖️ Calculadora de permuta',f:[['p','Valor do produto (R$)','300','number'],['h','Horas de trabalho no total','4','number'],['vh','Seu valor por hora (R$)','30','number'],['x','Entregas combinadas','2','number']],o:v=>{const w=(+v.h||0)*(+v.vh||0),p=+v.p||0,mx=w>0&&+v.x>0?Math.floor(p/(w/+v.x)):0;return`<div class="res"><div>Valor do seu trabalho<b>${brl(w)}</b></div><div>Valor do produto<b>${brl(p)}</b></div><div>O produto paga até<b>${mx} entregas</b></div></div><p><b>${p>=w?'Vale a pena: o produto cobre o seu trabalho.':'Peça um complemento de '+brl(w-p)+' em dinheiro, ou reduza as entregas.'}</b></p>`}};
+T.prop={h:'📄 Gerador de proposta',f:[['m','Marca','Loja Aurora'],['r','Quantidade de Reels','2','number'],['s','Quantidade de Stories','6','number'],['vr','Valor por Reels (R$)','300','number'],['vs','Valor por Stories (R$)','60','number'],['d','Prazo de entrega (dias)','7','number']],o:v=>{const t=(+v.r||0)*(+v.vr||0)+(+v.s||0)*(+v.vs||0);return`<div class="res"><div>Investimento total<b>${brl(t)}</b></div></div>`+blk('Proposta para copiar',`Proposta de parceria: ${v.m}
+
+Entregas:
+- ${v.r} Reels (${brl(v.vr)} cada)
+- ${v.s} Stories (${brl(v.vs)} cada)
+
+Investimento total: ${brl(t)}
+Prazo: ${v.d} dias após a aprovação do briefing
+Pagamento: 50% no aceite e 50% na entrega
+Uso de imagem: 30 dias, sem exclusividade
+
+Fico à disposição para ajustar ao objetivo de vocês.
+${me()}`)}};
+const C={crm1:{h:'🔎 CRM de prospecção',a:'Marca',b:'Contato (@ ou e-mail)',st:['Para contatar','Mensagem enviada','Respondeu','Fechado']},crm2:{h:'🤝 Gestão de campanhas',a:'Campanha',b:'Marca',v:1,st:['Briefing','Gravando','Entregue','Pago']}};
+
+const val=n=>{
+  const o={};
+  T[n].f.forEach(f=>o[f[0]]=f[2]);
+  if (USER && USER.igConnected && USER.igSnapshot) {
+    const snap = USER.igSnapshot;
+    const er = snap.f ? (((snap.l||0)+(snap.c||0))/snap.f*100).toFixed(1) : '5';
+    if (n === 'kit') {
+      o.n = USER.name;
+      o.u = '@' + (USER.igUsername || '');
+      o.s = snap.f || o.s;
+      o.g = er;
+    }
+    if (n === 'price') {
+      o.s = snap.f || o.s;
+      o.g = er;
+    }
+  }
+  return Object.assign(o,S.v[n]);
+};
+
+const mp=m=>[m.L.filter((_,i)=>S.done[m.s+i]).length,m.L.length];
+function total(){let d=0,n=0;M.forEach(m=>{const p=mp(m);d+=p[0];n+=p[1]});return Math.round(d/n*100)}
+const card=(m,i,pr)=>{const[d,n]=mp(m);return`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${G[i]})"><span>${m.e}</span><b>${m.tag}</b></div><div class="in"><h3>${m.t}</h3><p>${m.d}</p>${pr?`<div class="bar"><i style="width:${d/n*100}%"></i></div><span class="tag">${d} de ${n} etapas concluídas</span><a class="btn sm" href="#${m.s}">Acessar módulo</a>`:''}</div></article>`};
+const TN={bio:'Gerador de bio',kit:'Mídia kit',price:'Calculadora de preço',script:'Scripts para marcas',crm1:'CRM de prospecção',crm2:'Gestão de campanhas',cal:'Calendário de 30 dias',rel:'Relatório pós-campanha',radar:'Radar de marcas',hooks:'Gerador de ganchos',permuta:'Calculadora de permuta',prop:'Gerador de proposta'};
+const vcard=(m,i)=>{const tl=[...new Set(m.L.flatMap(l=>l.b.filter(b=>b.tool||b.sc).map(b=>b.tool?TN[b.tool]:'Script de negociação')))];return`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${G[i]})"><span>${m.e}</span><b>${m.tag}</b></div><div class="in"><h3>${m.t}</h3><p>${m.d}</p><div>${tl.map(x=>`<span class="pl">${x}</span>`).join('')}</div><span class="tag">${m.L.length} etapas · quizzes e exercícios</span></div></article>`};
+$('#vit').innerHTML=M.map((m,i)=>vcard(m,i)).join('');
+const LT=[['📸','Diagnóstico do Instagram','Conecte seu @ oficial e receba nota real','Caixa de ferramentas'],['✍️','Gerador de bio','Uma frase clara que atrai marcas','Módulo 0'],['🎞️','Mídia kit','Cartão pronto para enviar','Módulo 1'],['🧮','Calculadora de preço','Quanto cobrar por Reels e Stories','Módulo 2'],['💬','Scripts para marcas','DM, e-mail e follow-up','Módulo 3'],['🔎','CRM de prospecção','Acompanhe cada marca até fechar','Módulo 3'],['🤝','Gestão de campanhas','Valores, etapas e pagamentos','Módulo 4'],['📅','Calendário de 30 dias','Uma ideia de post por dia','Módulo 5'],['📊','Relatório pós-campanha','Mostre resultado e renove','Módulo 5'],['🛰️','Radar de marcas','Busque marcas na sua cidade','Caixa de ferramentas'],['🎣','Gerador de ganchos','10 aberturas de vídeo','Caixa de ferramentas'],['⚖️','Calculadora de permuta','O produto compensa o trabalho?','Caixa de ferramentas'],['📄','Gerador de proposta','Proposta pronta para a marca','Caixa de ferramentas']];
+$('#ltools').innerHTML=LT.map(x=>`<div class="tc" data-tilt><span class="ic">${x[0]}</span><div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}</small></div></div>`).join('');
+
+function grid(){$('#grid').innerHTML=M.map((m,i)=>card(m,i,1)).join('');const p=total();$('#pg').textContent=p+'% concluído';$('#pgb').style.width=p+'%';$('#stats').innerHTML=stats();$('#hi').textContent='Olá, '+(me()||'criador(a)')}
+function crm(n){const c=C[n],r=S.r[n]||[];let h=`<h3>${c.h}</h3><div class="fg"><label>${c.a}<input id="ra"></label><label>${c.b}<input id="rb"></label>${c.v?'<label>Valor (R$)<input id="rv" type="number"></label>':''}</div><button class="btn sm" data-add="${n}">Adicionar</button><div style="margin-top:12px">`;
+ h+=r.length?r.map((x,i)=>`<div class="row"><span>${esc(x.a)} <small>${esc(x.b)}${x.v?' · '+brl(x.v):''}</small></span><select data-st="${n}:${i}" aria-label="Status">${c.st.map(s=>`<option${s===x.s?' selected':''}>${s}</option>`).join('')}</select><button class="btn ghost sm" data-del="${n}:${i}" aria-label="Remover">✕</button></div>`).join(''):'<p class="tag">Nenhum item ainda. Adicione o primeiro acima.</p>';
+ const pago=r.filter(x=>x.s==='Pago'||x.s==='Fechado').length;return h+`</div><p class="tag">${r.length} itens · ${pago} ${n==='crm1'?'fechados':'pagos'}${c.v?' · total '+brl(r.reduce((a,x)=>a+(+x.v||0),0)):''}</p>`}
+const TEM=['3 erros que todo iniciante em {n} comete','Um dia na minha rotina de {n}','Mito ou verdade sobre {n}','Como começar em {n} gastando pouco','Minha evolução em {n}: antes e depois','O que eu faria diferente em {n}','Passo a passo de {n} em 60 segundos','A pergunta que mais recebo sobre {n}','Bastidores de um post de {n}','Ferramentas que uso em {n}'],FM=['Reels','Carrossel','Stories'];
+function cal(){const n=S.v.cal||'seu nicho';return`<h3>📅 Calendário de 30 dias</h3><label>Seu nicho<input data-cal value="${esc(n==='seu nicho'?'':n)}" placeholder="seu nicho"></label><div id="cl">${calList(n)}</div>`}
+function calList(n){let d=0,h='';for(let i=0;i<30;i++){const k='cal-'+i;if(S.chk[k])d++;h+=`<label class="chk"><input type="checkbox" data-c="${k}" ${S.chk[k]?'checked':''}>Dia ${i+1} · ${FM[i%3]}: ${esc(TEM[i%10].replace('{n}',n))}</label>`}return`<p class="tag">${d} de 30 postados</p>`+h}
+const NI={Beleza:['Lojas de cosméticos','Clínicas de estética','Salões de beleza','Marcas de skincare','Perfumarias','Lojas de maquiagem'],Moda:['Boutiques locais','Marcas de roupa online','Lojas de acessórios','Marcas de calçados','Brechós','Moda fitness'],Fitness:['Academias','Lojas de suplementos','Roupas fitness','Estúdios de pilates','Nutricionistas','Artigos esportivos'],Gastronomia:['Restaurantes','Cafeterias','Docerias','Hamburguerias','Empórios e mercados','Marcas de alimentos'],Lifestyle:['Lojas de decoração','Hotéis e pousadas','Cafés','Lojas de presentes','Marcas de bem-estar','Apps e serviços'],Tecnologia:['Lojas de periféricos','Lojas de eletrônicos','Marcas de gadgets','Lojas de games','Provedores de internet','Apps'],Viagem:['Pousadas e hotéis','Agências de viagem','Passeios e parques','Malas e mochilas','Locadoras de carro','Restaurantes turísticos'],Pets:['Pet shops','Clínicas veterinárias','Marcas de ração','Banho e tosa','Acessórios pet','Hotéis para pets']};
+function radar(){const r=S.v.radar||{},n=r.n||'Beleza';return`<h3>🛰️ Radar de marcas</h3><div class="fg"><label>Seu nicho<select data-rd="n">${Object.keys(NI).map(k=>`<option${k===n?' selected':''}>${k}</option>`).join('')}</select></label><label>Sua cidade<input data-rd="c" value="${esc(r.c||'')}" placeholder="ex.: Curitiba"></label></div><div id="rd">${radarList()}</div>`}
+function radarList(){const r=S.v.radar||{},n=r.n||'Beleza',c=(r.c||'').trim();return`<p class="tag">Abra as buscas, encontre o perfil da marca e adicione ao CRM.</p>`+NI[n].map((t,i)=>{const q=encodeURIComponent(t+' '+c),g=encodeURIComponent(t+' '+c+' instagram'),h=(t+c).normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');return`<div class="row"><span>${t}</span><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/${q}">Maps</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.google.com/search?q=${g}">Google</a><a class="btn ghost sm" target="_blank" rel="noopener" href="https://www.instagram.com/explore/tags/${h}/">Instagram</a><button class="btn sm" data-rad="${i}">+ CRM</button></div>`}).join('')}
+const EV=[['Dia da Mulher',3,1,['Beleza','Moda','Lifestyle'],'Série de looks ou rotina de autocuidado com cupom da marca'],['Dia do Consumidor',3,1,[],'Vídeos de achados com cupom exclusivo para seus seguidores'],['Páscoa (a data muda a cada ano)',4,2,['Gastronomia','Lifestyle'],'Unboxing de ovos e cestas, receitas e ideias de presente'],['Dia das Mães',5,3,['Beleza','Moda','Gastronomia','Lifestyle'],'Guia de presentes por faixa de preço em Reels e Stories'],['Dia dos Namorados',6,4,['Beleza','Moda','Gastronomia','Viagem'],'Ideias de presente e de encontro com o link da marca'],['Festas juninas',6,4,['Gastronomia','Moda'],'Receitas típicas e looks de festa'],['Dia dos Pais',8,6,['Tecnologia','Moda','Fitness','Gastronomia'],'Sugestões de presente e teste de produtos'],['Dia dos Animais',10,8,['Pets'],'Rotina com o pet usando produtos da marca'],['Dia das Crianças',10,8,['Tecnologia','Lifestyle','Moda'],'Ideias de presente e brincadeiras em família'],['Black Friday',11,9,[],'Pré-lançamento de ofertas e lista dos melhores achados'],['Natal',12,10,[],'Presentes, decoração e receitas de ceia'],['Verão e Réveillon',12,10,['Moda','Viagem','Fitness','Beleza'],'Looks, destinos e preparação para o verão'],['Volta às aulas',2,11,['Tecnologia','Lifestyle'],'Setup de estudos, organização e material escolar']],MS=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function agList(f){const m=new Date().getMonth()+1,w=(a,e)=>a<e?m>=a&&m<e:m>=a||m<e;return EV.filter(e=>f==='Todos'||!e[3].length||e[3].includes(f)).sort((a,b)=>(a[2]-m+12)%12-(b[2]-m+12)%12).map(e=>`<div class="row"><span><b>${e[0]}</b> <small>${MS[e[1]-1]}</small><br><small>Abordar a partir de ${MS[e[2]-1]}. ${e[4]}</small></span>${w(e[2],e[1])?'<i class="pl" style="background:var(--lime);color:#12081F;border:0;font-style:normal">Abordar agora</i>':''}</div>`).join('')}
+function agenda(){const hasBump = (USER && USER.hasBumpAgenda) || S.bump;if(!hasBump)return`<h3>🗓️ Agenda das Marcas</h3><p>Extra do checkout: calendário do ano com as datas em que as marcas mais investem, o melhor momento de abordar cada tipo de marca e ideias de campanha.</p><p class="tag">Disponível para quem adquiriu o complemento no checkout.</p>`;const f=S.v.ag||'Todos';return`<h3>🗓️ Agenda das Marcas</h3><label>Seu nicho<select data-ag>${['Todos',...Object.keys(NI)].map(k=>`<option${k===f?' selected':''}>${k}</option>`).join('')}</select></label><p class="tag">As marcas pensam em campanhas meses antes. Quem aborda na hora certa tem mais chance de fechar.</p><div id="agl">${agList(f)}</div>`}
+
+const TL=[['insta','📸','Diagnóstico do Instagram','Conecte seu @ oficial e receba nota e melhorias.'],['radar','🛰️','Radar de marcas','Busque marcas do seu nicho na sua cidade.'],['hooks','🎣','Gerador de ganchos','10 começos de vídeo que prendem a atenção.'],['permuta','⚖️','Calculadora de permuta','Veja se o produto compensa o seu trabalho.'],['prop','📄','Gerador de proposta','Uma proposta pronta para enviar à marca.'],['agenda','🗓️','Agenda das Marcas','Extra do checkout: datas do ano e o momento certo de abordar.']];
+let tk='';
+function gen(n){return`<h3>${T[n].h}</h3><div class="fg">${T[n].f.map(([id,lb,,ty])=>`<label>${lb}<input data-t="${n}" data-id="${id}" type="${ty||'text'}" value="${esc(val(n)[id])}"></label>`).join('')}</div><div id="out">${T[n].o(val(n))}</div>`}
+function tools(){$('#v-ferramentas').innerHTML=tk?`<p><button class="btn ghost sm" data-tk="">← Todas as ferramentas</button></p><div class="box">${toolHtml(tk)}</div>`:`<h2>🧰 Caixa de ferramentas</h2><p class="sub2">Use quando quiser, sem seguir os módulos.</p><div class="grid" style="margin-top:24px">${TL.map((x,i)=>`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${G[i%6]})"><span>${x[1]}</span></div><div class="in"><h3>${x[2]}</h3><p>${x[3]}</p><button class="btn sm" data-tk="${x[0]}">Abrir</button></div></article>`).join('')}</div>`}
+function side(){const h=location.hash.slice(1)||'app';const hasBump=(USER&&USER.hasBumpAgenda)||S.bump;$('#side').innerHTML=`<a class="si${h==='app'?' on':''}" href="#app"><span>🏠</span><div>Início</div></a><p class="sh">Módulos</p>${M.map(m=>{const[d,n]=mp(m);return`<a class="si${h===m.s?' on':''}" href="#${m.s}"><span>${m.e}</span><div><small>${m.tag}</small>${m.t}</div><em>${d===n?'✓':d+'/'+n}</em></a>`}).join('')}<p class="sh">Caixa de ferramentas</p><a class="si${h==='ferramentas'?' on':''}" href="#ferramentas"><span>🧰</span><div>Todas as ferramentas</div></a>${TL.map(x=>`<a class="si${h==='ferramenta-'+x[0]?' on':''}" href="#ferramenta-${x[0]}"><span>${x[1]}</span><div>${x[2]}${x[0]==='agenda'&&!hasBump?' 🔒':''}</div></a>`).join('')}`}
+let cur=0,slug='';
+function toolHtml(n){return n==='cal'?cal():n==='radar'?radar():n==='agenda'?agenda():n==='insta'?insta():C[n]?crm(n):gen(n)}
+function lb(b,k,i){const bk=k+'-'+i;
+ if(b.p)return`<p>${b.p}</p>`;
+ if(b.tip)return`<div class="tipb">💡 ${b.tip}</div>`;
+ if(b.ex)return`<div class="exg"><div class="no"><b>Evite</b>${b.ex[0]}</div><div class="yes"><b>Prefira</b>${b.ex[1]}</div></div>`;
+ if(b.q){const q=S.q[bk];return`<div class="qz"><b class="qq">🧠 ${b.q}</b>${b.o.map((o,j)=>`<button class="qo${q&&q.a===j?(q.ok?' ok':' bad'):''}" data-qk="${bk}" data-qo="${j}" data-qa="${b.a}">${o}</button>`).join('')}${q?`<p class="tag" style="margin:8px 0 0">${q.ok?'✅ '+b.w:'Quase! Tente outra opção.'}</p>`:''}</div>`}
+ if(b.task)return`<label>✍️ ${b.task}<textarea data-tx="${bk}" placeholder="${esc(b.ph||'')}">${esc(S.tx[bk]||'')}</textarea></label>`;
+ if(b.chk)return`<h3 style="margin-top:20px">Checklist</h3>`+b.chk.map((x,j)=>`<label class="chk"><input type="checkbox" data-c="${bk}-${j}" ${S.chk[bk+'-'+j]?'checked':''}>${x}</label>`).join('');
+ if(b.sc)return blk('Script de resposta',b.sc);
+ if(b.tool)return`<div class="tool" id="tl">${toolHtml(b.tool)}</div>`;return''}
+function need(){const m=M.find(x=>x.s===slug);if(!m)return[];const l=m.L[cur],k=m.s+cur,o=[];l.b.forEach((b,i)=>{if(b.q&&!(S.q[k+'-'+i]||{}).ok)o.push('responder o quiz');if(b.task&&(S.tx[k+'-'+i]||'').trim().length<8)o.push('preencher o exercício')});return[...new Set(o)]}
+function fbar(){const f=$('#fin'),m=M.find(x=>x.s===slug);if(!f||!m)return;const n=need(),dn=S.done[m.s+cur];f.disabled=!dn&&n.length>0;$('#need').textContent=!dn&&n.length?'Falta: '+n.join(' e ')+'.':''}
+function touch(){const t=new Date().toISOString().slice(0,10),y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(S.sk.d===t)return;S.sk={d:t,n:S.sk.d===y?S.sk.n+1:1}}
+function xp(){let x=0;M.forEach(m=>m.L.forEach((l,j)=>{if(S.done[m.s+j])x+=50;l.b.forEach((b,i)=>{const q=S.q[m.s+j+'-'+i];if(b.q&&q&&q.f)x+=10})}));if(USER&&USER.igConnected)x+=30;return x}
+function conf(){for(let i=0;i<28;i++){const e=document.createElement('i');e.className='cf';e.textContent=['🎉','✨','💜','🌟'][i%4];e.style.cssText='left:'+Math.random()*100+'vw;animation-delay:'+Math.random()*.6+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),2800)}}
+function stats(){const x=xp(),lv=1+Math.floor(x/150),md=i=>M[i].L.every((_,j)=>S.done[M[i].s+j]),dc=Object.keys(S.done).length,act=S.sk.d&&Date.now()-new Date(S.sk.d).getTime()<2*864e5?S.sk.n:0;
+ const B=[['🌱','Primeiro passo',dc>0],['🪪','Perfil pronto',md(0)],['💸','Precificado',md(2)],['🔎','Caçador de marcas',md(3)],['🤝','Profissional',md(4)],['📈','Constante',md(5)],['📸','Instagram conectado',!!(USER&&USER.igConnected)],['🏆','Mapa completo',M.every((_,i)=>md(i))]];
+ return`<div class="stt"><div class="box"><span class="tag">Nível</span><b class="ln2">${lv}</b><div class="bar"><i style="width:${(x%150)/1.5}%"></i></div><span class="tag">${x} XP · faltam ${150-x%150} para o nível ${lv+1}</span></div><div class="box"><span class="tag">Sequência de estudo</span><b class="ln2">🔥 ${act}</b><span class="tag">${act===1?'dia':'dias'} seguidos</span></div><div class="box" style="grid-column:1/-1"><span class="tag">Medalhas: ${B.filter(b=>b[2]).length} de ${B.length}</span><div class="bd">${B.map(b=>`<span class="${b[2]?'on':''}" title="${b[1]}">${b[0]}<small>${b[1]}</small></span>`).join('')}</div></div></div>`}
+
+function igOut(v){v=v||{};const n=k=>+v[k]||0,bio=(v.bio||'').trim().toLowerCase();if(!bio&&!n('f'))return'<p class="tag">Preencha seus dados acima para ver o diagnóstico.</p>';
+ const er=n('f')?(n('l')+n('c'))/n('f')*100:0,ra=n('g')?n('f')/n('g'):0,has=r=>r.test(bio);
+ const K=[['Tamanho da bio',bio.length>=50&&bio.length<=150?5:bio.length?2:0,5,'Use entre 50 e 150 caracteres: curta, mas completa.'],['Diz quem você ajuda e o resultado',has(/ajudo|ensino|mostro|compartilho|dicas|para quem/)?10:0,10,'Escreva algo como “Ajudo [público] a [resultado]”.'],['Contato para parcerias',has(/parceria|publi|contato|@|e-mail|email|orçamento|📩|💌|✉/)?10:0,10,'Inclua e-mail ou “Parcerias: ...” para as marcas saberem como falar com você.'],['Engajamento ('+er.toFixed(1)+'%)',er>=6?25:er>=3?18:er>=1.5?10:n('f')?4:0,25,'Faça perguntas, use enquetes e responda os comentários nas primeiras horas.'],['Constância',n('p')>=4?20:n('p')>=3?15:n('p')>=2?10:n('p')>=1?5:0,20,'Mire em pelo menos 3 posts por semana, em horários fixos.'],['Reels',n('r')>=3?10:n('r')>=1?6:0,10,'Reels alcançam quem ainda não te segue. Tente 2 a 3 por semana.'],['Destaques organizados',v.d==='Sim'?5:0,5,'Crie destaques como “Parcerias”, “Quem sou” e “Resultados”.'],['Proporção seguidores/seguindo',ra>=1.5?5:ra>=1?3:n('g')?1:0,5,'Evite seguir muito mais gente do que te segue: passa mais autoridade.'],['Interação com o público',v.a==='Sempre'?10:v.a==='Às vezes'?5:0,10,'Responda comentários e DMs: isso também ajuda no alcance.']];
+ const t=K.reduce((a,x)=>a+x[1],0),nv=t>=80?'Pronto para marcas':t>=55?'Quase lá':'Em construção',top=K.filter(x=>x[1]<x[2]).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1])).slice(0,3);
+ return`<div class="res"><div>Nota do perfil<b>${t}/100</b></div><div>Situação<b style="font-size:1.15rem">${nv}</b></div></div><div class="bar" style="margin:8px 0 16px"><i style="width:${t}%"></i></div>${K.map(x=>`<div class="row"><span>${x[1]>=x[2]?'✅':x[1]>0?'🟡':'❌'} ${x[0]} <small>${x[1]}/${x[2]}</small></span></div>`).join('')}<h3 style="margin-top:20px">Suas prioridades</h3>${top.length?top.map((x,i)=>`<p><b>${i+1}. ${x[0]}.</b> ${x[3]}</p>`).join(''):'<p>Seu perfil está muito bem. Hora de prospectar marcas!</p>'}`}
+
+function insta(){
+  const connected = USER && USER.igConnected;
+  const v = Object.assign({}, (USER && USER.igSnapshot) || {}, S.v.insta || {});
+  const o=(k,l,t)=>`<label>${l}<input data-iv="${k}" type="${t||'number'}" value="${esc(v[k]||'')}"></label>`;
+  return `<h3>📸 Diagnóstico do Instagram</h3>
+  ${connected
+    ? `<div class="row"><span>@${esc(USER.igUsername)} <small>conectado via API Oficial Meta</small></span><button class="btn sm" data-igsync>Atualizar dados</button><button class="btn ghost sm" data-igx>Desconectar</button></div>`
+    : `<div class="box" style="margin:14px 0;background:var(--surf)"><p style="margin:0 0 12px">Conecte sua conta Profissional/Criador do Instagram pelo login oficial da Meta (sem senha) para puxar seguidores, bio e engajamento automaticamente.</p><button class="btn lime" data-igoauth>Conectar com Instagram Oficial</button></div>`
+  }
+  <label>Sua bio atual<textarea data-iv="bio" placeholder="Cole o texto da sua bio">${esc(v.bio||'')}</textarea></label>
+  <div class="fg">${o('f','Seguidores')}${o('g','Seguindo')}${o('p','Posts por semana')}${o('r','Reels por semana')}${o('l','Média de curtidas por post')}${o('c','Média de comentários por post')}
+  <label>Tem destaques organizados?<select data-iv="d">${['Não','Sim'].map(x=>`<option${v.d===x?' selected':''}>${x}</option>`).join('')}</select></label>
+  <label>Responde comentários e DMs?<select data-iv="a">${['Raramente','Às vezes','Sempre'].map(x=>`<option${v.a===x?' selected':''}>${x}</option>`).join('')}</select></label></div>
+  <div id="igo">${igOut(v)}</div>`;
+}
+
+function mod(){const m=M.find(x=>x.s===slug);if(!m)return;side();const l=m.L[cur],k=m.s+cur,i0=M.indexOf(m),[d,n]=mp(m),last=cur===n-1,dn=S.done[k];
+ $('#v-mod').innerHTML=`<p><a href="#app">← Voltar aos módulos</a></p><div class="mh" style="background:linear-gradient(135deg,${G[i0]})"><span class="me">${m.e}</span><div style="flex:1;min-width:0"><small>${m.tag}</small><h2>${m.t}</h2><p>${m.d}</p><div class="bar"><i style="width:${d/n*100}%"></i></div><small>${d} de ${n} etapas concluídas</small></div></div>
+ <div class="mod"><div class="steps">${m.L.map((x,i)=>`<button data-i="${i}" aria-current="${i===cur}">${S.done[m.s+i]?'✓ ':(i+1)+'. '}${x.t}<small>${x.min} min · +50 XP</small></button>`).join('')}</div>
+ <div class="box"><span class="tag">Etapa ${cur+1} de ${n} · ${l.min} min</span><h3>${l.t}</h3>${l.b.map((b,i)=>lb(b,k,i)).join('')}
+ <div class="acts">${cur>0?'<button class="btn ghost" id="prev">← Anterior</button>':''}<button class="btn" id="fin">${dn?(last?'Voltar aos módulos':'Próxima etapa →'):'Concluir etapa (+50 XP)'}</button></div><p class="tag" id="need" role="status"></p></div></div>`;fbar()}
+
+async function hydrateSession() {
+  if (!getToken()) return;
+  try {
+    const res = await api('/api/auth?action=me');
+    USER = res.user;
+    if (USER && USER.progressState && typeof USER.progressState === 'object') {
+      S = Object.assign(S, USER.progressState);
+    }
+    if (USER && USER.hasAccess) {
+      $('#nav-auth').textContent = 'Meu painel';
+      $('#nav-auth').href = '#app';
+    }
+  } catch (e) {
+    setToken('');
+    USER = null;
+  }
+}
+
+function route(){
+  const rawHash = location.hash.slice(1) || 'home';
+  const h = rawHash.split('?')[0];
+  let v = h;
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+
+  const protectedRoutes = ['app', 'ferramentas'];
+  const isMod = h.startsWith('modulo-');
+  const isTool = h.startsWith('ferramenta');
+
+  if (isMod || isTool || protectedRoutes.includes(h)) {
+    if (!USER) {
+      location.hash = 'entrar';
+      return;
+    }
+    if (!USER.hasAccess) {
+      toast('Conclua seu cadastro e pagamento para acessar.');
+      location.hash = 'checkout';
+      return;
+    }
+  }
+
+  if (isMod) {
+    v = 'mod';
+    if (slug !== h) cur = 0;
+    slug = h;
+    mod();
+  } else {
+    slug = '';
+  }
+
+  if (v === 'app') grid();
+  if (v === 'checkout') {
+    if (USER && USER.hasAccess) { location.hash = 'app'; return; }
+    go(USER && USER.emailVerified ? 2 : 0);
+  }
+  if (isTool) {
+    v = 'ferramentas';
+    const t = h.slice(11);
+    tk = TL.some(x => x[0] === t) ? t : '';
+    tools();
+  }
+
+  const pt = ['app', 'mod', 'ferramentas'].includes(v);
+  document.body.classList.toggle('portal', pt);
+  document.body.classList.remove('open');
+  if (pt) side();
+  ($('#v-' + v) || $('#v-home')).classList.add('on');
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+
+  if (b.dataset.cp !== undefined) {
+    const t = b.previousElementSibling.textContent;
+    navigator.clipboard.writeText(t).then(() => toast('Copiado!'), () => toast('Selecione e copie o texto'));
+  }
+  if (b.dataset.tk !== undefined) location.hash = b.dataset.tk ? 'ferramenta-' + b.dataset.tk : 'ferramentas';
+  if (b.dataset.rad) {
+    const r = S.v.radar || {}, n = r.n || 'Beleza';
+    (S.r.crm1 = S.r.crm1 || []).push({ a: NI[n][+b.dataset.rad] + (r.c ? ' · ' + r.c : ''), b: '', v: 0, s: 'Para contatar' });
+    save();
+    toast('Adicionado ao CRM');
+  }
+  if (b.dataset.i) { cur = +b.dataset.i; mod(); }
+  if (b.dataset.add) {
+    const n = b.dataset.add, a = $('#ra').value.trim();
+    if (!a) { toast('Preencha o nome'); return; }
+    (S.r[n] = S.r[n] || []).push({ a, b: $('#rb').value, v: C[n].v ? $('#rv').value : 0, s: C[n].st[0] });
+    save();
+    $('#tl').innerHTML = crm(n);
+  }
+  if (b.dataset.del) {
+    const [n, i] = b.dataset.del.split(':');
+    S.r[n].splice(+i, 1);
+    save();
+    $('#tl').innerHTML = crm(n);
+  }
+  if (b.dataset.qo !== undefined) {
+    const k = b.dataset.qk, o = +b.dataset.qo, ok = o === +b.dataset.qa, q = S.q[k];
+    S.q[k] = { a: o, ok, f: q ? q.f : ok };
+    touch();
+    save();
+    mod();
+  }
+
+  if (b.dataset.igoauth !== undefined) {
+    try {
+      b.disabled = true;
+      const res = await api('/api/instagram?action=connect-url');
+      window.location.href = res.url;
+    } catch (err) {
+      b.disabled = false;
+      toast(err.message);
+    }
+  }
+  if (b.dataset.igsync !== undefined) {
+    try {
+      b.disabled = true;
+      const res = await api('/api/instagram?action=sync', { method: 'POST' });
+      USER.igUsername = res.igUsername;
+      USER.igSnapshot = res.igSnapshot;
+      S.v.insta = Object.assign({}, res.igSnapshot);
+      save();
+      toast('Métricas do Instagram atualizadas!');
+      tools();
+    } catch (err) {
+      b.disabled = false;
+      toast(err.message);
+    }
+  }
+  if (b.dataset.igx !== undefined) {
+    try {
+      await api('/api/instagram?action=disconnect', { method: 'POST' });
+      USER.igConnected = false;
+      toast('Instagram desconectado.');
+      tools();
+    } catch (err) {
+      toast(err.message);
+    }
+  }
+
+  if (b.id === 'prev') { cur--; mod(); window.scrollTo(0, 0); }
+  if (b.id === 'fin') {
+    const m = M.find(x => x.s === slug), k = m.s + cur, last = cur === m.L.length - 1;
+    if (S.done[k] && last) { location.hash = 'app'; return; }
+    if (!S.done[k]) {
+      S.done[k] = 1;
+      touch();
+      save();
+      const all = m.L.every((_, j) => S.done[m.s + j]);
+      toast(all ? '🎉 Módulo concluído!' : '+50 XP · etapa concluída');
+      if (all) conf();
+    }
+    if (!last) cur++;
+    mod();
+    window.scrollTo(0, 0);
+  }
+});
+
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset.t) { (S.v[t.dataset.t] = S.v[t.dataset.t] || {})[t.dataset.id] = t.value; save(); $('#out').innerHTML = T[t.dataset.t].o(val(t.dataset.t)); }
+  if (t.dataset.tx) { S.tx[t.dataset.tx] = t.value; save(); fbar(); }
+  if (t.dataset.iv) { (S.v.insta = S.v.insta || {})[t.dataset.iv] = t.value; save(); $('#igo').innerHTML = igOut(Object.assign({}, (USER && USER.igSnapshot) || {}, S.v.insta)); }
+  if (t.dataset.rd) { (S.v.radar = S.v.radar || {})[t.dataset.rd] = t.value; save(); $('#rd').innerHTML = radarList(); }
+  if (t.dataset.cal !== undefined) { S.v.cal = t.value || 'seu nicho'; save(); $('#cl').innerHTML = calList(S.v.cal); }
+});
+
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.c) { S.chk[t.dataset.c] = t.checked; save(); if (t.dataset.c.startsWith('cal-')) $('#cl').innerHTML = calList(S.v.cal || 'seu nicho'); }
+  if (t.dataset.ag !== undefined) { S.v.ag = t.value; save(); $('#agl').innerHTML = agList(S.v.ag); }
+  if (t.dataset.st) { const [n, i] = t.dataset.st.split(':'); S.r[n][+i].s = t.value; save(); $('#tl').innerHTML = crm(n); }
+});
+
+document.querySelectorAll('nav a').forEach(a => a.onclick = e => {
+  e.preventDefault();
+  if (location.hash !== '#home' && location.hash !== '') location.hash = 'home';
+  setTimeout(() => { const t = document.getElementById(a.dataset.s); t && t.scrollIntoView(); }, 50);
+});
+
+function go(n) {
+  document.querySelectorAll('.cs').forEach((x, i) => x.classList.toggle('on', i === n));
+  document.querySelectorAll('#stp li').forEach((x, i) => { x.className = i === n ? 'on' : i < n ? 'ok' : ''; });
+  $('#err').textContent = '';
+}
+
+let pendingEmail = '';
+let pollInterval = null;
+
+$('#b1').onclick = async () => {
+  const name = $('#n').value.trim(), email = $('#e').value.trim().toLowerCase(), password = $('#pw').value, err = $('#err');
+  if (password !== $('#pw2').value) { err.textContent = 'As senhas não são iguais.'; return; }
+  try {
+    $('#b1').disabled = true;
+    const res = await api('/api/auth?action=register', {
+      method: 'POST',
+      body: JSON.stringify({ name, email, password })
+    });
+    setToken(res.token);
+    USER = res.user;
+    pendingEmail = email;
+    $('#em').textContent = email;
+    if (res.devCode) {
+      $('#demo').style.display = 'block';
+      $('#demo').textContent = 'Modo sem RESEND_API_KEY: seu código de verificação é ' + res.devCode;
+    }
+    go(1);
+  } catch (e) {
+    err.textContent = e.message;
+  } finally {
+    $('#b1').disabled = false;
+  }
+};
+
+$('#b2').onclick = async () => {
+  const code = $('#cd').value.trim(), err = $('#err');
+  try {
+    $('#b2').disabled = true;
+    await api('/api/auth?action=verify', {
+      method: 'POST',
+      body: JSON.stringify({ email: pendingEmail || (USER && USER.email), code })
+    });
+    if (USER) USER.emailVerified = true;
+    go(2);
+  } catch (e) {
+    err.textContent = e.message;
+  } finally {
+    $('#b2').disabled = false;
+  }
+};
+
+$('#rs').onclick = async () => {
+  try {
+    const res = await api('/api/auth?action=resend', {
+      method: 'POST',
+      body: JSON.stringify({ email: pendingEmail || (USER && USER.email) })
+    });
+    if (res.devCode) {
+      $('#demo').style.display = 'block';
+      $('#demo').textContent = 'Novo código (modo dev): ' + res.devCode;
+    }
+    toast('Novo código enviado!');
+  } catch (e) {
+    $('#err').textContent = e.message;
+  }
+};
+
+$('#bump').onchange = e => $('#tot').textContent = e.target.checked ? 'R$ 44,80' : 'R$ 24,90';
+
+let currentMpPaymentId = '';
+async function checkPaymentStatus() {
+  if (!currentMpPaymentId) return;
+  try {
+    const res = await api('/api/mercadopago?action=status&mpPaymentId=' + encodeURIComponent(currentMpPaymentId));
+    if (res.status === 'approved') {
+      clearInterval(pollInterval);
+      await hydrateSession();
+      toast('Pagamento aprovado pelo Mercado Pago! Bem-vindo(a)!');
+      location.hash = 'app';
+    }
+  } catch (e) {}
+}
+
+$('#gen').onclick = async () => {
+  const cpf = $('#c').value.replace(/\D/g, '');
+  if (cpf.length !== 11) { $('#err').textContent = 'Digite um CPF válido com 11 dígitos.'; return; }
+  $('#err').textContent = '';
+  try {
+    $('#gen').disabled = true;
+    $('#gen').textContent = 'Gerando Pix no Mercado Pago...';
+    const res = await api('/api/mercadopago?action=create-pix', {
+      method: 'POST',
+      body: JSON.stringify({ cpf, includeBump: $('#bump').checked })
+    });
+    currentMpPaymentId = res.mpPaymentId;
+    $('#pix-code').textContent = res.qrCode;
+    if (res.qrCodeBase64) {
+      $('#qr-img').src = 'data:image/png;base64,' + res.qrCodeBase64;
+      $('#qr-img').style.display = 'block';
+    }
+    $('#pix').style.display = 'block';
+    $('#gen').style.display = 'none';
+
+    clearInterval(pollInterval);
+    pollInterval = setInterval(checkPaymentStatus, 4000);
+  } catch (e) {
+    $('#err').textContent = e.message;
+    $('#gen').disabled = false;
+    $('#gen').textContent = 'Gerar Pix no Mercado Pago';
+  }
+};
+
+$('#cp').onclick = () => {
+  navigator.clipboard.writeText($('#pix-code').textContent).then(() => toast('Código Pix copiado!'));
+};
+$('#check-pay').onclick = () => {
+  toast('Consultando Mercado Pago...');
+  checkPaymentStatus();
+};
+
+$('#lb').onclick = async () => {
+  const email = $('#le').value.trim().toLowerCase(), password = $('#lp').value, err = $('#lerr');
+  try {
+    $('#lb').disabled = true;
+    const res = await api('/api/auth?action=login', {
+      method: 'POST',
+      body: JSON.stringify({ email, password })
+    });
+    setToken(res.token);
+    USER = res.user;
+    if (USER.progressState && typeof USER.progressState === 'object') {
+      S = Object.assign(S, USER.progressState);
+    }
+    if (!USER.emailVerified) {
+      pendingEmail = USER.email;
+      $('#em').textContent = USER.email;
+      location.hash = 'checkout';
+      go(1);
+      return;
+    }
+    if (!USER.hasAccess) {
+      location.hash = 'checkout';
+      go(2);
+      return;
+    }
+    $('#nav-auth').textContent = 'Meu painel';
+    $('#nav-auth').href = '#app';
+    location.hash = 'app';
+  } catch (e) {
+    err.textContent = e.message;
+  } finally {
+    $('#lb').disabled = false;
+  }
+};
+
+$('#logout-btn').onclick = () => {
+  setToken('');
+  USER = null;
+  $('#nav-auth').textContent = 'Área do aluno';
+  $('#nav-auth').href = '#entrar';
+  location.hash = 'home';
+};
+
+$('#adm-load').onclick = async () => {
+  const secret = $('#adm-sec').value.trim();
+  if (!secret) return toast('Digite a chave ADMIN_SECRET.');
+  try {
+    const data = await api('/api/admin', { headers: { 'x-admin-secret': secret } });
+    $('#adm-auth').style.display = 'none';
+    $('#adm-body').style.display = 'block';
+    $('#k-rev').textContent = brl(data.revenue30d);
+    $('#k-app').textContent = data.approvedCount;
+    $('#k-pen').textContent = data.pendingCount;
+    $('#k-usr').textContent = data.activeUsers;
+    $('#adm-rows').innerHTML = data.recentPayments.map(p =>
+      `<tr><td>${esc(p.name)}</td><td>${esc(p.email)}</td><td>${esc(p.method)}</td><td>${esc(p.status)}</td><td>${brl(p.amount)}</td></tr>`
+    ).join('') || '<tr><td colspan="5">Nenhuma venda registrada ainda.</td></tr>';
+  } catch (e) {
+    toast(e.message);
+  }
+};
+
+document.documentElement.classList.add('js');
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('.mq div').innerHTML=['Permuta','Mídia kit','Proposta','Briefing','Patrocínio','Reels','Contrato','Relatório'].map(x=>`<span>${x}<i class="dot"></i></span>`).join('').repeat(2);
+const sl=$('#sl'),fmt=()=>{const s=+sl.value,r=90+s/1000*18,st=r*.4;$('#slv').textContent=s.toLocaleString('pt-BR');$('#d1').textContent=brl(r);$('#d2').textContent=brl(st);$('#d3').textContent=brl(r+st*.9)};sl.oninput=fmt;fmt();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+addEventListener('scroll',()=>{$('#prog').style.transform=`scaleX(${scrollY/((document.documentElement.scrollHeight-innerHeight)||1)})`},{passive:true});
+if(fine&&!rm){const gl=$('#glow');let gx=innerWidth/2,gy=-400,tx=gx,ty=gy;
+ (function f(){gx+=(tx-gx)*.12;gy+=(ty-gy)*.12;gl.style.transform=`translate(${gx}px,${gy}px)`;requestAnimationFrame(f)})();
+ document.addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;
+  const b=e.target.closest('.btn');if(b){const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`}
+  const c=e.target.closest('.card,[data-tilt]');if(c){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(800px) rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*8}deg) translateY(-4px)`}
+  const h=e.target.closest('.hero');if(h){const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;h.style.setProperty('--hx',x*100+'%');h.style.setProperty('--hy',y*100+'%');h.style.setProperty('--px',x*2-1);h.style.setProperty('--py',y*2-1)}});
+ document.addEventListener('mouseout',e=>{const b=e.target.closest('.btn');if(b&&!b.contains(e.relatedTarget))b.style.transform='';const c=e.target.closest('.card,[data-tilt]');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}else $('#glow').remove();
+$('#hb').onclick=()=>{const o=document.body.classList.toggle('open');$('#hb').setAttribute('aria-expanded',o)};
+$('#ov').onclick=()=>document.body.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('open')});
+
+(async () => {
+  await hydrateSession();
+  addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>

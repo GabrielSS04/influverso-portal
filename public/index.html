@@ -51,7 +51,7 @@ input[type=checkbox],input[type=radio]{width:auto;max-width:none}
 .script{background:var(--bg);border:2px dashed var(--pri);border-radius:16px;padding:14px;margin:8px 0;white-space:pre-wrap;font-size:.94rem;overflow-wrap:anywhere;word-break:normal}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-weight:500;font-size:1rem}.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--pink);flex:none}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
-.tool{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:24px;margin:24px 0}.lab .tool{padding:18px;margin:14px 0 0;background:transparent;border-width:1px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 18px}.fg>*{min-width:0}.fg>label{margin-top:0}.tool>.fg{margin-top:12px}
+.tool{background:var(--bg);border:2px solid var(--line);border-radius:22px;padding:24px;margin:24px 0}.lab .tool{padding:18px;margin:14px 0 0;background:transparent;border-width:1px}.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 18px}.fg>*{min-width:0}.fg>label{margin:0}.fg>label>input,.fg>label>select,.fg>label>textarea{margin-top:6px}.tool>.fg{margin-top:12px}
 .lesson{background:var(--surf);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin:16px 0}.lesson summary{cursor:pointer;font-weight:700;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:nowrap;list-style:none}.lesson summary b{min-width:0;overflow-wrap:anywhere}.lesson summary .pl{white-space:nowrap;flex:none}.lesson summary::-webkit-details-marker{display:none}.lesson summary::after{content:"+";font-weight:800;color:var(--pink)}.lesson[open] summary::after{content:"–"}.lesson p{color:var(--mut);font-size:.94rem}.lstep{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.lstep>span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}.lstep>div{min-width:0}.lstep b{display:block}.lstep p{margin:3px 0 0}.take{background:var(--bg);border-left:4px solid var(--pri);border-radius:12px;padding:12px 16px;margin-top:12px;font-size:.92rem;overflow-wrap:anywhere}
 .lesson-goal{background:rgba(123,63,242,.08);border-left:4px solid var(--pri);border-radius:12px;padding:10px 14px;margin:12px 0;font-size:.94rem}.lesson-goal b{display:block;margin-bottom:2px}.lesson .exg{margin:14px 0}.lesson .script{margin:8px 0 4px}.mistakes{background:rgba(255,61,139,.08);border:1px solid rgba(255,61,139,.3);border-radius:14px;padding:12px 16px;margin:14px 0;font-size:.92rem}.mistakes b{display:block;margin-bottom:4px}.mistakes ul{margin:0;padding-left:18px}.mistakes li{margin:3px 0}
 .lab,.mission{background:var(--surf);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin:16px 0}.lab-h{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.lab-h>b{min-width:0;flex:1 1 240px;overflow-wrap:anywhere}.lab-h .pl{white-space:nowrap;flex:none}.lab p,.mission p{color:var(--mut);font-size:.94rem}.mission{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;border-style:dashed;border-color:var(--pink)}.mission>div{min-width:0;flex:1 1 220px}.mission .btn{flex:none}
@@ -69,11 +69,12 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 @media(max-width:420px){.stp{gap:5px}.stp li{font-size:.72rem;padding:7px 4px}.tool{padding:18px 16px}.panel{padding:22px 18px}.plan-l,.plan-r{padding:24px 18px}}
 @media(max-height:560px){.ia-page{min-height:0}.ia-page .ai-presets{max-height:20vh;overflow:auto}.ia-page .ai-log{min-height:140px;margin:8px 0}.ia-page .ai-form textarea{min-height:58px}}
 body.ai-page{overflow:hidden}
-body.ai-page header.top,body.ai-page #side,body.ai-page footer{display:none!important}
-body.ai-page main.wrap,body.portal.ai-page main.wrap{margin:0;max-width:none;padding:0;height:100dvh;overflow:hidden}
+body.ai-page footer{display:none!important}
+body.ai-page main.wrap{max-width:none;padding:0;height:calc(100dvh - 68px - env(safe-area-inset-top,0px));overflow:hidden}
+body.portal.ai-page main.wrap{max-width:none;padding:0;height:calc(100dvh - 68px - env(safe-area-inset-top,0px));overflow:hidden}
 body.ai-page main.wrap .view,body.portal.ai-page main.wrap .view{max-width:none}
-#v-ia.view{height:100dvh;padding:0;max-width:none}
-.ia-page{height:100dvh;min-height:0;border:0;border-radius:0;padding:calc(clamp(14px,2.2vw,24px) + env(safe-area-inset-top,0px)) clamp(14px,3vw,32px) calc(clamp(10px,2vw,20px) + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 0,rgba(123,63,242,.10),transparent 42%),var(--bg);box-shadow:none}
+#v-ia.view{height:100%;padding:0;max-width:none}
+.ia-page{height:100%;min-height:0;border:0;border-radius:0;padding:clamp(14px,2.2vw,24px) clamp(14px,3vw,32px) calc(clamp(10px,2vw,20px) + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 0,rgba(123,63,242,.10),transparent 42%),var(--bg);box-shadow:none}
 .ia-top,.ia-page .ai-presets,.ia-page .ai-log,.ia-page .ai-form,.ia-page .ai-foot{width:100%;max-width:980px;margin-left:auto;margin-right:auto}
 .ia-top{align-items:center}
 .ia-top h2{font-size:clamp(1.15rem,2vw,1.5rem)}
@@ -87,8 +88,8 @@ body.ai-page main.wrap .view,body.portal.ai-page main.wrap .view{max-width:none}
 .ia-page .ai-form textarea{height:52px;min-height:52px;max-height:180px;padding:14px 18px;border-radius:24px;background:var(--surf);resize:none;overflow-y:auto}
 .ia-page .ai-form .btn{height:52px;border-radius:24px;padding:0 22px}
 .ia-page .ai-foot{margin-top:8px;text-align:center}
-@media(max-width:760px){#v-ia.view{height:100dvh;padding:0}.ia-page{height:100dvh;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(8px + env(safe-area-inset-bottom,0px))}.ia-top{gap:8px;flex-wrap:nowrap}.ia-top>div:first-child{min-width:0;flex:1}.ia-top h2{font-size:1.12rem}.ia-top .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia-actions .tag{display:none}.ia-actions .btn{padding:8px 12px}.ia-page .ai-presets{margin:8px auto 6px}.ia-page .ai-log{padding:12px 0}.ia-page .ai-msg{max-width:94%;font-size:.96rem;padding:10px 13px}.ia-page .ai-form{grid-template-columns:minmax(0,1fr) auto;gap:8px}.ia-page .ai-form textarea{height:48px;min-height:48px;padding:12px 14px;border-radius:20px}.ia-page .ai-form .btn{width:auto;height:48px;padding:0 16px;border-radius:20px}.ia-page .ai-foot{font-size:.72rem}}
-@media(max-height:560px){.ia-page{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.ia-top h2{font-size:1.05rem}.ia-top .sub2{display:none}.ia-page .ai-presets{max-height:none;margin:6px auto}.ia-page .ai-log{padding-top:6px}.ia-page .ai-form textarea{height:44px;min-height:44px}.ia-page .ai-form .btn{height:44px}}
+@media(max-width:760px){#v-ia.view{height:100%;padding:0}.ia-page{height:100%;padding:10px 12px calc(8px + env(safe-area-inset-bottom,0px))}.ia-top{gap:8px;flex-wrap:nowrap}.ia-top>div:first-child{min-width:0;flex:1}.ia-top h2{font-size:1.12rem}.ia-top .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia-actions .tag{display:none}.ia-actions .btn{padding:8px 12px}.ia-page .ai-presets{margin:8px auto 6px}.ia-page .ai-log{padding:12px 0}.ia-page .ai-msg{max-width:94%;font-size:.96rem;padding:10px 13px}.ia-page .ai-form{grid-template-columns:minmax(0,1fr) auto;gap:8px}.ia-page .ai-form textarea{height:48px;min-height:48px;padding:12px 14px;border-radius:20px}.ia-page .ai-form .btn{width:auto;height:48px;padding:0 16px;border-radius:20px}.ia-page .ai-foot{font-size:.72rem}}
+@media(max-height:560px){.ia-page{padding-top:8px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.ia-top h2{font-size:1.05rem}.ia-top .sub2{display:none}.ia-page .ai-presets{max-height:none;margin:6px auto}.ia-page .ai-log{padding-top:6px}.ia-page .ai-form textarea{height:44px;min-height:44px}.ia-page .ai-form .btn{height:44px}}
 @media(max-width:820px){.mod{grid-template-columns:1fr}nav{display:none}.phone{transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -264,11 +265,10 @@ textarea{width:100%;min-width:0;max-width:100%;min-height:96px;padding:12px 14px
 <div class="box ai-widget" id="ai-widget">
 <div class="ai-head"><div><h3 style="margin:0 0 4px">Versia</h3><p class="sub2" style="margin:0">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. Ela usa o método do Mapa do Criador.</p></div><span class="tag" id="ai-mode">Versia pronta</span></div>
 <div class="ai-presets" id="ai-presets"><button type="button" class="ai-chip on" data-ai-preset="geral">Geral</button><button type="button" class="ai-chip" data-ai-preset="nicho">Nicho</button><button type="button" class="ai-chip" data-ai-preset="bio">Bio</button><button type="button" class="ai-chip" data-ai-preset="kit">Mídia kit</button><button type="button" class="ai-chip" data-ai-preset="preco">Preço</button><button type="button" class="ai-chip" data-ai-preset="prospeccao">Prospecção</button><button type="button" class="ai-chip" data-ai-preset="contrato">Contrato</button><button type="button" class="ai-chip" data-ai-preset="conteudo">Conteúdo</button><button type="button" class="ai-chip" data-ai-preset="relatorio">Relatório</button></div>
-<div class="ai-log" id="ai-log" role="log" aria-live="polite"><div class="ai-msg ia">Escolha um tema acima e escreva sua pergunta. Se o seu nicho já estiver no Laboratório, a Versia usa essa informação.</div></div>
 <form class="ai-form" id="ai-form"><textarea id="ai-q" rows="1" enterkeyhint="send" placeholder="Ex.: como precificar um Reels para uma marca local?" required></textarea><button class="btn lime" id="ai-send" type="submit">Perguntar</button></form>
-<div class="ai-foot" id="ai-foot">Enter envia · Shift+Enter quebra linha · 30 perguntas por hora. As respostas são sugestões práticas, não promessas de resultado.</div>
+<div class="ai-foot" id="ai-foot">Ao enviar, a conversa completa abre com o seu histórico.</div>
 </div>
-<div class="box" id="ai-locked" style="display:none;margin-bottom:22px"><b>Versia</b><p class="sub2">Ative a Versia dentro dos módulos e ferramentas por R$ 14,90, sem perder seu acesso atual.</p><div class="fg"><label for="ai-addon-cpf">CPF para o checkout</label><input id="ai-addon-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div><button class="btn ghost sm" id="ai-addon-btn" style="margin-top:12px">Adicionar Versia</button></div>
+<div class="box" id="ai-locked" style="display:none;margin-bottom:22px"><b>Versia</b><p class="sub2">Ative a Versia dentro dos módulos e ferramentas por R$ 14,90, sem perder seu acesso atual.</p><div class="fg"><label for="ai-addon-cpf">CPF para o checkout<input id="ai-addon-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></label></div><button class="btn ghost sm" id="ai-addon-btn" style="margin-top:12px">Adicionar Versia</button></div>
 <div class="grid" id="grid"></div></div>
 
 <div class="view" id="v-ia">
@@ -818,6 +818,7 @@ function route(){
   if (pt) side();
   ($('#v-' + v) || $('#v-home')).classList.add('on');
   window.scrollTo(0, 0);
+  if (v === 'ia') flushAiPending();
 }
 
 document.addEventListener('click', async e => {
@@ -935,10 +936,10 @@ function renderProfile() {
   box.innerHTML = `<h2>Meu perfil</h2><p class="sub2">Seus dados ficam salvos e alimentam as ferramentas e a Versia.</p><div class="box" style="margin-top:22px"><div class="pf-grid"><div><div class="pf-photo" id="pf-photo">${foto}</div><div class="pf-actions"><label class="btn ghost sm" for="pf-file">Escolher foto</label><input type="file" id="pf-file" accept="image/*" hidden><button class="btn ghost sm" id="pf-remove" type="button">Remover foto</button></div><p class="pf-msg" id="pf-msg">JPG, PNG ou WEBP. A foto é redimensionada antes de salvar.</p></div><div>
   <label for="pf-name">Nome</label><input id="pf-name" value="${esc(p.name || '')}">
   <label for="pf-email">E-mail</label><input id="pf-email" value="${esc(p.email || '')}" disabled>
-  <div class="fg"><label for="pf-phone">WhatsApp/telefone</label><input id="pf-phone" value="${esc(p.phone || '')}" placeholder="(11) 99999-0000"><label for="pf-city">Cidade</label><input id="pf-city" value="${esc(p.city || '')}" placeholder="Curitiba"></div>
+  <div class="fg"><label for="pf-phone">WhatsApp/telefone<input id="pf-phone" value="${esc(p.phone || '')}" placeholder="(11) 99999-0000"></label><label for="pf-city">Cidade<input id="pf-city" value="${esc(p.city || '')}" placeholder="Curitiba"></label></div>
   <label for="pf-niche">Nicho</label><input id="pf-niche" value="${esc(p.niche || '')}" placeholder="receitas rápidas para quem trabalha fora">
   <label for="pf-bio">Bio curta</label><textarea id="pf-bio" placeholder="Ajudo [público] a [resultado]">${esc(p.bio || '')}</textarea>
-  <div class="fg"><label for="pf-social">Perfil/Instagram</label><input id="pf-social" value="${esc(p.socialUrl || '')}" placeholder="@seuperfil ou https://..."><label for="pf-followers">Seguidores</label><input id="pf-followers" type="number" min="0" value="${Number(p.followers || 0)}"></div>
+  <div class="fg"><label for="pf-social">Perfil/Instagram<input id="pf-social" value="${esc(p.socialUrl || '')}" placeholder="@seuperfil ou https://..."></label><label for="pf-followers">Seguidores<input id="pf-followers" type="number" min="0" value="${Number(p.followers || 0)}"></label></div>
   <label for="pf-objective">Objetivo com marcas</label><select id="pf-objective">${['fechar parcerias pagas', 'criar portfólio', 'aumentar engajamento', 'preparar mídia kit'].map(x => `<option${(p.objective || 'fechar parcerias pagas') === x ? ' selected' : ''}>${x}</option>`).join('')}</select>
   <div style="margin-top:18px"><button class="btn lime" id="pf-save" type="button">Salvar perfil</button></div>
   </div></div></div>`;
@@ -993,6 +994,7 @@ function renderProfile() {
 let aiPreset = 'geral';
 let aiContext = 'Painel inicial do aluno';
 let aiHistory = [];
+let aiPending = '';
 function aiAdd(log, classe, texto) {
   const bloco = document.createElement('div');
   bloco.className = 'ai-msg ' + classe;
@@ -1004,6 +1006,26 @@ function aiGrow(el) {
   if (!el) return;
   el.style.height = 'auto';
   el.style.height = Math.min(el.scrollHeight || 52, 180) + 'px';
+}
+function abrirVersiaComMensagem(pergunta) {
+  if (!USER || !USER.hasAiAddon) return toast('A Versia é um adicional do checkout.');
+  aiPending = pergunta;
+  if (location.hash === '#ia') flushAiPending();
+  else location.hash = 'ia';
+}
+function flushAiPending() {
+  if (!aiPending) return;
+  const input = $('#ail-q');
+  const form = $('#ail-form');
+  const botao = $('#ail-send');
+  if (!input || !form) return;
+  const pergunta = aiPending;
+  aiPending = '';
+  input.value = pergunta;
+  aiGrow(input);
+  if (botao) botao.disabled = false;
+  if (form.requestSubmit) form.requestSubmit();
+  else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
 }
 function aiProfileContext() {
   const v = (S.v && S.v.niche) || {};
@@ -1069,9 +1091,12 @@ document.addEventListener('keydown', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'ai-form') {
-    const pergunta = ($('#ai-q').value || '').trim();
+    const input = $('#ai-q');
+    const pergunta = (input.value || '').trim();
     if (!pergunta) return;
-    aiAsk(pergunta, { log: $('#ai-log'), input: $('#ai-q'), button: $('#ai-send'), mode: $('#ai-mode'), foot: $('#ai-foot') });
+    input.value = '';
+    aiGrow(input);
+    abrirVersiaComMensagem(pergunta);
   }
   if (e.target.id === 'ail-form') {
     const pergunta = ($('#ail-q').value || '').trim();
@@ -1314,10 +1339,9 @@ function sair() {
   setToken('');
   USER = null;
   aiHistory = [];
+  aiPending = '';
   const logIa = $('#ail-log');
   if (logIa) logIa.innerHTML = '<div class="ai-msg ia">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. A Versia usa o contexto da tela e o seu perfil.</div>';
-  const logWidget = $('#ai-log');
-  if (logWidget) logWidget.innerHTML = '<div class="ai-msg ia">Escolha um tema acima e escreva sua pergunta. Se o seu nicho já estiver no Laboratório, a Versia usa essa informação.</div>';
   syncHeader();
   if (location.hash !== '#home') location.hash = 'home';
   else route();

@@ -556,7 +556,8 @@ const TD={
   prop:['Organiza escopo, prazo, pagamento, uso de imagem e relatório em um documento enviável.','Proposta completa para apresentar à marca.'],
   agenda:['Reúne datas de campanhas e nichos para você planejar contatos com antecedência.','Calendário de datas e 20 filtros de nicho.']
 };
-$('#ltools').innerHTML=TL.map((x,i)=>`<details class="tc"><summary><span class="ic">${x[1]}</span><div><h3>${x[2]}</h3><p>${x[3]}</p><small>${LT[i][3]}</small></div></summary><div class="tc-body"><p>${esc(TD[x[0]][0])}</p><b>${esc(TD[x[0]][1])}</b></div></details>`).join('');
+const TI=Object.keys(TD);
+$('#ltools').innerHTML=LT.map((x,i)=>`<details class="tc"><summary><span class="ic">${x[0]}</span><div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}</small></div></summary><div class="tc-body"><p>${esc(TD[TI[i]][0])}</p><b>${esc(TD[TI[i]][1])}</b></div></details>`).join('');
 
 function grid(){$('#grid').innerHTML=M.map((m,i)=>card(m,i,1)).join('');const p=total();$('#pg').textContent=p+'% concluído';$('#pgb').style.width=p+'%';$('#stats').innerHTML=stats();const inicial=(me()||'C').slice(0,1).toUpperCase();const foto=(USER&&USER.avatarUrl)?`<img src="${esc(USER.avatarUrl)}" alt="">`:`<span style="font-size:1rem">${esc(inicial)}</span>`;$('#hi').innerHTML=`<span style="display:inline-flex;align-items:center;gap:12px"><span class="pf-photo" style="width:42px;height:42px;border-radius:14px;flex:none">${foto}</span>Olá, ${esc(me()||'criador(a)')}</span>`;const temAI=!!(USER&&USER.hasAiAddon);$('#ai-widget').style.display=temAI?'block':'none';$('#ai-locked').style.display=temAI?'none':'block';$('#ai-fab').style.display=temAI?'':'none'}
 function crm(n){const c=C[n],r=S.r[n]||[];let h=`<h3>${c.h}</h3><div class="fg"><label>${c.a}<input id="ra"></label><label>${c.b}<input id="rb"></label>${c.v?'<label>Valor (R$)<input id="rv" type="number"></label>':''}</div><button class="btn sm" data-add="${n}">Adicionar</button><div style="margin-top:12px">`;

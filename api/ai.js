@@ -20,6 +20,49 @@ function normalizar(texto, limite = 4000) {
   return String(texto == null ? '' : texto).trim().slice(0, limite);
 }
 
+function montarHistorico(historico) {
+  if (!Array.isArray(historico)) return [];
+  const mensagens = historico.slice(-12).map(item => {
+    if (!item || typeof item !== 'object') return null;
+    const texto = normalizar(item.text || item.content, 2000);
+    if (!texto) return null;
+    const role = item.role === 'assistant' || item.role === 'model' ? 'model' : 'user';
+    return { role, parts: [{ text: texto }] };
+  }).filter(Boolean);
+  const resultado = [];
+  for (const mensagem of mensagens) {
+    const anterior = resultado[resultado.length - 1];
+    if (anterior && anterior.role === mensagem.role) anterior.parts[0].text += '\n\n' + mensagem.parts[0].text;
+    else resultado.push(mensagem);
+  }
+  while (resultado.length && resultado[0].role === 'model') resultado.shift();
+  return resultado;
+}
+
+function limparAbertura(texto, podeSeApresentar) {
+  let resposta = String(texto || '').trim();
+  const saudacao = /^(?:oi|olá|ola|e aí|e ai|tudo bem|bom dia|boa tarde|boa noite)(?=[\s!,.…?-]|$)[\s!,.…?-]*/i;
+  let removeu = true;
+  while (removeu) {
+    removeu = false;
+    const proximo = resposta.replace(saudacao, '').trim();
+    if (proximo !== resposta) {
+      resposta = proximo;
+      removeu = true;
+    }
+  }
+  if (!podeSeApresentar) {
+    const antesDaIntro = resposta;
+    resposta = resposta
+      .replace(/^(?:sou a versia|aqui é a versia)(?:\s*,?\s*(?:a\s+)?assistente do influverso)?(?:\s*,?\s*e)?[\s.!?:,-]*/i, '')
+      .replace(/^como versia,?\s*/i, '')
+      .replace(/^(?:como posso (?:te )?ajudar\??|em que posso ajudar\??)\s*/i, '')
+      .trim();
+    if (resposta && resposta !== antesDaIntro) resposta = resposta.charAt(0).toUpperCase() + resposta.slice(1);
+  }
+  return resposta || 'Me diga o que você quer resolver agora e eu sigo direto ao ponto.';
+}
+
 function limparPerfil(perfil) {
   const perfilLimpo = perfil && typeof perfil === 'object' ? perfil : {};
   const campos = ['nome', 'nicho', 'publico', 'objetivo', 'cidade', 'bio'];
@@ -59,10 +102,11 @@ function respostaFallback(mensagem, preset) {
   return `Versia em modo offline. ${dicas[preset] || dicas.geral}\n\nPergunta registrada: "${normalizar(mensagem, 180)}"`.trim();
 }
 
-async function chamarGemini(apiKey, modelo, instrucoes, mensagem) {
+async function chamarGemini(apiKey, modelo, instrucoes, mensagem, historico = []) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelo)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const controlador = new AbortController();
   const temporizador = setTimeout(() => controlador.abort(), 25000);
+  const contents = historico.concat([{ role: 'user', parts: [{ text: mensagem }] }]);
 
   try {
     const resposta = await fetch(url, {
@@ -71,8 +115,8 @@ async function chamarGemini(apiKey, modelo, instrucoes, mensagem) {
       signal: controlador.signal,
       body: JSON.stringify({
         system_instruction: { parts: [{ text: instrucoes }] },
-        contents: [{ role: 'user', parts: [{ text: mensagem }] }],
-        generationConfig: { temperature: 0.7, maxOutputTokens: 700 }
+        contents,
+        generationConfig: { temperature: 0.65, maxOutputTokens: 900 }
       })
     });
     const dados = await resposta.json().catch(() => ({}));
@@ -118,13 +162,17 @@ module.exports = async function handler(req, res) {
   const perfil = limparPerfil(corpo.profileContext);
   const contextoTela = normalizar(corpo.context, 1000);
   const contexto = buildKnowledgeContext(mensagem, preset);
+  const historico = montarHistorico(corpo.history);
   const instrucoes = [
     contexto,
     `TAREFA DO PRESET (${preset}): ${PRESETS[preset]}`,
     `ONDE O ALUNO ESTÁ: ${contextoTela || 'Painel inicial'}`,
     `PERFIL DO ALUNO: ${JSON.stringify(perfil)}`,
-    'IDENTIDADE: você é a Versia, assistente do InfluVerso, e pode dizer seu nome quando fizer sentido.',
-    'REGRAS: responda em português do Brasil; use no máximo 12 linhas; prefira listas curtas; não invente dados; se faltar informação, faça no máximo 3 perguntas objetivas; mencione a ferramenta do portal quando ela ajudar.'
+    'IDENTIDADE: você é a Versia, assistente do InfluVerso. Só diga seu nome se o aluno perguntar quem você é.',
+    'CONVERSA CONTÍNUA: esta conversa pode já estar em andamento. NUNCA comece com Oi, Olá, Tudo bem, Bom dia, Boa tarde ou Boa noite. NUNCA se apresente no início da resposta. Não diga que é uma assistente nem repita a pergunta do aluno. Continue diretamente do ponto em que a conversa está.',
+    'CONHECIMENTO: use o método dos 6 módulos, as 24 ferramentas e o perfil do aluno. Se o histórico mostrar uma decisão já tomada, não recomece nem peça os mesmos dados. Avance com o próximo passo.',
+    'BASE DE DECISÃO: priorize ações realistas para micro e médios criadores; fale em reais; não prometa viralização nem resultados garantidos; nunca recomende comprar seguidores ou engajamento; proteja o criador com escopo, prazo, uso de imagem e sinal.',
+    'REGRAS: responda em português do Brasil; texto simples sem markdown; no máximo 12 linhas; listas curtas com hífen; não invente dados nem métricas; se faltar informação, faça no máximo 2 perguntas objetivas; mencione a ferramenta do portal quando ela ajudar.'
   ].join('\n\n');
 
   const apiKey = process.env.GEMINI_API_KEY;
@@ -134,10 +182,12 @@ module.exports = async function handler(req, res) {
     return res.status(200).json({ reply: respostaFallback(mensagem, preset), fallback: true, mode: 'offline' });
   }
 
-  const resposta = await chamarGemini(apiKey, modelo, instrucoes, mensagem);
+  const resposta = await chamarGemini(apiKey, modelo, instrucoes, mensagem, historico);
   if (!resposta) {
     return res.status(200).json({ reply: respostaFallback(mensagem, preset), fallback: true, mode: 'offline', reason: 'gemini-indisponivel' });
   }
 
-  return res.status(200).json({ reply: resposta, fallback: false, mode: 'gemini', model: modelo });
+  const perguntaIdentidade = /quem (?:é|e) voc[êe]|qual (?:é|e) o seu nome|seu nome|o que voc[êe] (?:é|e|faz)|se apresente/i.test(mensagem);
+  const respostaLimpa = limparAbertura(resposta, perguntaIdentidade);
+  return res.status(200).json({ reply: respostaLimpa, fallback: false, mode: 'gemini', model: modelo });
 };

@@ -68,6 +68,27 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 @media(max-width:760px){.pf-grid{grid-template-columns:1fr}.pf-photo{width:140px;height:140px}}
 @media(max-width:420px){.stp{gap:5px}.stp li{font-size:.72rem;padding:7px 4px}.tool{padding:18px 16px}.panel{padding:22px 18px}.plan-l,.plan-r{padding:24px 18px}}
 @media(max-height:560px){.ia-page{min-height:0}.ia-page .ai-presets{max-height:20vh;overflow:auto}.ia-page .ai-log{min-height:140px;margin:8px 0}.ia-page .ai-form textarea{min-height:58px}}
+body.ai-page{overflow:hidden}
+body.ai-page header.top,body.ai-page #side,body.ai-page footer{display:none!important}
+body.ai-page main.wrap,body.portal.ai-page main.wrap{margin:0;max-width:none;padding:0;height:100dvh;overflow:hidden}
+body.ai-page main.wrap .view,body.portal.ai-page main.wrap .view{max-width:none}
+#v-ia.view{height:100dvh;padding:0;max-width:none}
+.ia-page{height:100dvh;min-height:0;border:0;border-radius:0;padding:calc(clamp(14px,2.2vw,24px) + env(safe-area-inset-top,0px)) clamp(14px,3vw,32px) calc(clamp(10px,2vw,20px) + env(safe-area-inset-bottom,0px));background:radial-gradient(circle at 50% 0,rgba(123,63,242,.10),transparent 42%),var(--bg);box-shadow:none}
+.ia-top,.ia-page .ai-presets,.ia-page .ai-log,.ia-page .ai-form,.ia-page .ai-foot{width:100%;max-width:980px;margin-left:auto;margin-right:auto}
+.ia-top{align-items:center}
+.ia-top h2{font-size:clamp(1.15rem,2vw,1.5rem)}
+.ia-actions{display:flex;align-items:center;gap:10px;flex:none}
+.ia-page .ai-presets{margin:12px auto 8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.ia-page .ai-presets::-webkit-scrollbar{display:none}
+.ia-page .ai-log{margin-top:0;margin-bottom:0;padding:18px clamp(2px,1vw,10px) 12px;background:transparent;border:0;border-radius:0;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.ia-page .ai-msg{font-size:clamp(.95rem,1.5vw,1.02rem);line-height:1.65;padding:12px 16px;max-width:min(88%,760px)}
+.ia-page .ai-msg.ia{max-width:min(92%,820px)}
+.ia-page .ai-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;padding-top:10px}
+.ia-page .ai-form textarea{height:52px;min-height:52px;max-height:180px;padding:14px 18px;border-radius:24px;background:var(--surf);resize:none;overflow-y:auto}
+.ia-page .ai-form .btn{height:52px;border-radius:24px;padding:0 22px}
+.ia-page .ai-foot{margin-top:8px;text-align:center}
+@media(max-width:760px){#v-ia.view{height:100dvh;padding:0}.ia-page{height:100dvh;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(8px + env(safe-area-inset-bottom,0px))}.ia-top{gap:8px;flex-wrap:nowrap}.ia-top>div:first-child{min-width:0;flex:1}.ia-top h2{font-size:1.12rem}.ia-top .sub2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ia-actions .tag{display:none}.ia-actions .btn{padding:8px 12px}.ia-page .ai-presets{margin:8px auto 6px}.ia-page .ai-log{padding:12px 0}.ia-page .ai-msg{max-width:94%;font-size:.96rem;padding:10px 13px}.ia-page .ai-form{grid-template-columns:minmax(0,1fr) auto;gap:8px}.ia-page .ai-form textarea{height:48px;min-height:48px;padding:12px 14px;border-radius:20px}.ia-page .ai-form .btn{width:auto;height:48px;padding:0 16px;border-radius:20px}.ia-page .ai-foot{font-size:.72rem}}
+@media(max-height:560px){.ia-page{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}.ia-top h2{font-size:1.05rem}.ia-top .sub2{display:none}.ia-page .ai-presets{max-height:none;margin:6px auto}.ia-page .ai-log{padding-top:6px}.ia-page .ai-form textarea{height:44px;min-height:44px}.ia-page .ai-form .btn{height:44px}}
 @media(max-width:820px){.mod{grid-template-columns:1fr}nav{display:none}.phone{transform:none}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
@@ -244,19 +265,19 @@ textarea{width:100%;min-width:0;max-width:100%;min-height:96px;padding:12px 14px
 <div class="ai-head"><div><h3 style="margin:0 0 4px">Versia</h3><p class="sub2" style="margin:0">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. Ela usa o método do Mapa do Criador.</p></div><span class="tag" id="ai-mode">Versia pronta</span></div>
 <div class="ai-presets" id="ai-presets"><button type="button" class="ai-chip on" data-ai-preset="geral">Geral</button><button type="button" class="ai-chip" data-ai-preset="nicho">Nicho</button><button type="button" class="ai-chip" data-ai-preset="bio">Bio</button><button type="button" class="ai-chip" data-ai-preset="kit">Mídia kit</button><button type="button" class="ai-chip" data-ai-preset="preco">Preço</button><button type="button" class="ai-chip" data-ai-preset="prospeccao">Prospecção</button><button type="button" class="ai-chip" data-ai-preset="contrato">Contrato</button><button type="button" class="ai-chip" data-ai-preset="conteudo">Conteúdo</button><button type="button" class="ai-chip" data-ai-preset="relatorio">Relatório</button></div>
 <div class="ai-log" id="ai-log" role="log" aria-live="polite"><div class="ai-msg ia">Escolha um tema acima e escreva sua pergunta. Se o seu nicho já estiver no Laboratório, a Versia usa essa informação.</div></div>
-<form class="ai-form" id="ai-form"><textarea id="ai-q" placeholder="Ex.: como precificar um Reels para uma marca local?" required></textarea><button class="btn lime" id="ai-send" type="submit">Perguntar</button></form>
-<div class="ai-foot" id="ai-foot">30 perguntas por hora. As respostas são sugestões práticas, não promessas de resultado.</div>
+<form class="ai-form" id="ai-form"><textarea id="ai-q" rows="1" enterkeyhint="send" placeholder="Ex.: como precificar um Reels para uma marca local?" required></textarea><button class="btn lime" id="ai-send" type="submit">Perguntar</button></form>
+<div class="ai-foot" id="ai-foot">Enter envia · Shift+Enter quebra linha · 30 perguntas por hora. As respostas são sugestões práticas, não promessas de resultado.</div>
 </div>
 <div class="box" id="ai-locked" style="display:none;margin-bottom:22px"><b>Versia</b><p class="sub2">Ative a Versia dentro dos módulos e ferramentas por R$ 14,90, sem perder seu acesso atual.</p><div class="fg"><label for="ai-addon-cpf">CPF para o checkout</label><input id="ai-addon-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div><button class="btn ghost sm" id="ai-addon-btn" style="margin-top:12px">Adicionar Versia</button></div>
 <div class="grid" id="grid"></div></div>
 
 <div class="view" id="v-ia">
 <div class="ia-page">
-<div class="ia-top"><div><span class="chip">✨ Versia</span><h2>Conversa aberta com a Versia</h2><p class="sub2" style="margin:0" id="ail-context">Contexto do portal</p></div><span class="tag" id="ail-mode">Versia pronta</span></div>
+<div class="ia-top"><div><span class="chip">✨ Versia</span><h2>Conversa com a Versia</h2><p class="sub2" style="margin:0" id="ail-context">Contexto do portal</p></div><div class="ia-actions"><span class="tag" id="ail-mode">Versia pronta</span><a class="btn ghost sm" href="#app">← Voltar</a></div></div>
 <div class="ai-presets"><button type="button" class="ai-chip on" data-ai-preset="geral">Geral</button><button type="button" class="ai-chip" data-ai-preset="nicho">Nicho</button><button type="button" class="ai-chip" data-ai-preset="bio">Bio</button><button type="button" class="ai-chip" data-ai-preset="kit">Mídia kit</button><button type="button" class="ai-chip" data-ai-preset="preco">Preço</button><button type="button" class="ai-chip" data-ai-preset="prospeccao">Prospecção</button><button type="button" class="ai-chip" data-ai-preset="contrato">Contrato</button><button type="button" class="ai-chip" data-ai-preset="conteudo">Conteúdo</button><button type="button" class="ai-chip" data-ai-preset="relatorio">Relatório</button></div>
 <div class="ai-log" id="ail-log" role="log" aria-live="polite"><div class="ai-msg ia">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. A Versia usa o contexto da tela e o seu perfil.</div></div>
-<form class="ai-form" id="ail-form"><textarea id="ail-q" placeholder="Ex.: como adaptar esta entrega para uma marca local?" required></textarea><button class="btn lime" id="ail-send" type="submit">Perguntar</button></form>
-<div class="ai-foot" id="ail-foot">30 perguntas por hora. As respostas são sugestões práticas, não promessas de resultado.</div>
+<form class="ai-form" id="ail-form"><textarea id="ail-q" rows="1" enterkeyhint="send" placeholder="Ex.: como adaptar esta entrega para uma marca local?" required></textarea><button class="btn lime" id="ail-send" type="submit">Perguntar</button></form>
+<div class="ai-foot" id="ail-foot">Enter envia · Shift+Enter quebra linha · 30 perguntas por hora.</div>
 </div>
 </div>
 
@@ -971,12 +992,18 @@ function renderProfile() {
 
 let aiPreset = 'geral';
 let aiContext = 'Painel inicial do aluno';
+let aiHistory = [];
 function aiAdd(log, classe, texto) {
   const bloco = document.createElement('div');
   bloco.className = 'ai-msg ' + classe;
   bloco.textContent = texto;
   log.appendChild(bloco);
   log.scrollTop = log.scrollHeight;
+}
+function aiGrow(el) {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight || 52, 180) + 'px';
 }
 function aiProfileContext() {
   const v = (S.v && S.v.niche) || {};
@@ -992,21 +1019,30 @@ function aiProfileContext() {
   };
 }
 async function aiAsk(pergunta, refs) {
+  if (!pergunta || !refs || !refs.log || !refs.input || (refs.button && refs.button.disabled)) return;
+  const anteriores = aiHistory.slice(-12);
+  aiHistory.push({ role: 'user', text: pergunta });
+  if (aiHistory.length > 24) aiHistory = aiHistory.slice(-24);
   aiAdd(refs.log, 'eu', pergunta);
   refs.input.value = '';
-  refs.button.disabled = true;
+  aiGrow(refs.input);
+  if (refs.button) refs.button.disabled = true;
   if (refs.mode) refs.mode.textContent = 'Pensando...';
   try {
-    const res = await api('/api/ai', { method: 'POST', body: JSON.stringify({ message: pergunta, preset: aiPreset, context: aiContext, profileContext: aiProfileContext() }) });
-    aiAdd(refs.log, 'ia', res.reply || 'Não consegui responder.');
+    const res = await api('/api/ai', { method: 'POST', body: JSON.stringify({ message: pergunta, history: anteriores, preset: aiPreset, context: aiContext, profileContext: aiProfileContext() }) });
+    const resposta = res.reply || 'Não consegui responder.';
+    aiAdd(refs.log, 'ia', resposta);
+    aiHistory.push({ role: 'assistant', text: resposta });
+    if (aiHistory.length > 24) aiHistory = aiHistory.slice(-24);
     if (refs.mode) refs.mode.textContent = res.fallback ? 'Versia offline' : 'Versia pronta';
-    if (refs.foot) refs.foot.textContent = res.fallback ? 'Versia temporariamente indisponível. Tente novamente em instantes.' : `Versia · ${res.model || 'gemini'} · 30 perguntas por hora.`;
+    if (refs.foot) refs.foot.textContent = res.fallback ? 'Versia temporariamente indisponível. Tente novamente em instantes.' : `Versia · ${res.model || 'gemini'} · Enter envia · 30 perguntas por hora.`;
   } catch (err) {
     aiAdd(refs.log, 'erro', err.message);
     if (refs.mode) refs.mode.textContent = 'Tente novamente';
   } finally {
-    refs.button.disabled = false;
+    if (refs.button) refs.button.disabled = false;
     refs.input.focus();
+    refs.log.scrollTop = refs.log.scrollHeight;
   }
 }
 document.addEventListener('click', e => {
@@ -1019,6 +1055,16 @@ document.addEventListener('click', e => {
     if (!USER || !USER.hasAiAddon) return toast('A Versia é um adicional do checkout.');
     location.hash = 'ia';
   }
+});
+document.addEventListener('keydown', e => {
+  const t = e.target;
+  if (!t || (t.id !== 'ai-q' && t.id !== 'ail-q')) return;
+  if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
+  e.preventDefault();
+  const form = t.closest('form');
+  if (!form) return;
+  if (form.requestSubmit) form.requestSubmit();
+  else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
@@ -1035,6 +1081,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   const t = e.target;
+  if (t.id === 'ai-q' || t.id === 'ail-q') aiGrow(t);
   if (t.dataset.t) { (S.v[t.dataset.t] = S.v[t.dataset.t] || {})[t.dataset.id] = t.value; save(); $('#out').innerHTML = T[t.dataset.t].o(val(t.dataset.t)); }
   if (t.dataset.tx) { S.tx[t.dataset.tx] = t.value; save(); fbar(); }
   if (t.dataset.iv) { (S.v.insta = S.v.insta || {})[t.dataset.iv] = t.value; save(); $('#igo').innerHTML = igOut(S.v.insta); }
@@ -1266,6 +1313,11 @@ function sair() {
   forgetPayment();
   setToken('');
   USER = null;
+  aiHistory = [];
+  const logIa = $('#ail-log');
+  if (logIa) logIa.innerHTML = '<div class="ai-msg ia">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. A Versia usa o contexto da tela e o seu perfil.</div>';
+  const logWidget = $('#ai-log');
+  if (logWidget) logWidget.innerHTML = '<div class="ai-msg ia">Escolha um tema acima e escreva sua pergunta. Se o seu nicho já estiver no Laboratório, a Versia usa essa informação.</div>';
   syncHeader();
   if (location.hash !== '#home') location.hash = 'home';
   else route();

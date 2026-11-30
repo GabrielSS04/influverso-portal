@@ -18,14 +18,17 @@ model User {
   codeExpiresAt    DateTime?
   hasAccess        Boolean   @default(false)
   hasBumpAgenda    Boolean   @default(false)
+  hasAiAddon       Boolean   @default(false)
   isAdmin          Boolean   @default(false)
+  avatarUrl        String?   @db.Text
+  phone            String?
+  niche            String?
+  bio              String?
+  city             String?
+  socialUrl        String?
+  objective        String?
+  followers        Int?
   progressState    Json      @default("{}")
-  igConnected      Boolean   @default(false)
-  igUserId         String?
-  igUsername       String?
-  igAccessToken    String?
-  igTokenExpiresAt DateTime?
-  igSnapshot       Json?
   payments         Payment[]
   createdAt        DateTime  @default(now())
   updatedAt        DateTime  @updatedAt
@@ -40,6 +43,7 @@ model Payment {
   status        String   @default("pending")
   amount        Float
   includeBump   Boolean  @default(false)
+  includeAi     Boolean  @default(false)
   pixQrCode     String?
   pixQrBase64   String?  @db.Text
   createdAt     DateTime @default(now())

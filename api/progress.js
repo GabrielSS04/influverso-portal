@@ -10,7 +10,7 @@ module.exports = async function handler(req, res) {
     if (req.method === 'GET') {
       const user = await prisma.user.findUnique({
         where: { id: decoded.userId },
-        select: { progressState: true, hasAccess: true, hasBumpAgenda: true, igConnected: true, igUsername: true, igSnapshot: true }
+        select: { progressState: true, hasAccess: true, hasBumpAgenda: true }
       });
       return res.status(200).json(user);
     }

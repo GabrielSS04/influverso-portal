@@ -69,7 +69,7 @@ module.exports = async function handler(req, res) {
 
       return res.status(200).json({
         token,
-        user: { id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified, hasAccess: user.hasAccess },
+        user: { id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified, hasAccess: user.hasAccess, hasAiAddon: false },
         devCode: mailRes.devCode || undefined
       });
     }
@@ -124,8 +124,10 @@ module.exports = async function handler(req, res) {
         token,
         user: {
           id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified,
-          hasAccess: user.hasAccess, hasBumpAgenda: user.hasBumpAgenda, progressState: user.progressState,
-          igConnected: user.igConnected, igUsername: user.igUsername, igSnapshot: user.igSnapshot
+          hasAccess: user.hasAccess, hasBumpAgenda: user.hasBumpAgenda, hasAiAddon: user.hasAiAddon,
+          progressState: user.progressState, avatarUrl: user.avatarUrl, phone: user.phone,
+          niche: user.niche, bio: user.bio, city: user.city, socialUrl: user.socialUrl,
+          objective: user.objective, followers: user.followers
         }
       });
     }
@@ -139,8 +141,10 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({
         user: {
           id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified,
-          hasAccess: user.hasAccess, hasBumpAgenda: user.hasBumpAgenda, progressState: user.progressState,
-          igConnected: user.igConnected, igUsername: user.igUsername, igSnapshot: user.igSnapshot
+          hasAccess: user.hasAccess, hasBumpAgenda: user.hasBumpAgenda, hasAiAddon: user.hasAiAddon,
+          progressState: user.progressState, avatarUrl: user.avatarUrl, phone: user.phone,
+          niche: user.niche, bio: user.bio, city: user.city, socialUrl: user.socialUrl,
+          objective: user.objective, followers: user.followers
         }
       });
     }

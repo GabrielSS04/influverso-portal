@@ -5,7 +5,7 @@ const { buildKnowledgeContext } = require('../lib/influverso-knowledge');
 const quotas = new Map();
 
 const PRESETS = {
-  geral: 'Responda como Versia, assistente do InfluVerso. Seja prática, em português do Brasil, com passos curtos e um próximo passo concreto.',
+  geral: 'Responda como a Versia, mentora próxima e prática do InfluVerso. Comece pela resposta, use o histórico e feche com um próximo passo concreto.',
   nicho: 'Ajude a definir nicho com assunto específico, público específico e problema resolvido. Use os 3 círculos: gosta, sabe, mercado procura.',
   bio: 'Sugira até 4 opções de bio entre 50 e 150 caracteres, com assunto, resultado e contato para parcerias.',
   kit: 'Monte ou revise um mídia kit com capa, público, números com contexto, formatos e contato. Nunca invente métricas.',
@@ -16,8 +16,51 @@ const PRESETS = {
   relatorio: 'Transforme métricas em relatório para a marca: resultado, interpretação e proposta de continuidade.'
 };
 
+const SAUDACAO_INICIO = /^(?:oi|ol[áa]|ola|e a[íi]|tudo bem|bom dia|boa tarde|boa noite)(?=[\s!,.…?-]|$)[\s!,.…?-]*/i;
+const SAUDACAO_INICIO_SEM_ESPACO = /^(?:oi|ol[áa]|ola|e a[íi]|tudo bem|bom dia|boa tarde|boa noite)(?=[\s!,.…?-]|$)/i;
+
 function normalizar(texto, limite = 4000) {
   return String(texto == null ? '' : texto).trim().slice(0, limite);
+}
+
+function ehSaudacao(texto) {
+  const original = normalizar(texto, 300).toLowerCase();
+  if (!original) return false;
+  const base = original
+    .replace(/\bversia\b/g, ' ')
+    .replace(/\btudo bem\b/g, ' ')
+    .replace(/[^a-záàâãéêíóôõúç\s]/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return /^(?:oi|ol[áa]|ola|e a[íi]|bom dia|boa tarde|boa noite)$/.test(base)
+    || (!base && /\btudo bem\b/.test(original));
+}
+
+function saudacaoPara(texto) {
+  const t = String(texto || '').toLowerCase();
+  if (/bom dia/.test(t)) return 'Bom dia!';
+  if (/boa tarde/.test(t)) return 'Boa tarde!';
+  if (/boa noite/.test(t)) return 'Boa noite!';
+  if (/^tudo bem/.test(t.trim())) return 'Tudo bem!';
+  if (/e a[íi]/.test(t)) return 'E aí!';
+  if (/ol[áa]|ola/.test(t)) return 'Olá!';
+  return 'Oi!';
+}
+
+function removerIntroducao(texto) {
+  let resposta = String(texto || '').trim();
+  const introEmQualquerLugar = /(?:^|[\s.!?])(?:eu\s+)?(?:sou a versia|aqui é a versia)(?:\s*,?\s*(?:a\s+)?assistente do influverso)?(?:\s*,?\s*e)?[\s.!?:,-]*/gi;
+  const introNoInicio = /^como versia,?\s*|^(?:como posso (?:te )?ajudar\??|em que posso ajudar\??)\s*/i;
+  let anterior;
+  do {
+    anterior = resposta;
+    resposta = resposta
+      .replace(introEmQualquerLugar, ' ')
+      .replace(introNoInicio, '')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
+  } while (resposta !== anterior);
+  return resposta;
 }
 
 function montarHistorico(historico) {
@@ -39,25 +82,27 @@ function montarHistorico(historico) {
   return resultado;
 }
 
-function limparAbertura(texto, podeSeApresentar) {
+function limparAbertura(texto, podeSeApresentar, podeCumprimentar) {
   let resposta = String(texto || '').trim();
-  const saudacao = /^(?:oi|olá|ola|e aí|e ai|tudo bem|bom dia|boa tarde|boa noite)(?=[\s!,.…?-]|$)[\s!,.…?-]*/i;
-  let removeu = true;
-  while (removeu) {
-    removeu = false;
-    const proximo = resposta.replace(saudacao, '').trim();
-    if (proximo !== resposta) {
-      resposta = proximo;
-      removeu = true;
+  if (!podeCumprimentar) {
+    let removeu = true;
+    while (removeu) {
+      removeu = false;
+      const proximo = resposta.replace(SAUDACAO_INICIO, '').trim();
+      if (proximo !== resposta) {
+        resposta = proximo;
+        removeu = true;
+      }
     }
   }
   if (!podeSeApresentar) {
     const antesDaIntro = resposta;
-    resposta = resposta
-      .replace(/^(?:sou a versia|aqui é a versia)(?:\s*,?\s*(?:a\s+)?assistente do influverso)?(?:\s*,?\s*e)?[\s.!?:,-]*/i, '')
-      .replace(/^como versia,?\s*/i, '')
-      .replace(/^(?:como posso (?:te )?ajudar\??|em que posso ajudar\??)\s*/i, '')
-      .trim();
+    resposta = removerIntroducao(resposta);
+    const saudacao = resposta.match(SAUDACAO_INICIO);
+    if (saudacao) {
+      const resto = removerIntroducao(resposta.slice(saudacao[0].length).trimStart());
+      resposta = `${saudacao[0].trimEnd()} ${resto}`.trim();
+    }
     if (resposta && resposta !== antesDaIntro) resposta = resposta.charAt(0).toUpperCase() + resposta.slice(1);
   }
   return resposta || 'Me diga o que você quer resolver agora e eu sigo direto ao ponto.';
@@ -163,16 +208,25 @@ module.exports = async function handler(req, res) {
   const contextoTela = normalizar(corpo.context, 1000);
   const contexto = buildKnowledgeContext(mensagem, preset);
   const historico = montarHistorico(corpo.history);
+  const primeiraInteracao = historico.length === 0;
+  const mensagemEhSaudacao = ehSaudacao(mensagem);
+  const podeCumprimentar = mensagemEhSaudacao || (primeiraInteracao && SAUDACAO_INICIO_SEM_ESPACO.test(mensagem));
   const instrucoes = [
     contexto,
     `TAREFA DO PRESET (${preset}): ${PRESETS[preset]}`,
     `ONDE O ALUNO ESTÁ: ${contextoTela || 'Painel inicial'}`,
     `PERFIL DO ALUNO: ${JSON.stringify(perfil)}`,
-    'IDENTIDADE: você é a Versia, assistente do InfluVerso. Só diga seu nome se o aluno perguntar quem você é.',
-    'CONVERSA CONTÍNUA: esta conversa pode já estar em andamento. NUNCA comece com Oi, Olá, Tudo bem, Bom dia, Boa tarde ou Boa noite. NUNCA se apresente no início da resposta. Não diga que é uma assistente nem repita a pergunta do aluno. Continue diretamente do ponto em que a conversa está.',
-    'CONHECIMENTO: use o método dos 6 módulos, as 24 ferramentas e o perfil do aluno. Se o histórico mostrar uma decisão já tomada, não recomece nem peça os mesmos dados. Avance com o próximo passo.',
+    `SAUDAÇÃO ATUAL: ${podeCumprimentar ? 'pode responder ao cumprimento do aluno em uma frase curta e já avance com uma pergunta ou direção útil.' : 'NÃO cumprimente, não se apresente e comece direto pela resposta.'}`,
+    `PRIMEIRA INTERAÇÃO: ${primeiraInteracao ? 'sim. Se o aluno cumprimentou, pode dizer em uma frase curta que você é a Versia.' : 'não. Não se apresente novamente, mesmo que o aluno cumprimente.'}`,
+    'IDENTIDADE: você é a Versia, assistente do InfluVerso. Fale como uma mentora próxima: calorosa, segura, brasileira e direta. Só diga seu nome se o aluno perguntar quem você é ou se for a primeira saudação da conversa.',
+    'CONVERSA CONTÍNUA: use o histórico. Não repita saudação, apresentação ou a pergunta do aluno quando a conversa já estiver em andamento. Continue do ponto em que estava e avance.',
+    'ESTILO: português do Brasil natural; frases curtas; sem markdown; no máximo 12 linhas; listas curtas com hífen; evite "Claro!", "Com certeza!" e "Vamos lá!" como muleta; use o nome do aluno só quando soar natural; não termine todas as respostas com pergunta.',
+    'PROFUNDIDADE: comece pela resposta, entregue algo acionável e inclua exemplo ou próximo passo. Se a pergunta for vaga, ofereça dois caminhos objetivos. Se faltar um dado essencial, faça no máximo 2 perguntas.',
+    'EXEMPLOS DE TOM (adapte, não copie literal): aluno diz "Oi, Versia" -> "Oi! Tudo bem? Me diga o que você quer resolver hoje: nicho, bio, preço ou prospecção?"; aluno diz "Como faço minha bio?" -> "Comece com [nicho] para [público] + resultado + contato. Exemplo: ... Quer que eu monte 3 versões?"; aluno diz "E agora?" com histórico -> continue do último ponto, sem cumprimentar.',
+    'ANTES DE RESPONDER: verifique se está cumprimentando sem o aluno ter cumprimentado, se está se apresentando de novo, se repetiu a pergunta ou se faltou um próximo passo. Corrija antes de enviar.',
+    'CONHECIMENTO: use o método dos 6 módulos, as 24 ferramentas e o perfil do aluno. Se o histórico mostrar uma decisão já tomada, não recomece nem peça os mesmos dados.',
     'BASE DE DECISÃO: priorize ações realistas para micro e médios criadores; fale em reais; não prometa viralização nem resultados garantidos; nunca recomende comprar seguidores ou engajamento; proteja o criador com escopo, prazo, uso de imagem e sinal.',
-    'REGRAS: responda em português do Brasil; texto simples sem markdown; no máximo 12 linhas; listas curtas com hífen; não invente dados nem métricas; se faltar informação, faça no máximo 2 perguntas objetivas; mencione a ferramenta do portal quando ela ajudar.'
+    'REGRAS: não invente dados nem métricas; se citar ferramenta do portal, diga o nome exato; respeite o contexto da tela e o que o aluno já sabe.'
   ].join('\n\n');
 
   const apiKey = process.env.GEMINI_API_KEY;
@@ -188,6 +242,13 @@ module.exports = async function handler(req, res) {
   }
 
   const perguntaIdentidade = /quem (?:é|e) voc[êe]|qual (?:é|e) o seu nome|seu nome|o que voc[êe] (?:é|e|faz)|se apresente/i.test(mensagem);
-  const respostaLimpa = limparAbertura(resposta, perguntaIdentidade);
+  const podeSeApresentar = perguntaIdentidade || (podeCumprimentar && primeiraInteracao);
+  let respostaLimpa = limparAbertura(resposta, podeSeApresentar, podeCumprimentar);
+  if (podeCumprimentar && respostaLimpa && !SAUDACAO_INICIO_SEM_ESPACO.test(respostaLimpa)) {
+    respostaLimpa = `${saudacaoPara(mensagem)} ${respostaLimpa}`;
+  }
+  if (podeCumprimentar && respostaLimpa && respostaLimpa.replace(SAUDACAO_INICIO, '').trim() === '') {
+    respostaLimpa += ' Como posso ajudar hoje?';
+  }
   return res.status(200).json({ reply: respostaLimpa, fallback: false, mode: 'gemini', model: modelo });
 };

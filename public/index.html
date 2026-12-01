@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1159058589940873');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1159058589940873&ev=PageView&noscript=1" alt=""></noscript>
 <title>InfluVerso · Mapa do Criador</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -189,6 +202,124 @@ textarea{width:100%;min-width:0;max-width:100%;min-height:96px;padding:12px 14px
 .bd{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.bd span{display:grid;place-items:center;gap:2px;width:92px;padding:10px 4px;border-radius:16px;background:var(--bg);font-size:1.7rem;filter:grayscale(1);opacity:.45}.bd span.on{filter:none;opacity:1;border:2px solid var(--lime)}.bd small{font-size:.68rem;font-weight:600;text-align:center;color:var(--ink)}
 .cf{position:fixed;top:-30px;z-index:30;font-style:normal;font-size:1.6rem;animation:fall 2s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.cf{display:none}}
+body.home-view{background:#07040D}
+body.home-view #header-public,body.home-view #header-member{--glass:rgba(7,4,13,.8);--line:rgba(160,130,255,.2);--ink:#F7F1FF;--mut:#B8A6D4;background:var(--glass);border-bottom-color:var(--line);color:var(--ink)}
+body.home-view #header-public .logo{background:linear-gradient(135deg,#C7B3FF,#FF8BC0 58%,#B8FF5A);-webkit-background-clip:text;background-clip:text}
+body.home-view #header-public nav a{color:var(--mut)}
+body.home-view #header-public .lp{color:#D6C8EC;border-color:rgba(168,136,255,.24)}
+body.home-view #header-public .btn.ghost{color:#F7F1FF;border-color:rgba(168,136,255,.32)}
+body.home-view footer{border-color:rgba(168,136,255,.16);color:#9F8FBB}
+#v-home{--bg:#0B0616;--surf:#151024;--ink:#F7F1FF;--mut:#B9A8D6;--line:rgba(168,136,255,.18);--glass:rgba(11,6,22,.72);--pri:#8B5CF6;--pink:#FF4FA3;--lime:#B8FF5A;--grad:linear-gradient(135deg,#8B5CF6,#FF4FA3 62%,#68F0B5);color:var(--ink);position:relative;isolation:isolate;padding-top:8px}
+#v-home::before{content:"";position:absolute;inset:-100px -30px auto;height:1120px;pointer-events:none;z-index:0;background:radial-gradient(900px 520px at 10% -6%,rgba(139,92,246,.22),transparent 62%),radial-gradient(700px 430px at 92% 6%,rgba(104,240,181,.09),transparent 62%),linear-gradient(rgba(255,255,255,.032) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.032) 1px,transparent 1px);background-size:auto,auto,64px 64px,64px 64px;-webkit-mask-image:linear-gradient(#000 0 70%,transparent 94%);mask-image:linear-gradient(#000 0 70%,transparent 94%)}
+#v-home>*{position:relative;z-index:1}
+#v-home .sub2{color:var(--mut)}
+#v-home .s{margin-top:clamp(60px,8vw,104px)}
+#v-home .box,#v-home .card,#v-home .tc,#v-home .faq details{background:linear-gradient(180deg,rgba(28,19,48,.8),rgba(13,8,25,.9));border-color:rgba(168,136,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.24);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#v-home .card:hover,#v-home .tc:hover,#v-home .box[data-tilt]:hover{border-color:rgba(255,79,163,.5);box-shadow:0 24px 60px rgba(139,92,246,.22)}
+#v-home .card::before{background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,79,163,.16),transparent 64%)}
+#v-home .btn.ghost{color:#F7F1FF;border-color:rgba(168,136,255,.32)}
+#v-home .tag{color:#A996C8}
+.hv-rule{height:1px;max-width:920px;margin:clamp(44px,7vw,82px) auto 0;background:linear-gradient(90deg,transparent,rgba(168,136,255,.5),rgba(104,240,181,.22),transparent)}
+.hv-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#B8FF5A;margin-bottom:10px}
+.hv-eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.hv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.hv-head h2{margin-bottom:8px}.hv-head p{margin:0;max-width:64ch}
+.hv-pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(168,136,255,.24);background:rgba(255,255,255,.04);border-radius:99px;padding:7px 12px;font-size:.76rem;font-weight:700;color:#D8C9F0;white-space:nowrap}
+.hv-hero{background:radial-gradient(640px 420px at 82% 8%,rgba(139,92,246,.32),transparent 62%),radial-gradient(520px 380px at 6% 94%,rgba(104,240,181,.1),transparent 60%),linear-gradient(165deg,#150C29,#0A0615 56%,#160D2B);border:1px solid rgba(180,150,255,.18);border-radius:36px;box-shadow:0 40px 120px rgba(76,29,149,.34),inset 0 1px 0 rgba(255,255,255,.08);padding:clamp(28px,5.5vw,68px);grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(30px,5vw,54px);align-items:center;overflow:visible;color:var(--ink)}
+.hv-hero::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:linear-gradient(rgba(255,255,255,.038) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.038) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse at 72% 22%,#000,transparent 74%);mask-image:radial-gradient(ellipse at 72% 22%,#000,transparent 74%);pointer-events:none}
+.hv-hero::after{content:"";position:absolute;right:-90px;bottom:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.26),transparent 66%);filter:blur(12px);pointer-events:none}
+.hv-hero-copy{position:relative;z-index:2}
+.hv-chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.055);border:1px solid rgba(180,150,255,.24);color:#E9DFFF;border-radius:99px;padding:6px 13px;font-size:.82rem;font-weight:700;margin-bottom:16px;backdrop-filter:blur(10px)}
+.hv-chip .dot{width:7px;height:7px;box-shadow:0 0 10px var(--lime),0 0 22px rgba(255,79,163,.7)}
+.hv-hero h1{font-size:clamp(2.35rem,4.9vw,4.15rem);max-width:13ch;letter-spacing:-.045em;margin-bottom:18px;background:linear-gradient(118deg,#FFFFFF,#E3D6FF 52%,#C8FF7A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hv-hero .sub{color:#CBBBE5;font-size:1.08rem;max-width:55ch;margin-bottom:0}
+.hv-proof{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px;padding-top:20px;border-top:1px solid rgba(168,136,255,.16)}
+.hv-stack{display:flex}.hv-stack span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:#fff;border:2px solid #120A24;margin-left:-9px;background:linear-gradient(135deg,#8B5CF6,#FF4FA3)}.hv-stack span:first-child{margin-left:0}
+.hv-proof small{color:#B9A8D6;font-size:.8rem;line-height:1.4}.hv-proof small b{display:block;color:#F7F1FF;font-size:.88rem}
+.hv-stage{position:relative;min-height:500px;display:grid;place-items:center;perspective:1200px}
+.hv-orbit{position:absolute;border-radius:50%;border:1px solid rgba(168,136,255,.16);pointer-events:none}.hv-orbit-a{width:390px;height:390px}.hv-orbit-b{width:510px;height:510px;border-style:dashed;opacity:.45}
+.hv-dash{position:relative;z-index:2;width:min(100%,420px);background:linear-gradient(180deg,rgba(31,21,55,.94),rgba(12,8,24,.97));border:1px solid rgba(190,160,255,.2);border-radius:26px;padding:18px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transform:rotateY(-7deg) rotateX(3deg)}
+.hv-dash-top{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:.67rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#CBBBE5}
+.hv-dash-top .hv-dot{width:7px;height:7px;border-radius:50%;background:#68F0B5;box-shadow:0 0 12px rgba(104,240,181,.8)}
+.hv-live{margin-left:auto;color:#A8FFC9;background:rgba(104,240,181,.1);border:1px solid rgba(104,240,181,.22);border-radius:99px;padding:3px 8px;font-size:.61rem;letter-spacing:0;text-transform:none}
+.hv-dash-main{display:flex;justify-content:space-between;gap:14px;align-items:flex-end;padding:4px 2px 12px}
+.hv-dash-main small{display:block;color:#9F8FBB;font-size:.7rem;margin-bottom:3px}.hv-dash-main strong{display:block;font:800 1.8rem 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}.hv-dash-main span{display:inline-block;margin-top:5px;color:#A8FFC9;font-size:.68rem;font-weight:700}
+.hv-spark{width:118px;flex:none}.hv-spark svg{display:block;width:100%;height:54px}
+.hv-stat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.hv-stat-row div{border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);border-radius:13px;padding:9px 10px}.hv-stat-row small{display:block;color:#9F8FBB;font-size:.63rem}.hv-stat-row b{display:block;font-size:.9rem;margin-top:2px}
+.hv-notify{display:flex;align-items:center;gap:10px;padding:11px;border-radius:15px;background:linear-gradient(135deg,rgba(104,240,181,.13),rgba(139,92,246,.1));border:1px solid rgba(104,240,181,.22)}
+.hv-pix{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(104,240,181,.16);color:#A8FFC9;font-size:.66rem;font-weight:800;flex:none}
+.hv-notify div{flex:1;min-width:0}.hv-notify b{display:block;font-size:.75rem}.hv-notify small{display:block;color:#B9A8D6;font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-ok{font-size:.62rem;font-weight:800;color:#A8FFC9;background:rgba(104,240,181,.12);border:1px solid rgba(104,240,181,.2);border-radius:99px;padding:3px 7px;white-space:nowrap}
+.hv-mini-kit{display:flex;align-items:center;gap:9px;margin-top:10px;padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
+.hv-mini-kit .hv-avatar{width:31px;height:31px;border-radius:10px;font-size:.68rem}.hv-mini-kit div:nth-child(2){flex:1;min-width:0}.hv-mini-kit b{display:block;font-size:.72rem}.hv-mini-kit small{display:block;color:#9F8FBB;font-size:.62rem}
+.hv-kpi{text-align:right}.hv-kpi b{display:block;color:#C8FF7A;font-size:.8rem}.hv-kpi small{display:block;color:#9F8FBB;font-size:.6rem}
+.hv-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#8B5CF6,#FF4FA3);color:#fff;font-weight:800;font-size:.8rem;flex:none;border:1px solid rgba(255,255,255,.18)}
+.hv-float{position:absolute;z-index:3;background:rgba(20,13,38,.9);border:1px solid rgba(168,136,255,.2);border-radius:18px;padding:12px 14px;box-shadow:0 24px 55px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hv-float-kit{top:0;right:-10px;width:190px;animation:hvfloat 6s ease-in-out infinite}
+.hv-float-crm{bottom:-2px;left:-18px;width:218px;animation:hvfloat 7s ease-in-out infinite reverse}
+.hv-float-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.67rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#CBBBE5;margin-bottom:9px}.hv-float-head span{font-size:.58rem;color:#C8FF7A;background:rgba(184,255,90,.1);border:1px solid rgba(184,255,90,.2);border-radius:99px;padding:2px 6px;letter-spacing:0;text-transform:none}
+.hv-metric{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:7px}.hv-metric span{font-size:.63rem;color:#9F8FBB}.hv-metric b{font-size:1rem;color:#fff}
+.hv-pipeline{display:flex;gap:4px;margin:7px 0}.hv-pipeline i{height:5px;border-radius:99px;background:rgba(255,255,255,.09);flex:1;overflow:hidden}.hv-pipeline i::after{content:"";display:block;height:100%;width:var(--p);background:var(--grad)}
+.hv-crm-row{display:flex;justify-content:space-between;gap:8px;font-size:.61rem;color:#B9A8D6;padding:5px 0;border-top:1px solid rgba(255,255,255,.06)}.hv-crm-row em{font-style:normal;color:#A8FFC9}
+@keyframes hvfloat{50%{transform:translateY(-9px)}}
+.hv-path{position:relative;overflow:hidden}.hv-path::after{content:"";position:absolute;width:180px;height:180px;right:-70px;bottom:-80px;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.18),transparent 68%);pointer-events:none}
+.hv-path-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}.hv-path-head h3{margin:0}
+.hv-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;color:#E9DFFF;background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(255,79,163,.16));border:1px solid rgba(168,136,255,.24)}
+.hv-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hv-kicker{font-size:.68rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#B8FF5A;margin-bottom:3px}
+#v-home .panel{position:relative;overflow:hidden;background:radial-gradient(600px 300px at 82% 0,rgba(104,240,181,.12),transparent 60%),linear-gradient(150deg,#17102B,#090512);border:1px solid rgba(184,255,90,.18);box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.06)}
+#v-home .panel::after{content:"";position:absolute;width:280px;height:280px;right:-90px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.16),transparent 66%);pointer-events:none}
+#v-home .panel label{color:#D9FFA1;position:relative;z-index:1}
+#v-home .panel h2,#v-home .panel p,#v-home .panel input{position:relative;z-index:1}
+#v-home .leds div{background:rgba(255,255,255,.05);border-color:rgba(184,255,90,.22);backdrop-filter:blur(10px)}
+.hv-mod-cover{height:168px;padding:13px;align-items:stretch;justify-content:space-between;gap:9px;flex-direction:column;background:radial-gradient(240px 160px at 88% 8%,rgba(139,92,246,.22),transparent 68%),linear-gradient(150deg,#1D1237,#0D0819)!important}
+.hv-mod-cover b{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px)}
+.mp{flex:1;min-height:0;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07);padding:9px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.mp-row{display:flex;align-items:center;gap:7px}.mp-row b{font-size:.64rem}.mp-row small{display:block;color:#9F8FBB;font-size:.52rem}
+.mp-avatar{width:25px;height:25px;border-radius:8px;background:linear-gradient(135deg,#8B5CF6,#FF4FA3);display:grid;place-items:center;font-size:.55rem;font-weight:800;color:#fff;flex:none}
+.mp-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}.mp-tags span{font-size:.46rem;border:1px solid rgba(168,136,255,.2);background:rgba(139,92,246,.1);border-radius:99px;padding:2px 5px;color:#CBBBE5}
+.mp-doc{flex:1;border-radius:8px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06);padding:7px;display:grid;gap:5px;align-content:start}.mp-line{height:4px;border-radius:99px;background:rgba(255,255,255,.13)}.mp-line.p{background:linear-gradient(90deg,#8B5CF6,#FF4FA3)}.mp-line.g{background:#68F0B5;width:50%!important}
+.mp-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto}.mp-stats span{font-size:.48rem;color:#9F8FBB;background:rgba(255,255,255,.04);border-radius:6px;padding:4px}.mp-stats b{display:block;font-size:.62rem;color:#fff}
+.mp-bars{display:flex;align-items:flex-end;gap:4px;height:44px;margin-top:auto}.mp-bars i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#FF4FA3,#8B5CF6);height:var(--h);opacity:.85}
+.mp-pipe{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;flex:1}.mp-pipe div{border-radius:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:4px;display:grid;gap:3px;align-content:start}.mp-pipe i{height:11px;border-radius:3px;background:rgba(139,92,246,.45)}.mp-pipe i:nth-child(2){background:rgba(255,79,163,.38)}.mp-pipe i:nth-child(3){background:rgba(104,240,181,.32)}
+.mp-check{display:grid;gap:5px;flex:1;align-content:center}.mp-check span{display:flex;align-items:center;gap:5px;font-size:.52rem;color:#CBBBE5}.mp-check i{width:9px;height:9px;border-radius:3px;border:1px solid rgba(104,240,181,.5);background:rgba(104,240,181,.15);flex:none}
+.hv-tool-groups{display:grid;gap:28px;margin-top:28px}.hv-tool-group h3{display:flex;align-items:center;gap:10px;font-size:1rem;margin:0 0 12px;color:#E9DFFF}.hv-tool-group h3 span{font-size:.64rem;background:rgba(184,255,90,.1);border:1px solid rgba(184,255,90,.2);border-radius:99px;padding:2px 8px;color:#C8FF7A;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#v-home .tc .ic{font:800 .72rem 'Bricolage Grotesque',sans-serif;letter-spacing:.02em;color:#E9DFFF;background:linear-gradient(135deg,rgba(139,92,246,.32),rgba(255,79,163,.16));border:1px solid rgba(168,136,255,.22)}
+#v-home .tc small{color:#C8FF7A;opacity:.75}
+.hv-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.hv-before,.hv-after{position:relative;border-radius:24px;padding:26px;border:1px solid rgba(168,136,255,.18);overflow:hidden;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hv-before{background:linear-gradient(160deg,rgba(45,22,36,.72),rgba(13,8,20,.9))}
+.hv-after{background:radial-gradient(300px 180px at 88% 0,rgba(104,240,181,.14),transparent 66%),linear-gradient(160deg,rgba(24,40,36,.72),rgba(9,16,14,.9));border-color:rgba(104,240,181,.22)}
+.hv-compare-label{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:99px;padding:5px 10px;border:1px solid rgba(255,79,163,.3);color:#FF9EC7;background:rgba(255,79,163,.08)}
+.hv-after .hv-compare-label{border-color:rgba(104,240,181,.3);color:#A8FFC9;background:rgba(104,240,181,.08)}
+.hv-before ul,.hv-after ul{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.hv-before li,.hv-after li{display:flex;gap:10px;font-size:.94rem;color:#CBBBE5;line-height:1.45}
+.hv-before li::before,.hv-after li::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:800;margin-top:1px}
+.hv-before li::before{content:"×";background:rgba(255,79,163,.14);color:#FF9EC7}
+.hv-after li::before{content:"→";background:rgba(104,240,181,.14);color:#A8FFC9}
+#v-home .ai-sales{background:radial-gradient(520px 300px at 90% 0,rgba(139,92,246,.24),transparent 64%),linear-gradient(150deg,rgba(28,18,50,.86),rgba(9,6,17,.92));border-color:rgba(168,136,255,.2)}
+.hv-chat{background:linear-gradient(180deg,rgba(26,18,48,.96),rgba(10,6,20,.97));border:1px solid rgba(168,136,255,.2);border-radius:24px;padding:16px;box-shadow:0 28px 70px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hv-chat-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid rgba(168,136,255,.14);margin-bottom:12px}.hv-chat-top div:nth-child(2){flex:1;min-width:0}.hv-chat-top b{display:block;font-size:.86rem}.hv-chat-top small{display:block;color:#9F8FBB;font-size:.66rem}
+.hv-chat .hv-bubble{border-radius:16px;padding:10px 12px;font-size:.84rem;line-height:1.5;margin-bottom:9px;max-width:92%}
+.hv-chat .hv-bubble.eu{margin-left:auto;background:linear-gradient(135deg,rgba(139,92,246,.34),rgba(255,79,163,.2));border:1px solid rgba(168,136,255,.22);color:#F7F1FF}
+.hv-chat .hv-bubble.ia{margin-right:auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#D8C9F0}
+.hv-typing{display:inline-flex;gap:4px;align-items:center;padding:8px 11px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);margin-bottom:9px}.hv-typing i{width:5px;height:5px;border-radius:50%;background:#CBBBE5;animation:blink 1.2s infinite}.hv-typing i:nth-child(2){animation-delay:.15s}.hv-typing i:nth-child(3){animation-delay:.3s}
+.hv-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.hv-quick span{font-size:.64rem;font-weight:700;color:#CBBBE5;background:rgba(255,255,255,.045);border:1px solid rgba(168,136,255,.18);border-radius:99px;padding:4px 8px}
+#v-home .plan{background:linear-gradient(150deg,rgba(28,18,50,.88),rgba(9,6,17,.94));border-color:rgba(168,136,255,.2);box-shadow:0 32px 80px rgba(76,29,149,.28)}
+#v-home .plan-l{background:radial-gradient(480px 300px at 82% 0,rgba(255,79,163,.16),transparent 62%),linear-gradient(160deg,#1B1032,#090512)}
+#v-home .pv{color:#C8FF7A;text-shadow:0 0 30px rgba(184,255,90,.35)}
+#v-home .plan-r{background:rgba(255,255,255,.018)}#v-home .plan-r li{color:#E1D6F4}#v-home .plan-r li::before{background:var(--lime);color:#0B0616}
+#v-home .faq details{border-radius:18px}#v-home .faq summary{color:#F0E8FF}
+@media(max-width:980px){.hv-hero{grid-template-columns:1fr;overflow:hidden;padding:clamp(26px,6vw,48px)}.hv-stage{min-height:430px}.hv-float-kit{right:0}.hv-float-crm{left:0}}
+@media(max-width:760px){.hv-hero h1{max-width:16ch}.hv-stage{min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:12px}.hv-dash{width:100%;transform:none}.hv-float{position:relative;inset:auto;width:100%;animation:none}.hv-orbit{display:none}.hv-compare-grid{grid-template-columns:1fr}.hv-head{align-items:flex-start}}
+@media(max-width:520px){.hv-hero{border-radius:26px;padding:24px 18px}.hv-hero .acts .btn{width:100%;text-align:center}.hv-proof{gap:10px}.hv-dash{padding:14px}.hv-stat-row{grid-template-columns:1fr}.hv-notify{flex-wrap:wrap}.hv-before,.hv-after{padding:20px}.hv-rule{margin-top:52px}}
+.hv-essential{display:inline-block;margin-left:6px;font-style:normal;color:#C8FF7A;background:rgba(184,255,90,.1);border:1px solid rgba(184,255,90,.2);border-radius:99px;padding:1px 6px;font-size:.62rem;letter-spacing:.04em;text-transform:uppercase}
+.ai-quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding-top:2px}
+.ai-quick-btn{border:1px solid rgba(139,92,246,.3);background:rgba(139,92,246,.08);color:var(--ink);border-radius:99px;padding:8px 12px;font:700 .8rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;transition:background .18s,border-color .18s,transform .18s;text-align:left}
+.ai-quick-btn:hover{background:rgba(139,92,246,.16);border-color:rgba(255,79,163,.45);transform:translateY(-1px)}
+.ai-quick-btn:active{transform:translateY(0)}
+@media(max-width:520px){.ai-quick-btn{flex:1 1 46%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.hv-float{animation:none!important}}
 </style>
 </head>
 <body>
@@ -203,28 +334,46 @@ textarea{width:100%;min-width:0;max-width:100%;min-height:96px;padding:12px 14px
 <main class="wrap">
 
 <div class="view" id="v-home">
-<div class="hero"><div><span class="chip">✨ InfluVerso · Mapa do Criador</span>
+<div class="hero hv-hero" id="home-top">
+<div class="hv-hero-copy">
+<span class="hv-chip"><i class="dot"></i> InfluVerso · Mapa do Criador</span>
 <h1>Seu perfil já tem cara de marca. Agora ele precisa render.</h1>
 <p class="sub">6 módulos guiados, 24 ferramentas prontas, perfil com foto, progresso salvo e a Versia para tirar dúvidas dentro do Mapa. Tudo no navegador, sem mensalidade.</p>
-<div class="acts"><a class="btn lime" href="#checkout">Quero acesso imediato</a><a class="btn ghost" href="#versia" data-s="versia">Conhecer a Versia</a></div></div>
-<div style="position:relative"><div class="phone"><div class="scr"><div class="sts"><div class="ring"><span>🧑‍🎤</span></div><div class="ring"><span>💄</span></div><div class="ring"><span>🏋️</span></div><div class="ring"><span>🍳</span></div></div>
-<div class="feed"><i style="background:linear-gradient(135deg,#FF9F6E,#FF3D8B)">🎬</i><i style="background:linear-gradient(135deg,#7B3FF2,#4DA3FF)">📸</i><i style="background:linear-gradient(135deg,#D7FF4A,#4DD6A0)">✨</i><i style="background:linear-gradient(135deg,#FF3D8B,#7B3FF2)">🛍️</i><i style="background:linear-gradient(135deg,#FFB27A,#D7FF4A)">💸</i><i style="background:linear-gradient(135deg,#4DA3FF,#FF3D8B)">🔥</i></div></div>
-<span class="stk" style="top:30px;left:-34px">Proposta enviada ✅</span><span class="stk" style="bottom:50px;right:-30px">Campanha paga 💸</span></div></div></div>
+<div class="acts"><a class="btn lime" href="#checkout">Quero acesso imediato</a><a class="btn ghost" href="#versia" data-s="versia">Conhecer a Versia</a></div>
+<div class="hv-proof"><div class="hv-stack" aria-hidden="true"><span>AS</span><span>MC</span><span>JP</span><span>+</span></div><small><b>Mapa completo</b>6 módulos · 24 ferramentas · Versia opcional</small><span class="hv-pill">Pagamento único</span></div>
+</div>
+<div class="hv-stage" aria-hidden="true">
+<div class="hv-orbit hv-orbit-a"></div><div class="hv-orbit hv-orbit-b"></div>
+<div class="hv-dash">
+<div class="hv-dash-top"><i class="hv-dot"></i> Painel do criador <span class="hv-live">ao vivo</span></div>
+<div class="hv-dash-main"><div><small>Receita de parcerias</small><strong>R$ 2.480</strong><span>+38% neste mês</span></div><div class="hv-spark"><svg viewBox="0 0 120 54"><defs><linearGradient id="hvg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FF4FA3"/><stop offset="1" stop-color="#68F0B5"/></linearGradient></defs><path d="M2 45 C14 38 18 42 28 33 S44 30 54 24 S72 28 82 17 S102 15 118 4" fill="none" stroke="url(#hvg)" stroke-width="2.5" stroke-linecap="round"/><path d="M2 45 C14 38 18 42 28 33 S44 30 54 24 S72 28 82 17 S102 15 118 4 L118 54 L2 54 Z" fill="url(#hvg)" opacity=".1"/></svg></div></div>
+<div class="hv-stat-row"><div><small>Propostas abertas</small><b>7 marcas</b></div><div><small>Engajamento médio</small><b>6,8%</b></div></div>
+<div class="hv-notify"><span class="hv-pix">Pix</span><div><b>Campanha paga</b><small>Loja Aurora · Reels + Stories</small></div><span class="hv-ok">R$ 780</span></div>
+<div class="hv-mini-kit"><span class="hv-avatar">AS</span><div><b>@ana.cria</b><small>Beleza · 12,4k seguidores</small></div><div class="hv-kpi"><b>6,8%</b><small>engaj.</small></div></div>
+</div>
+<div class="hv-float hv-float-kit"><div class="hv-float-head">Mídia kit <span>pronto</span></div><div class="hv-metric"><span>Alcance médio</span><b>48,2k</b></div><div class="hv-pipeline"><i style="--p:86%"></i><i style="--p:64%"></i><i style="--p:42%"></i></div></div>
+<div class="hv-float hv-float-crm"><div class="hv-float-head">CRM <span>3 marcas</span></div><div class="hv-crm-row"><span>Loja Aurora</span><em>Proposta</em></div><div class="hv-crm-row"><span>Café Nômade</span><em>Negociação</em></div><div class="hv-crm-row"><span>Studio Lima</span><em>Fechado</em></div></div>
+</div>
+</div>
 
 <div class="mq" aria-hidden="true"><div></div></div>
-<section class="s"><div class="two"><div class="box"><h3>Ainda não comecei 🌱</h3><p class="sub2">Comece pelo Módulo 0: nicho, bio e primeiros posts.</p></div>
-<div class="box"><h3>Já posto e quero ganhar com marcas 🚀</h3><p class="sub2">Siga dos Módulos 1 a 5: mídia kit, preço, prospecção, campanhas e relatório.</p></div></div></section>
+<section class="s"><div class="two"><div class="box hv-path"><div class="hv-path-head"><span class="hv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V10"/><path d="M6 20V14"/><path d="M18 20V4"/><path d="M4 20h16"/></svg></span><div><div class="hv-kicker">Trilha inicial</div><h3>Ainda não comecei</h3></div></div><p class="sub2">Comece pelo Módulo 0: nicho, bio e primeiros posts.</p></div>
+<div class="box hv-path"><div class="hv-path-head"><span class="hv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 10 12l3 3 7-8"/><path d="M14 7h6v6"/></svg></span><div><div class="hv-kicker">Trilha de monetização</div><h3>Já posto e quero ganhar com marcas</h3></div></div><p class="sub2">Siga dos Módulos 1 a 5: mídia kit, preço, prospecção, campanhas e relatório.</p></div></div></section>
 
-<section class="s rv"><div class="panel"><h2>Teste: quanto você poderia cobrar?</h2><p>Arraste e veja uma estimativa para Reels e Stories. Na calculadora completa você ajusta engajamento e horas.</p><label for="sl">Seguidores: <b id="slv">5.000</b></label><input type="range" id="sl" min="500" max="100000" step="500" value="5000"><div class="leds"><div><span>1 Reels</span><b class="ln" id="d1"></b></div><div><span>3 Stories</span><b class="ln" id="d2"></b></div><div><span>Combo Reels + Stories</span><b class="ln" id="d3"></b></div></div></div></section>
-<section class="s" id="modulos"><h2>6 módulos para seguir passo a passo</h2><p class="sub2">Aulas curtas, laboratórios com entrega real, missões, quiz e XP. Seu progresso fica salvo e você retoma de onde parou, no celular ou no computador.</p><div class="grid" id="vit" style="margin-top:26px"></div>
-<h2 style="margin-top:80px">Caixa com 24 ferramentas</h2><p class="sub2">Abra uma para ver o que ela entrega. Use dentro dos módulos ou direto pela caixa, sem seguir ordem, e saia com algo pronto para copiar e adaptar.</p><div class="tg" id="ltools" style="margin-top:26px"></div></section>
+<section class="s rv"><div class="panel"><span class="hv-eyebrow">Simulador de cachê</span><h2>Teste: quanto você poderia cobrar?</h2><p>Arraste e veja uma estimativa para Reels e Stories. Na calculadora completa você ajusta engajamento e horas.</p><label for="sl">Seguidores: <b id="slv">5.000</b></label><input type="range" id="sl" min="500" max="100000" step="500" value="5000"><div class="leds"><div><span>1 Reels</span><b class="ln" id="d1"></b></div><div><span>3 Stories</span><b class="ln" id="d2"></b></div><div><span>Combo Reels + Stories</span><b class="ln" id="d3"></b></div></div></div></section>
+<div class="hv-rule"></div>
+<section class="s" id="modulos"><span class="hv-eyebrow">Etapa por etapa</span><div class="hv-head"><div><h2>6 módulos para seguir passo a passo</h2><p class="sub2">Aulas curtas, laboratórios com entrega real, missões, quiz e XP. Seu progresso fica salvo e você retoma de onde parou, no celular ou no computador.</p></div><span class="hv-pill">Do zero ao relatório</span></div><div class="grid" id="vit" style="margin-top:26px"></div>
+<div class="hv-head" style="margin-top:78px"><div><span class="hv-eyebrow">Caixa de ferramentas</span><h2 style="margin:0">24 ferramentas, com 13 essenciais para começar</h2><p class="sub2">Abra uma para ver o que ela entrega. Use dentro dos módulos ou direto pela caixa, sem seguir ordem, e saia com algo pronto para copiar e adaptar.</p></div><span class="hv-pill">13 essenciais + 11 avançadas</span></div><div id="ltools" class="hv-tool-groups"></div></section>
 
-<section class="s rv"><h2>Como funciona o Mapa</h2><div class="two" style="margin-top:24px"><div class="box" data-tilt><h3>🧭 Você se posiciona</h3><p class="sub2">Nicho, bio e mídia kit prontos com as ferramentas, sem travar na página em branco.</p></div><div class="box" data-tilt><h3>💸 Você sabe quanto cobrar</h3><p class="sub2">Calculadora de preço e de permuta para negociar sem se desvalorizar.</p></div><div class="box" data-tilt><h3>🤝 Você fecha e entrega</h3><p class="sub2">Scripts, proposta, CRM e relatório para transformar um contato em parceria recorrente.</p></div></div></section>
-<section class="s rv" id="versia"><div class="ai-sales"><div><span class="chip">Novo</span><h2>Versia: a assistente que conhece o seu Mapa</h2><p class="sub2">Ela responde dentro do portal usando o método dos 6 módulos, a ferramenta que você está usando e os dados do seu perfil. Menos dúvida solta, mais decisão pronta para executar.</p><ul><li>Reescreve bio, mídia kit, DMs e propostas no seu tom.</li><li>Ajuda a precificar e montar combos com o seu alcance real.</li><li>Explica cada etapa do módulo sem sair da página.</li></ul><div class="acts"><a class="btn lime" href="#checkout?ai=1">Quero acesso com Versia</a><a class="btn ghost" href="#oferta" data-s="oferta">Ver planos</a></div><small class="tag">Adicional opcional de R$ 14,90, pago uma única vez junto com o acesso.</small></div><div class="ai-chat"><div class="bubble eu">Como faço para cobrar mais sem perder a marca?</div><div class="bubble ia">Use o piso como mínimo, inclua o valor do uso de imagem e ofereça dois combos. Quer que eu monte a proposta com os seus números?</div><small>Versia · dentro do portal</small></div></div></section>
-<section class="s rv" id="oferta"><div class="plan"><div class="plan-l"><span class="chip">Acesso completo</span><div class="pv">R$ 24,90</div><p>Pagamento único, sem mensalidade. Pague com cartão ou Pix no Mercado Pago.</p><div class="acts"><a class="btn lime" href="#checkout">Quero acesso imediato</a><a class="btn ghost" href="#checkout?ai=1">Incluir Versia</a></div><small>Versia opcional por + R$ 14,90 no checkout.</small><small>Garantia de 7 dias: se não fizer sentido para você, devolvemos o valor.</small></div>
+<div class="hv-rule"></div>
+<section class="s rv"><span class="hv-eyebrow">Método</span><div class="hv-head"><div><h2>Como funciona o Mapa</h2><p class="sub2">Você não aprende por aprender. Cada etapa termina com uma peça pronta para usar na próxima conversa com uma marca.</p></div><span class="hv-pill">3 decisões que mudam o jogo</span></div><div class="two"><div class="box hv-path" data-tilt><div class="hv-path-head"><span class="hv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/></svg></span><div><div class="hv-kicker">Passo 01</div><h3>Você se posiciona</h3></div></div><p class="sub2">Nicho, bio e mídia kit prontos com as ferramentas, sem travar na página em branco.</p></div><div class="box hv-path" data-tilt><div class="hv-path-head"><span class="hv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><path d="M7 15h3"/></svg></span><div><div class="hv-kicker">Passo 02</div><h3>Você sabe quanto cobrar</h3></div></div><p class="sub2">Calculadora de preço e de permuta para negociar sem se desvalorizar.</p></div><div class="box hv-path" data-tilt><div class="hv-path-head"><span class="hv-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13v-2a4 4 0 0 1 8 0v2"/><path d="M4 13h16v7H4z"/><path d="M9 20v-3h6v3"/></svg></span><div><div class="hv-kicker">Passo 03</div><h3>Você fecha e entrega</h3></div></div><p class="sub2">Scripts, proposta, CRM e relatório para transformar um contato em parceria recorrente.</p></div></div></section>
+<div class="hv-rule"></div>
+<section class="s rv" id="comparacao"><span class="hv-eyebrow">Antes vs. depois</span><div class="hv-head"><div><h2>Antes vs. Depois do Mapa</h2><p class="sub2">O objetivo não é virar outra pessoa. É trocar improviso por um sistema simples de posicionamento, preço, prospecção e entrega.</p></div><span class="hv-pill">Mesmo perfil, outra postura</span></div><div class="hv-compare-grid"><div class="hv-before"><span class="hv-compare-label">Antes do Mapa</span><ul><li>Posta e espera a marca chamar no direct.</li><li>Não sabe quanto cobrar e aceita o primeiro número.</li><li>Mídia kit espalhado em prints e mensagens soltas.</li><li>Negocia no improviso, sem sinal nem escopo.</li></ul></div><div class="hv-after"><span class="hv-compare-label">Depois do Mapa</span><ul><li>Lista de 20 marcas e 5 abordagens por semana.</li><li>Tabela com piso, combos e permuta calculada.</li><li>Mídia kit, prova social e proposta em uma tela.</li><li>Briefing, contrato, CRM e relatório que puxam renovação.</li></ul></div></div></section>
+<section class="s rv" id="versia"><div class="ai-sales"><div><span class="hv-chip"><i class="dot"></i> Versia · copiloto do Mapa</span><h2>A assistente que conhece o seu Mapa</h2><p class="sub2">Ela responde dentro do portal usando o método dos 6 módulos, a ferramenta que você está usando e os dados do seu perfil. Menos dúvida solta, mais decisão pronta para executar.</p><ul><li>Reescreve bio, mídia kit, DMs e propostas no seu tom.</li><li>Ajuda a precificar e montar combos com o seu alcance real.</li><li>Explica cada etapa do módulo sem sair da página.</li></ul><div class="acts"><a class="btn lime" href="#checkout?ai=1">Quero acesso com Versia</a><a class="btn ghost" href="#oferta" data-s="oferta">Ver planos</a></div><small class="tag">Adicional opcional de R$ 14,90, pago uma única vez junto com o acesso.</small></div><div class="hv-chat"><div class="hv-chat-top"><span class="hv-avatar">V</span><div><b>Versia</b><small>copiloto do InfluVerso</small></div><span class="hv-live">online</span></div><div class="hv-bubble eu">Como faço para cobrar mais sem perder a marca?</div><div class="hv-bubble ia">Use o piso como mínimo, inclua o valor do uso de imagem e ofereça dois combos. Quer que eu monte a proposta com os seus números?</div><div class="hv-typing" aria-label="Versia digitando"><i></i><i></i><i></i></div><div class="hv-quick"><span>Gerar bio</span><span>Montar mídia kit</span><span>Avaliar permuta</span><span>Script de abordagem</span><span>Relatório</span></div></div></div></section>
+<section class="s rv" id="oferta"><span class="hv-eyebrow">Oferta</span><div class="plan"><div class="plan-l"><span class="chip">Acesso completo</span><div class="pv">R$ 24,90</div><p>Pagamento único, sem mensalidade. Pague com cartão ou Pix no Mercado Pago.</p><div class="acts"><a class="btn lime" href="#checkout">Quero acesso imediato</a><a class="btn ghost" href="#checkout?ai=1">Incluir Versia</a></div><small>Versia opcional por + R$ 14,90 no checkout.</small><small>Garantia de 7 dias: se não fizer sentido para você, devolvemos o valor.</small></div>
 <ul class="plan-r"><li>6 módulos com aulas, laboratórios, missões, quiz e progresso salvo com XP</li><li>24 ferramentas com descrição clara, abertura direta e saídas prontas para copiar</li><li>Agenda das Marcas inclusa, sem custo extra</li><li>Perfil com foto e dados que alimentam as ferramentas automaticamente</li><li>Versia, assistente opcional que conhece o seu perfil e o módulo aberto</li><li>Scripts, propostas e contratos prontos para adaptar e enviar</li><li>Acesso imediato pelo celular ou computador</li><li>Atualizações futuras incluídas</li></ul></div></section>
 
-<section class="s" id="duvidas"><h2>Dúvidas frequentes</h2><p class="sub2">Não encontrou a sua? Fale com o suporte pelo rodapé do site.</p><div class="faq" style="margin-top:26px"><details><summary>O que é o InfluVerso?</summary><p>O InfluVerso é a plataforma de ferramentas para criadores. O Mapa do Criador é o programa que você compra, e ele libera todos os módulos e ferramentas da plataforma.</p></details><details><summary>O que é a Versia?</summary><p>É a assistente do portal. Ela usa o conteúdo dos módulos, a ferramenta aberta e os dados que você preencheu no perfil para responder no seu contexto. É um adicional opcional de R$ 14,90, pago uma única vez.</p></details><details><summary>A Versia substitui as ferramentas?</summary><p>Não. Ela ajuda a usar as 24 ferramentas e a interpretar os resultados. Quem executa e decide o que enviar é você.</p></details><details><summary>O InfluVerso acessa o meu Instagram?</summary><p>Não. Você preenche manualmente os dados do seu perfil no Diagnóstico do Instagram. Nenhuma conexão com o Meta é necessária.</p></details><details><summary>Preciso baixar algum aplicativo?</summary><p>Não. Tudo funciona no navegador do celular ou do computador. Se quiser, dá para adicionar o site à tela inicial do celular.</p></details><details><summary>Quando recebo o acesso?</summary><p>Na hora. Assim que o pagamento é confirmado pelo Mercado Pago, seu acesso vitalício libera automaticamente no próprio site.</p></details><details><summary>Funciona com poucos seguidores?</summary><p>Sim. As ferramentas se ajustam ao seu tamanho atual, e o Módulo 1 mostra como montar um mídia kit convincente mesmo começando pequeno.</p></details><details><summary>É mensalidade?</summary><p>Não. O pagamento é único, e as atualizações futuras estão incluídas.</p></details></div></section>
+<section class="s" id="duvidas"><span class="hv-eyebrow">FAQ</span><h2>Dúvidas frequentes</h2><p class="sub2">Não encontrou a sua? Fale com o suporte pelo rodapé do site.</p><div class="faq" style="margin-top:26px"><details><summary>O que é o InfluVerso?</summary><p>O InfluVerso é a plataforma de ferramentas para criadores. O Mapa do Criador é o programa que você compra, e ele libera todos os módulos e ferramentas da plataforma.</p></details><details><summary>O que é a Versia?</summary><p>É a assistente do portal. Ela usa o conteúdo dos módulos, a ferramenta aberta e os dados que você preencheu no perfil para responder no seu contexto. É um adicional opcional de R$ 14,90, pago uma única vez.</p></details><details><summary>A Versia substitui as ferramentas?</summary><p>Não. Ela ajuda a usar as 24 ferramentas e a interpretar os resultados. Quem executa e decide o que enviar é você.</p></details><details><summary>O InfluVerso acessa o meu Instagram?</summary><p>Não. Você preenche manualmente os dados do seu perfil no Diagnóstico do Instagram. Nenhuma conexão com o Meta é necessária.</p></details><details><summary>Preciso baixar algum aplicativo?</summary><p>Não. Tudo funciona no navegador do celular ou do computador. Se quiser, dá para adicionar o site à tela inicial do celular.</p></details><details><summary>Quando recebo o acesso?</summary><p>Na hora. Assim que o pagamento é confirmado pelo Mercado Pago, seu acesso vitalício libera automaticamente no próprio site.</p></details><details><summary>Funciona com poucos seguidores?</summary><p>Sim. As ferramentas se ajustam ao seu tamanho atual, e o Módulo 1 mostra como montar um mídia kit convincente mesmo começando pequeno.</p></details><details><summary>É mensalidade?</summary><p>Não. O pagamento é único, e as atualizações futuras estão incluídas.</p></details></div></section>
 </div>
 
 <div class="view" id="v-checkout">
@@ -265,6 +414,7 @@ textarea{width:100%;min-width:0;max-width:100%;min-height:96px;padding:12px 14px
 <div class="box ai-widget" id="ai-widget">
 <div class="ai-head"><div><h3 style="margin:0 0 4px">Versia</h3><p class="sub2" style="margin:0">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. Ela usa o método do Mapa do Criador.</p></div><span class="tag" id="ai-mode">Versia pronta</span></div>
 <div class="ai-presets" id="ai-presets"><button type="button" class="ai-chip on" data-ai-preset="geral">Geral</button><button type="button" class="ai-chip" data-ai-preset="nicho">Nicho</button><button type="button" class="ai-chip" data-ai-preset="bio">Bio</button><button type="button" class="ai-chip" data-ai-preset="kit">Mídia kit</button><button type="button" class="ai-chip" data-ai-preset="preco">Preço</button><button type="button" class="ai-chip" data-ai-preset="prospeccao">Prospecção</button><button type="button" class="ai-chip" data-ai-preset="contrato">Contrato</button><button type="button" class="ai-chip" data-ai-preset="conteudo">Conteúdo</button><button type="button" class="ai-chip" data-ai-preset="relatorio">Relatório</button></div>
+<div class="ai-quick" aria-label="Atalhos da Versia"><button type="button" class="ai-quick-btn" data-ai-quick data-ai-mode="bio" data-ai-context="Módulo 0 · Gerar bio" data-ai-prompt="Gere 4 opções de bio para o meu perfil, entre 50 e 150 caracteres, com nicho, público, resultado e contato para parcerias.">Gerar bio</button><button type="button" class="ai-quick-btn" data-ai-quick data-ai-mode="kit" data-ai-context="Módulo 1 · Mídia kit" data-ai-prompt="Monte meu mídia kit em uma tela: capa, público, números com contexto, formatos, prova e contato. Se faltar algum dado, pergunte o essencial.">Montar Mídia Kit</button><button type="button" class="ai-quick-btn" data-ai-quick data-ai-mode="preco" data-ai-context="Módulo 2 · Cachê e permuta" data-ai-prompt="Avalie meu cachê e uma proposta de permuta considerando Reels, Stories, combo, horas, uso de imagem, exclusividade e frete. Se faltar dado, pergunte o essencial.">Avaliar Cachê/Permuta</button><button type="button" class="ai-quick-btn" data-ai-quick data-ai-mode="prospeccao" data-ai-context="Módulo 3 · Script de abordagem" data-ai-prompt="Escreva um script de abordagem para uma marca do meu nicho, com referência real, encaixe de público e convite para enviar uma proposta.">Script de Abordagem</button><button type="button" class="ai-quick-btn" data-ai-quick data-ai-mode="relatorio" data-ai-context="Módulo 5 · Relatório pós-campanha" data-ai-prompt="Monte um relatório pós-campanha com leitura dos números e uma proposta de continuidade para a marca.">Relatório Pós-Campanha</button></div>
 <form class="ai-form" id="ai-form"><textarea id="ai-q" rows="1" enterkeyhint="send" placeholder="Ex.: como precificar um Reels para uma marca local?" required></textarea><button class="btn lime" id="ai-send" type="submit">Perguntar</button></form>
 <div class="ai-foot" id="ai-foot">Ao enviar, a conversa completa abre com o seu histórico.</div>
 </div>
@@ -277,7 +427,7 @@ textarea{width:100%;min-width:0;max-width:100%;min-height:96px;padding:12px 14px
 <div class="ai-presets"><button type="button" class="ai-chip on" data-ai-preset="geral">Geral</button><button type="button" class="ai-chip" data-ai-preset="nicho">Nicho</button><button type="button" class="ai-chip" data-ai-preset="bio">Bio</button><button type="button" class="ai-chip" data-ai-preset="kit">Mídia kit</button><button type="button" class="ai-chip" data-ai-preset="preco">Preço</button><button type="button" class="ai-chip" data-ai-preset="prospeccao">Prospecção</button><button type="button" class="ai-chip" data-ai-preset="contrato">Contrato</button><button type="button" class="ai-chip" data-ai-preset="conteudo">Conteúdo</button><button type="button" class="ai-chip" data-ai-preset="relatorio">Relatório</button></div>
 <div class="ai-log" id="ail-log" role="log" aria-live="polite"><div class="ai-msg ia">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. A Versia usa o contexto da tela e o seu perfil.</div></div>
 <form class="ai-form" id="ail-form"><textarea id="ail-q" rows="1" enterkeyhint="send" placeholder="Ex.: como adaptar esta entrega para uma marca local?" required></textarea><button class="btn lime" id="ail-send" type="submit">Perguntar</button></form>
-<div class="ai-foot" id="ail-foot">Enter envia · Shift+Enter quebra linha · 30 perguntas por hora.</div>
+<div class="ai-foot" id="ail-foot">Enter envia · Shift+Enter quebra linha · até 6 perguntas por minuto e 80 por dia.</div>
 </div>
 </div>
 
@@ -493,7 +643,12 @@ async function api(path, opts = {}) {
   if (tk) headers['Authorization'] = 'Bearer ' + tk;
   const r = await fetch(path, Object.assign({}, opts, { headers }));
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(data.error || 'Erro na requisição.');
+  if (!r.ok) {
+    const err = new Error(data.error || 'Erro na requisição.');
+    err.status = r.status;
+    err.data = data;
+    throw err;
+  }
   return data;
 }
 
@@ -555,7 +710,18 @@ const mp=m=>[m.L.filter((_,i)=>S.done[m.s+i]).length,m.L.length];
 function total(){let d=0,n=0;M.forEach(m=>{const p=mp(m);d+=p[0];n+=p[1]});return Math.round(d/n*100)}
 const card=(m,i,pr)=>{const[d,n]=mp(m);return`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${G[i]})"><span>${m.e}</span><b>${m.tag}</b></div><div class="in"><h3>${m.t}</h3><p>${m.d}</p>${pr?`<div class="bar"><i style="width:${d/n*100}%"></i></div><span class="tag">${d} de ${n} etapas concluídas</span><a class="btn sm" href="#${m.s}">Acessar módulo</a>`:''}</div></article>`};
 const TN={bio:'Gerador de bio',kit:'Mídia kit',price:'Calculadora de preço',script:'Scripts para marcas',crm1:'CRM de prospecção',crm2:'Gestão de campanhas',cal:'Calendário de 30 dias',rel:'Relatório pós-campanha',radar:'Radar de marcas',hooks:'Gerador de ganchos',permuta:'Calculadora de permuta',prop:'Gerador de proposta',niche:'Laboratório do nicho',pillars:'Plano de 3 pilares',proof:'Gerador de prova social',pitch:'Mensagem de acompanhamento',combo:'Montador de combos',follow:'Sequência de follow-up',brief:'Briefing blindado',contract:'Contrato simples',roteiro:'Roteiro de 30 segundos',metrics:'Diagnóstico de métricas'};
-const vcard=(m,i)=>{const tl=[...new Set(m.L.flatMap(l=>l.b.filter(b=>b.tool||b.sc).map(b=>b.tool?TN[b.tool]:'Script de negociação')))];return`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${G[i]})"><span>${m.e}</span><b>${m.tag}</b></div><div class="in"><h3>${m.t}</h3><p>${m.d}</p><div>${tl.map(x=>`<span class="pl">${x}</span>`).join('')}</div><span class="tag">${m.L.length} etapas · aulas, laboratórios e missões</span></div></article>`};
+const modulePreview=i=>{
+  const views=[
+    '<div class="mp-row"><span class="mp-avatar">AS</span><div><b>@ana.cria</b><small>beleza · pele sensível</small></div></div><div class="mp-tags"><span>nicho</span><span>promessa</span><span>bio</span></div>',
+    '<div class="mp-doc"><div class="mp-row"><b>Mídia kit</b><small>1 tela</small></div><i class="mp-line p" style="width:78%"></i><i class="mp-line" style="width:94%"></i><div class="mp-stats"><span>Alcance<b>48,2k</b></span><span>Engaj.<b>6,8%</b></span></div></div>',
+    '<div class="mp-bars"><i style="--h:34%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:88%"></i><i style="--h:70%"></i><i style="--h:96%"></i></div><div class="mp-stats"><span>Piso<b>R$ 420</b></span><span>Ideal<b>R$ 780</b></span></div>',
+    '<div class="mp-pipe"><div><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i></div></div><div class="mp-tags"><span>20 alvos</span><span>5 envios</span></div>',
+    '<div class="mp-check"><span><i></i>Briefing</span><span><i></i>Prazo e ajustes</span><span><i></i>Uso de imagem</span><span><i></i>Sinal antes</span></div>',
+    '<div class="mp-doc"><div class="mp-row"><b>Relatório</b><small>30 dias</small></div><div class="mp-bars" style="height:36px"><i style="--h:52%"></i><i style="--h:78%"></i><i style="--h:64%"></i><i style="--h:92%"></i></div></div>'
+  ];
+  return `<div class="mp">${views[i] || views[0]}</div>`;
+};
+const vcard=(m,i)=>{const tl=[...new Set(m.L.flatMap(l=>l.b.filter(b=>b.tool||b.sc).map(b=>b.tool?TN[b.tool]:'Script de negociação')))];return`<article class="card"><div class="cover hv-mod-cover">${modulePreview(i)}<b>${m.tag}</b></div><div class="in"><h3>${m.t}</h3><p>${m.d}</p><div>${tl.map(x=>`<span class="pl">${x}</span>`).join('')}</div><span class="tag">${m.L.length} etapas · aulas, laboratórios e missões</span></div></article>`};
 $('#vit').innerHTML=M.map((m,i)=>vcard(m,i)).join('');
 const LT=[['📸','Diagnóstico do Instagram','Nota real, prioridades e melhorias','Caixa de ferramentas'],['🧭','Laboratório do nicho','3 recortes e posicionamento','Módulo 0'],['🗂️','Plano de 3 pilares','30 ideias com formato','Módulo 0'],['✍️','Gerador de bio','4 versões para copiar','Módulo 0'],['🎞️','Mídia kit','Cartão, DM e e-mail','Módulo 1'],['🏅','Gerador de prova social','Provas para kit, post e DM','Módulo 1'],['📨','Mensagem de acompanhamento','DMs e e-mail com diferencial','Módulo 1'],['🧮','Calculadora de preço','Piso, ideal e exclusividade','Módulo 2'],['🎁','Montador de combos','4 opções de pacote','Módulo 2'],['💬','Scripts para marcas','DM curta, completa e e-mail','Módulo 3'],['🔁','Sequência de follow-up','4 mensagens e reativação','Módulo 3'],['🔎','CRM de prospecção','Acompanhe cada marca até fechar','Módulo 3'],['📋','Briefing blindado','8 itens + checklist','Módulo 4'],['🤝','Gestão de campanhas','Valores, etapas e pagamentos','Módulo 4'],['📄','Contrato simples','Sinal, ajustes e direitos','Módulo 4'],['📅','Calendário de 30 dias','40 temas e 4 formatos','Módulo 5'],['🎬','Roteiro de 30 segundos','3 versões com B-roll','Módulo 5'],['📊','Diagnóstico de métricas','Engajamento, CTR e salvamentos','Módulo 5'],['📊','Relatório pós-campanha','Números e renovação','Módulo 5'],['🛰️','Radar de marcas','20 nichos na sua cidade','Caixa de ferramentas'],['🎣','Gerador de ganchos','30 ganchos e 5 fechos','Caixa de ferramentas'],['⚖️','Calculadora de permuta','Produto, frete e trabalho','Caixa de ferramentas'],['📄','Gerador de proposta','Proposta completa para a marca','Caixa de ferramentas'],['🗓️','Agenda das Marcas','20 nichos e datas de campanha','Caixa de ferramentas']];
 const TD={
@@ -585,7 +751,14 @@ const TD={
   agenda:['Reúne datas de campanhas e nichos para você planejar contatos com antecedência.','Calendário de datas e 20 filtros de nicho.']
 };
 const TI=Object.keys(TD);
-$('#ltools').innerHTML=LT.map((x,i)=>`<details class="tc"><summary><span class="ic">${x[0]}</span><div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}</small></div></summary><div class="tc-body"><p>${esc(TD[TI[i]][0])}</p><b>${esc(TD[TI[i]][1])}</b></div></details>`).join('');
+const HOME_TOOL_GLYPH={'Diagnóstico do Instagram':'IG','Laboratório do nicho':'NI','Plano de 3 pilares':'3P','Gerador de bio':'BIO','Mídia kit':'KIT','Gerador de prova social':'PR','Mensagem de acompanhamento':'DM','Calculadora de preço':'R$','Montador de combos':'CB','Scripts para marcas':'SC','Sequência de follow-up':'FU','CRM de prospecção':'CRM','Briefing blindado':'BR','Gestão de campanhas':'CP','Contrato simples':'CT','Calendário de 30 dias':'30','Roteiro de 30 segundos':'30S','Diagnóstico de métricas':'MX','Relatório pós-campanha':'RP','Radar de marcas':'RD','Gerador de ganchos':'HK','Calculadora de permuta':'PX','Gerador de proposta':'PRP','Agenda das Marcas':'AG'};
+const HOME_TOOL_ORDER=['Caixa de ferramentas','Módulo 0','Módulo 1','Módulo 2','Módulo 3','Módulo 4','Módulo 5'];
+const HOME_ESSENTIALS=new Set(['Diagnóstico do Instagram','Gerador de bio','Mídia kit','Gerador de prova social','Calculadora de preço','Montador de combos','Calculadora de permuta','Scripts para marcas','Sequência de follow-up','Briefing blindado','Contrato simples','Gerador de ganchos','Relatório pós-campanha']);
+$('#ltools').innerHTML=HOME_TOOL_ORDER.map(grupo=>{
+  const itens=LT.map((x,i)=>({x,i})).filter(item=>item.x[3]===grupo);
+  if(!itens.length)return'';
+  return`<div class="hv-tool-group"><h3>${esc(grupo)} <span>${itens.length} ferramentas</span></h3><div class="tg">${itens.map(({x,i})=>`<details class="tc"><summary><span class="ic">${HOME_TOOL_GLYPH[x[1]]||'IV'}</span><div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}${HOME_ESSENTIALS.has(x[1])?'<em class="hv-essential">Essencial</em>':''}</small></div></summary><div class="tc-body"><p>${esc(TD[TI[i]][0])}</p><b>${esc(TD[TI[i]][1])}</b></div></details>`).join('')}</div></div>`;
+}).join('');
 
 function grid(){$('#grid').innerHTML=M.map((m,i)=>card(m,i,1)).join('');const p=total();$('#pg').textContent=p+'% concluído';$('#pgb').style.width=p+'%';$('#stats').innerHTML=stats();const inicial=(me()||'C').slice(0,1).toUpperCase();const foto=(USER&&USER.avatarUrl)?`<img src="${esc(USER.avatarUrl)}" alt="">`:`<span style="font-size:1rem">${esc(inicial)}</span>`;$('#hi').innerHTML=`<span style="display:inline-flex;align-items:center;gap:12px"><span class="pf-photo" style="width:42px;height:42px;border-radius:14px;flex:none">${foto}</span>Olá, ${esc(me()||'criador(a)')}</span>`;const temAI=!!(USER&&USER.hasAiAddon);$('#ai-widget').style.display=temAI?'block':'none';$('#ai-locked').style.display=temAI?'none':'block';$('#ai-fab').style.display=temAI?'':'none'}
 function crm(n){const c=C[n],r=S.r[n]||[];let h=`<h3>${c.h}</h3><div class="fg"><label>${c.a}<input id="ra"></label><label>${c.b}<input id="rb"></label>${c.v?'<label>Valor (R$)<input id="rv" type="number"></label>':''}</div><button class="btn sm" data-add="${n}">Adicionar</button><div style="margin-top:12px">`;
@@ -806,7 +979,8 @@ function route(){
     tools();
   }
   if (v === 'ia') {
-    aiContext = 'Versia · conversa completa';
+    aiContext = aiPendingContext || 'Versia · conversa completa';
+    aiPendingContext = '';
     $('#ail-context').textContent = aiContext;
   }
 
@@ -814,6 +988,7 @@ function route(){
   document.body.classList.toggle('ai-page', v === 'ia');
   syncHeader();
   document.body.classList.toggle('portal', pt);
+  document.body.classList.toggle('home-view', v === 'home' && !pt);
   fechaMenu();
   if (pt) side();
   ($('#v-' + v) || $('#v-home')).classList.add('on');
@@ -995,6 +1170,11 @@ let aiPreset = 'geral';
 let aiContext = 'Painel inicial do aluno';
 let aiHistory = [];
 let aiPending = '';
+let aiPendingContext = '';
+function setAiPreset(preset) {
+  aiPreset = preset || 'geral';
+  document.querySelectorAll('[data-ai-preset]').forEach(x => x.classList.toggle('on', x.dataset.aiPreset === aiPreset));
+}
 function aiAdd(log, classe, texto) {
   const bloco = document.createElement('div');
   bloco.className = 'ai-msg ' + classe;
@@ -1007,11 +1187,21 @@ function aiGrow(el) {
   el.style.height = 'auto';
   el.style.height = Math.min(el.scrollHeight || 52, 180) + 'px';
 }
-function abrirVersiaComMensagem(pergunta) {
+function abrirVersiaComMensagem(pergunta, contexto = '') {
   if (!USER || !USER.hasAiAddon) return toast('A Versia é um adicional do checkout.');
   aiPending = pergunta;
-  if (location.hash === '#ia') flushAiPending();
-  else location.hash = 'ia';
+  aiPendingContext = contexto;
+  if (location.hash === '#ia') {
+    if (contexto) {
+      aiContext = contexto;
+      const alvo = $('#ail-context');
+      if (alvo) alvo.textContent = aiContext;
+    }
+    aiPendingContext = '';
+    flushAiPending();
+  } else {
+    location.hash = 'ia';
+  }
 }
 function flushAiPending() {
   if (!aiPending) return;
@@ -1050,6 +1240,7 @@ async function aiAsk(pergunta, refs) {
   aiGrow(refs.input);
   if (refs.button) refs.button.disabled = true;
   if (refs.mode) refs.mode.textContent = 'Pensando...';
+  if (refs.foot) refs.foot.textContent = 'Versia está pensando com o seu contexto...';
   try {
     const res = await api('/api/ai', { method: 'POST', body: JSON.stringify({ message: pergunta, history: anteriores, preset: aiPreset, context: aiContext, profileContext: aiProfileContext() }) });
     const resposta = res.reply || 'Não consegui responder.';
@@ -1057,10 +1248,21 @@ async function aiAsk(pergunta, refs) {
     aiHistory.push({ role: 'assistant', text: resposta });
     if (aiHistory.length > 24) aiHistory = aiHistory.slice(-24);
     if (refs.mode) refs.mode.textContent = res.fallback ? 'Versia offline' : 'Versia pronta';
-    if (refs.foot) refs.foot.textContent = res.fallback ? 'Versia temporariamente indisponível. Tente novamente em instantes.' : `Versia · ${res.model || 'gemini'} · Enter envia · 30 perguntas por hora.`;
+    if (refs.foot) {
+      const lim = res.limits;
+      const uso = lim ? ` · ${lim.minuteRemaining} neste minuto · ${lim.dayRemaining} hoje` : '';
+      refs.foot.textContent = res.fallback
+        ? `Versia em modo local${uso}. Tente novamente em instantes.`
+        : `Versia · ${res.model || 'gemini'}${uso} · Enter envia`;
+    }
   } catch (err) {
     aiAdd(refs.log, 'erro', err.message);
-    if (refs.mode) refs.mode.textContent = 'Tente novamente';
+    if (refs.mode) refs.mode.textContent = err.status === 429 ? 'Limite atingido' : 'Tente novamente';
+    if (refs.foot) {
+      refs.foot.textContent = err.status === 429
+        ? err.message
+        : 'Não foi possível falar com a Versia agora. Tente novamente em instantes.';
+    }
   } finally {
     if (refs.button) refs.button.disabled = false;
     refs.input.focus();
@@ -1068,11 +1270,15 @@ async function aiAsk(pergunta, refs) {
   }
 }
 document.addEventListener('click', e => {
-  const chip = e.target.closest('[data-ai-preset]');
-  if (chip) {
-    aiPreset = chip.dataset.aiPreset;
-    document.querySelectorAll('[data-ai-preset]').forEach(x => x.classList.toggle('on', x.dataset.aiPreset === aiPreset));
+  const quick = e.target.closest('[data-ai-quick]');
+  if (quick) {
+    const prompt = quick.dataset.aiPrompt || '';
+    setAiPreset(quick.dataset.aiMode || 'geral');
+    if (prompt) abrirVersiaComMensagem(prompt, quick.dataset.aiContext || '');
+    return;
   }
+  const chip = e.target.closest('[data-ai-preset]');
+  if (chip) setAiPreset(chip.dataset.aiPreset);
   if (e.target.closest('#ai-fab')) {
     if (!USER || !USER.hasAiAddon) return toast('A Versia é um adicional do checkout.');
     location.hash = 'ia';
@@ -1340,8 +1546,11 @@ function sair() {
   USER = null;
   aiHistory = [];
   aiPending = '';
+  aiPendingContext = '';
   const logIa = $('#ail-log');
   if (logIa) logIa.innerHTML = '<div class="ai-msg ia">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. A Versia usa o contexto da tela e o seu perfil.</div>';
+  const footIa = $('#ail-foot');
+  if (footIa) footIa.textContent = 'Enter envia · Shift+Enter quebra linha · até 6 perguntas por minuto e 80 por dia.';
   syncHeader();
   if (location.hash !== '#home') location.hash = 'home';
   else route();

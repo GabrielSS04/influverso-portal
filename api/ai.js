@@ -1,8 +1,12 @@
 const { verifyToken } = require('../lib/auth');
 const { prisma } = require('../lib/db');
-const { buildKnowledgeContext } = require('../lib/influverso-knowledge');
+const { buildKnowledgeContext, buildFallbackAnswer } = require('../lib/influverso-knowledge');
 
 const quotas = new Map();
+const LIMITES = {
+  minuto: Math.max(1, Number(process.env.VERSIA_LIMIT_MINUTE) || 6),
+  dia: Math.max(1, Number(process.env.VERSIA_LIMIT_DAY) || 80)
+};
 
 const PRESETS = {
   geral: 'Responda como a Versia, mentora próxima e prática do InfluVerso. Comece pela resposta, use o histórico e feche com um próximo passo concreto.',
@@ -120,31 +124,71 @@ function limparPerfil(perfil) {
   return resultado;
 }
 
-function quartile(chave, max, janelaMs) {
+function consumirQuota(chave) {
   const agora = Date.now();
-  const registro = quotas.get(chave);
-  if (!registro || agora - registro.inicio > janelaMs) {
-    quotas.set(chave, { inicio: agora, total: 1 });
-    return false;
+  let registro = quotas.get(chave);
+  if (!registro) {
+    registro = { minutoInicio: agora, minuto: 0, diaInicio: agora, dia: 0 };
+    quotas.set(chave, registro);
   }
-  if (registro.total >= max) return true;
-  registro.total += 1;
-  return false;
+  if (agora - registro.minutoInicio >= 60000) {
+    registro.minutoInicio = agora;
+    registro.minuto = 0;
+  }
+  if (agora - registro.diaInicio >= 86400000) {
+    registro.diaInicio = agora;
+    registro.dia = 0;
+  }
+
+  const restanteMinuto = LIMITES.minuto - registro.minuto;
+  const restanteDia = LIMITES.dia - registro.dia;
+  if (restanteMinuto <= 0) {
+    return {
+      bloqueado: true,
+      escopo: 'minuto',
+      retryAfter: Math.max(1, Math.ceil((60000 - (agora - registro.minutoInicio)) / 1000)),
+      restanteMinuto: 0,
+      restanteDia: Math.max(0, restanteDia)
+    };
+  }
+  if (restanteDia <= 0) {
+    return {
+      bloqueado: true,
+      escopo: 'dia',
+      retryAfter: Math.max(1, Math.ceil((86400000 - (agora - registro.diaInicio)) / 1000)),
+      restanteMinuto: Math.max(1, restanteMinuto),
+      restanteDia: 0
+    };
+  }
+
+  registro.minuto += 1;
+  registro.dia += 1;
+  return {
+    bloqueado: false,
+    restanteMinuto: LIMITES.minuto - registro.minuto,
+    restanteDia: LIMITES.dia - registro.dia
+  };
+}
+
+function aplicarHeadersLimite(res, quota) {
+  if (!res || typeof res.setHeader !== 'function') return;
+  res.setHeader('X-RateLimit-Limit-Minute', String(LIMITES.minuto));
+  res.setHeader('X-RateLimit-Remaining-Minute', String(quota.restanteMinuto));
+  res.setHeader('X-RateLimit-Limit-Day', String(LIMITES.dia));
+  res.setHeader('X-RateLimit-Remaining-Day', String(quota.restanteDia));
+}
+
+function limitesResposta(quota) {
+  return {
+    minuteLimit: LIMITES.minuto,
+    minuteRemaining: quota.restanteMinuto,
+    dayLimit: LIMITES.dia,
+    dayRemaining: quota.restanteDia
+  };
 }
 
 function respostaFallback(mensagem, preset) {
-  const dicas = {
-    geral: 'Escreva um próximo passo pequeno e execute hoje.',
-    nicho: 'Use: assunto específico + público específico + problema que você resolve.',
-    bio: 'Inclua quem você ajuda, o resultado e um contato para parcerias.',
-    kit: 'Cape, público, números com contexto, formatos e contato.',
-    preco: 'Piso = horas × valor/hora. Ideal = piso + alcance + 30% se houver uso de imagem.',
-    prospeccao: 'Mencione algo real da marca e convide para enviar uma proposta.',
-    contrato: 'Deixe escritos objetivo, entregas, prazo, ajustes, uso e sinal.',
-    conteudo: 'Gancho em 2 segundos, três pontos curtos e uma chamada final.',
-    relatorio: 'Resultado simples, interpretação para a marca e proposta de continuidade.'
-  };
-  return `Versia em modo offline. ${dicas[preset] || dicas.geral}\n\nPergunta registrada: "${normalizar(mensagem, 180)}"`.trim();
+  return buildFallbackAnswer(mensagem, preset);
 }
 
 async function chamarGemini(apiKey, modelo, instrucoes, mensagem, historico = []) {
@@ -194,14 +238,26 @@ module.exports = async function handler(req, res) {
   if (!conta || !conta.hasAccess) return res.status(403).json({ error: 'Libere seu acesso para usar a Versia.' });
   if (!conta.hasAiAddon) return res.status(403).json({ error: 'A Versia é um adicional do checkout. Adicione-a na compra para liberar.' });
 
-  const chave = String(userId || usuario.email || req.headers['x-forwarded-for'] || 'anonimo');
-  if (quartile(chave, 30, 60 * 60 * 1000)) {
-    return res.status(429).json({ error: 'Limite de 30 perguntas por hora atingido. Volte em breve.' });
-  }
-
   const corpo = req.body || {};
   const mensagem = normalizar(corpo.message);
   if (!mensagem) return res.status(400).json({ error: 'Digite sua pergunta.' });
+
+  const chave = String(userId || usuario.email || req.headers['x-forwarded-for'] || 'anonimo');
+  const quota = consumirQuota(chave);
+  aplicarHeadersLimite(res, quota);
+  if (quota.bloqueado) {
+    const espera = quota.escopo === 'minuto'
+      ? `Aguarde ${quota.retryAfter}s e tente novamente.`
+      : 'O limite diário foi atingido. Volte amanhã para continuar.';
+    if (typeof res.setHeader === 'function') res.setHeader('Retry-After', String(quota.retryAfter));
+    return res.status(429).json({
+      error: `Limite da Versia atingido. ${espera}`,
+      retryAfter: quota.retryAfter,
+      limit: quota.escopo,
+      limits: limitesResposta(quota)
+    });
+  }
+  const limits = limitesResposta(quota);
 
   const preset = Object.prototype.hasOwnProperty.call(PRESETS, corpo.preset) ? corpo.preset : 'geral';
   const perfil = limparPerfil(corpo.profileContext);
@@ -225,6 +281,8 @@ module.exports = async function handler(req, res) {
     'EXEMPLOS DE TOM (adapte, não copie literal): aluno diz "Oi, Versia" -> "Oi! Tudo bem? Me diga o que você quer resolver hoje: nicho, bio, preço ou prospecção?"; aluno diz "Como faço minha bio?" -> "Comece com [nicho] para [público] + resultado + contato. Exemplo: ... Quer que eu monte 3 versões?"; aluno diz "E agora?" com histórico -> continue do último ponto, sem cumprimentar.',
     'ANTES DE RESPONDER: verifique se está cumprimentando sem o aluno ter cumprimentado, se está se apresentando de novo, se repetiu a pergunta ou se faltou um próximo passo. Corrija antes de enviar.',
     'CONHECIMENTO: use o método dos 6 módulos, as 24 ferramentas e o perfil do aluno. Se o histórico mostrar uma decisão já tomada, não recomece nem peça os mesmos dados.',
+    'ESCOPO PERMITIDO: posicionamento e nicho, criação de conteúdo, mídia kit e prova social, precificação de Reels/Stories/combos, prospecção de marcas, briefing, proposta, contrato, execução de campanha, métricas, relatório pós-campanha, permuta e uso das ferramentas do InfluVerso.',
+    'FORA DO ESCOPO: se o pedido não for sobre criação de conteúdo, parcerias com marcas ou o InfluVerso, recuse em uma frase curta e ofereça um próximo passo dentro do Mapa do Criador. Não responda temas gerais como receitas, notícias, política, futebol, saúde, programação, finanças pessoais ou entretenimento sem relação com o trabalho do criador.',
     'BASE DE DECISÃO: priorize ações realistas para micro e médios criadores; fale em reais; não prometa viralização nem resultados garantidos; nunca recomende comprar seguidores ou engajamento; proteja o criador com escopo, prazo, uso de imagem e sinal.',
     'REGRAS: não invente dados nem métricas; se citar ferramenta do portal, diga o nome exato; respeite o contexto da tela e o que o aluno já sabe.'
   ].join('\n\n');
@@ -233,12 +291,12 @@ module.exports = async function handler(req, res) {
   const modelo = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
   if (!apiKey) {
-    return res.status(200).json({ reply: respostaFallback(mensagem, preset), fallback: true, mode: 'offline' });
+    return res.status(200).json({ reply: respostaFallback(mensagem, preset), fallback: true, mode: 'offline', limits });
   }
 
   const resposta = await chamarGemini(apiKey, modelo, instrucoes, mensagem, historico);
   if (!resposta) {
-    return res.status(200).json({ reply: respostaFallback(mensagem, preset), fallback: true, mode: 'offline', reason: 'gemini-indisponivel' });
+    return res.status(200).json({ reply: respostaFallback(mensagem, preset), fallback: true, mode: 'offline', reason: 'gemini-indisponivel', limits });
   }
 
   const perguntaIdentidade = /quem (?:é|e) voc[êe]|qual (?:é|e) o seu nome|seu nome|o que voc[êe] (?:é|e|faz)|se apresente/i.test(mensagem);
@@ -250,5 +308,5 @@ module.exports = async function handler(req, res) {
   if (podeCumprimentar && respostaLimpa && respostaLimpa.replace(SAUDACAO_INICIO, '').trim() === '') {
     respostaLimpa += ' Como posso ajudar hoje?';
   }
-  return res.status(200).json({ reply: respostaLimpa, fallback: false, mode: 'gemini', model: modelo });
+  return res.status(200).json({ reply: respostaLimpa, fallback: false, mode: 'gemini', model: modelo, limits });
 };

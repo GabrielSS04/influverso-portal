@@ -285,6 +285,37 @@ body.home-view{background:var(--bg)}
 @media(max-width:860px){.lp-hero{grid-template-columns:1fr}.lp-calc{transform:none}.lp-versia{grid-template-columns:1fr}.lp-chat{transform:none}}
 @media(max-width:700px){.lp-steps{grid-template-columns:1fr}.lp-steps div{border-right:0;border-bottom:1.5px solid var(--line)}.lp-steps div:last-child{border-bottom:0}.lp-tracks,.lp-compare{grid-template-columns:1fr}}
 @media(max-width:520px){.lp-calc{box-shadow:5px 5px 0 var(--pink)}.lp-cta{width:100%;text-align:center}.lp-hero h1{font-size:2.3rem}}
+/* checkout */
+body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
+.ck{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,44px);align-items:start;max-width:980px;margin:0 auto}
+.ck-sum{background:var(--blush);border:1.5px solid var(--ink);border-radius:14px;padding:24px;position:sticky;top:90px}
+.ck-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1.5px dashed rgba(42,20,24,.18);font-weight:700}
+.ck-line b{white-space:nowrap}.ck-line small{display:block;font-weight:500;color:var(--mut);font-size:.82rem}
+.ck-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px}.ck-total span{font-weight:700}
+.ck-total b{font:900 1.9rem 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em}
+.ck-safe{margin:12px 0 0;font-size:.8rem;color:var(--mut)}
+.ck-box{background:var(--surf);border:1.5px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:var(--stamp)}
+.ck-box h2{font-size:clamp(1.5rem,3vw,2rem)}
+.ck-hint{font-size:.82rem;color:var(--mut);margin:6px 0 0}
+.ck-go{width:100%;margin-top:6px;padding:17px;font-size:1.05rem}
+.ck-card{display:block;width:100%;margin-top:14px;background:none;border:0;color:var(--ink);font:700 .92rem 'Public Sans',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
+.ck-how{margin:0 0 18px;padding-left:20px;color:#4F3A3E}.ck-how li{margin:4px 0}
+.ck-pixwrap{display:flex;flex-direction:column;gap:12px}
+.ck-pixwrap textarea{min-height:0;font:500 .78rem ui-monospace,monospace;word-break:break-all;resize:none;background:var(--bg)}
+.ck-pixwrap img{align-self:center;width:220px;height:220px;border:1.5px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+@media(min-width:861px){.ck-pixwrap img{order:-1}}
+.ck-wait{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:16px 0 0;font-weight:700;font-size:.92rem}
+.ck-wait i{width:10px;height:10px;border-radius:50%;background:var(--pink);animation:ckpulse 1.2s ease-in-out infinite}
+#pix-timer{font-weight:500;color:var(--mut);white-space:nowrap}.ck-wait span{white-space:nowrap}
+#v-checkout>.tag{max-width:none}
+@keyframes ckpulse{50%{opacity:.25}}
+#ck-done{text-align:left}#ck-done h2{color:var(--berry)}
+#ck-note{margin:0 0 10px}
+@media(max-width:860px){.ck{grid-template-columns:1fr}.ck-sum{position:static;padding:18px 20px}.ck:has(#ck-pix.on) .ck-sum,.ck:has(#ck-done.on) .ck-sum{order:2}.ck-sum .lp-seal{margin-top:4px}.ck-safe{display:none}}
+@media (prefers-reduced-motion:reduce){.ck-wait i{animation:none}}
+/* versia avulsa e senha */
+#addon-pix{margin-top:14px;display:grid;gap:10px;max-width:420px}#addon-pix textarea{min-height:0;font:500 .78rem ui-monospace,monospace;word-break:break-all;resize:none}#addon-pix img{width:180px;height:180px}
+#pw-box .acts{margin-top:12px}
 </style>
 </head>
 <body>
@@ -385,35 +416,57 @@ body.home-view{background:var(--bg)}
 </div>
 
 <div class="view" id="v-checkout">
-<div style="max-width:560px;margin:0 auto"><h2>Criar sua conta</h2>
-<ol class="stp" id="stp"><li>Conta</li><li>E-mail</li><li>Pagamento</li></ol>
-<div class="box">
-<div class="cs" id="c1">
-<label for="n">Nome completo</label><input type="text" id="n" autocomplete="name">
-<label for="e">E-mail</label><input type="email" id="e" autocomplete="email">
-<label for="pw">Senha (mínimo de 8 caracteres)</label><input type="password" id="pw" autocomplete="new-password">
-<label for="pw2">Confirmar senha</label><input type="password" id="pw2" autocomplete="new-password">
-<button class="btn lime" id="b1" style="width:100%;margin-top:18px">Criar conta e continuar</button></div>
-<div class="cs" id="c2"><p>Enviamos um código de 6 dígitos para <b id="em"></b>. Digite abaixo para confirmar seu e-mail.</p>
-<div class="note" id="demo" style="display:none"></div>
-<label for="cd">Código de confirmação</label><input type="text" id="cd" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
-<div class="acts"><button class="btn lime" id="b2">Confirmar e-mail</button><button class="btn ghost sm" id="rs">Reenviar código</button></div></div>
-<div class="cs" id="c3"><p><b>E-mail confirmado.</b> Você será direcionado ao checkout seguro do Mercado Pago. Assim que o pagamento for aprovado, seu acesso abre na hora. A Agenda das Marcas já está inclusa.</p>
-<label for="c">CPF (usado no checkout do Mercado Pago)</label><input type="text" id="c" inputmode="numeric" maxlength="14" placeholder="000.000.000-00">
-<div class="bump"><label class="chk"><input type="checkbox" id="iv-ai"><span><b>Adicionar a Versia por + R$ 14,90</b><br>Ajuda dentro dos módulos e das ferramentas, com o método do Mapa do Criador e o seu perfil.</span></label></div>
-<p style="margin:12px 0"><b>Total: <span id="tot">R$ 24,90</span></b></p>
-<button class="btn lime" id="gen" style="width:100%">Ir para o checkout do Mercado Pago</button>
-<div class="note" id="pay-note" style="display:none;margin-top:12px"></div>
-<button class="btn ghost sm" id="check-pay" style="display:none;margin-top:10px">Verificar pagamento</button></div>
-<p class="tag" id="err" role="alert" style="color:#D3123F;margin-top:12px"></p></div>
-<p class="tag" style="text-align:center;margin-top:16px">Já tem conta? <a href="#entrar">Entrar</a> · <a href="#" id="restart">Começar de novo</a></p></div></div>
+<div class="ck">
+<aside class="ck-sum">
+<span class="lp-kick">Seu pedido</span>
+<div class="ck-line"><span>Mapa do Criador<small>Acesso vitalício · 6 módulos e 25 ferramentas</small></span><b>R$ 24,90</b></div>
+<div class="ck-line" id="ck-ai-line" hidden><span>Versia<small>Assistente dentro do Mapa</small></span><b>R$ 14,90</b></div>
+<div class="ck-total"><span>Total</span><b id="tot">R$ 24,90</b></div>
+<div class="lp-seal"><b>Garantia de 7 dias</b><span>Não gostou? Peça o reembolso em até 7 dias e devolvemos 100% do valor.</span></div>
+<p class="ck-safe">Pagamento processado pelo Mercado Pago.</p>
+</aside>
+<div class="ck-box">
+<div class="cs on" id="ck-form">
+<h2>Finalize em 1 minuto</h2>
+<p class="note" id="ck-note" hidden></p>
+<label for="n">Nome</label><input type="text" id="n" autocomplete="name" autocapitalize="words">
+<label for="e">E-mail</label><input type="email" id="e" autocomplete="email" inputmode="email" autocapitalize="off">
+<p class="ck-hint">Seu acesso chega neste e-mail.</p>
+<div id="cpf-wrap" hidden><label for="c">CPF</label><input type="text" id="c" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><p class="ck-hint">O Mercado Pago pediu o CPF para gerar o seu Pix.</p></div>
+<div class="bump"><label class="chk"><input type="checkbox" id="iv-ai"><span><b>Adicionar a Versia por <span style="white-space:nowrap">+ R$ 14,90</span></b><br>Assistente dentro dos módulos e das ferramentas, que usa os dados do seu perfil.</span></label></div>
+<button class="btn lime ck-go" id="gen">Gerar Pix</button>
+<button class="ck-card" id="card-btn" type="button">Prefiro pagar com cartão</button>
+</div>
+<div class="cs" id="ck-pix">
+<h2>Pague <span id="pix-total">R$ 24,90</span> com Pix</h2>
+<ol class="ck-how"><li>Toque em <b>Copiar código Pix</b>.</li><li>No app do seu banco, escolha <b>Pix copia e cola</b>.</li><li>Pague. Seu acesso abre aqui na hora.</li></ol>
+<div class="ck-pixwrap">
+<button class="btn lime ck-go" id="pix-copy">Copiar código Pix</button>
+<textarea id="pix-code" readonly rows="3" aria-label="Código Pix copia e cola"></textarea>
+<img id="pix-qr" alt="QR Code do Pix" width="220" height="220">
+</div>
+<p class="ck-wait"><i></i><span>Aguardando pagamento</span> <span id="pix-timer"></span></p>
+<button class="ck-card" id="pix-back" type="button">Voltar e alterar dados</button>
+</div>
+<div class="cs" id="ck-done">
+<h2>Pagamento aprovado!</h2>
+<p>Seu acesso está liberado. Também enviamos um link de acesso para o seu e-mail.</p>
+<a class="btn lime" href="#app">Entrar no Mapa</a>
+</div>
+<p class="tag" id="err" role="alert" style="color:#B3123F;margin-top:12px"></p>
+</div>
+</div>
+<p class="tag" style="text-align:center;margin-top:18px">Já tem acesso? <a href="#entrar">Entrar</a></p>
+</div>
 
 <div class="view" id="v-entrar"><div style="max-width:460px;margin:0 auto"><h2>Entrar na área do aluno</h2><div class="box">
 <label for="le">E-mail</label><input type="email" id="le" autocomplete="username">
 <label for="lp">Senha</label><input type="password" id="lp" autocomplete="current-password">
 <button class="btn lime" id="lb" style="width:100%;margin-top:18px">Entrar</button>
-<p class="tag" id="lerr" role="alert" style="color:#D3123F;margin-top:10px"></p>
-<p class="tag">Ainda não tem conta? <a href="#checkout">Criar conta e comprar</a></p></div></div></div>
+<button class="ck-card" id="ll" type="button">Não tenho senha · Receber link de acesso</button>
+<p class="tag" id="lerr" role="alert" style="color:#B3123F;margin-top:10px"></p>
+<p class="tag" id="lok" role="status" style="color:#1A7A4C"></p>
+<p class="tag">Ainda não tem acesso? <a href="#checkout">Comprar o Mapa</a></p></div></div></div>
 
 <div class="view" id="v-app"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px"><h2 id="hi" style="margin:0">Olá</h2><button class="btn ghost sm" id="logout-btn">Sair da conta</button></div><div id="stats"></div>
 <div class="box" style="margin-bottom:22px"><b>Progresso geral: <span id="pg">0%</span></b><div class="bar" style="margin-top:8px"><i id="pgb"></i></div></div>
@@ -426,7 +479,7 @@ body.home-view{background:var(--bg)}
 <form class="ai-form" id="ai-form"><textarea id="ai-q" rows="1" enterkeyhint="send" placeholder="Ex.: como precificar um Reels para uma marca local?" required></textarea><button class="btn lime" id="ai-send" type="submit">Perguntar</button></form>
 <div class="ai-foot" id="ai-foot">Ao enviar, a conversa completa abre com o seu histórico.</div>
 </div>
-<div class="box" id="ai-locked" style="display:none;margin-bottom:22px"><b>Versia</b><p class="sub2">Ative a Versia dentro dos módulos e ferramentas por R$ 14,90, sem perder seu acesso atual.</p><div class="fg"><label for="ai-addon-cpf">CPF para o checkout<input id="ai-addon-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></label></div><button class="btn ghost sm" id="ai-addon-btn" style="margin-top:12px">Adicionar Versia</button></div>
+<div class="box" id="ai-locked" style="display:none;margin-bottom:22px"><b>Versia</b><p class="sub2">Ative a Versia dentro dos módulos e ferramentas por R$ 14,90, pagamento único no Pix.</p><button class="btn lime sm" id="ai-addon-btn">Adicionar Versia por R$ 14,90</button><div id="addon-pix" hidden><button class="btn sm" id="addon-copy">Copiar código Pix</button><textarea id="addon-code" readonly rows="3" aria-label="Código Pix copia e cola"></textarea><img id="addon-qr" alt="QR Code do Pix"><p class="ck-wait"><i></i>Aguardando pagamento</p></div></div><div class="box" id="pw-box" hidden style="margin-bottom:22px"><b>Crie uma senha (opcional)</b><p class="sub2">Hoje você entra pelo link do e-mail. Com uma senha, dá para entrar direto pela tela de login.</p><input type="password" id="pw-new" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"><div class="acts"><button class="btn sm" id="pw-save">Salvar senha</button><button class="btn ghost sm" id="pw-skip">Agora não</button></div></div>
 <div class="grid" id="grid"></div></div>
 
 <div class="view" id="v-ia">
@@ -759,7 +812,7 @@ $('#ltools').innerHTML=HOME_TOOL_ORDER.map(grupo=>{
   return`<div class="hv-tool-group"><h3>${esc(grupo)} <span>${itens.length} ferramentas</span></h3><div class="tg">${itens.map(({x,i})=>`<details class="tc"><summary><span class="ic">${HOME_TOOL_GLYPH[x[1]]||'IV'}</span><div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}${HOME_ESSENTIALS.has(x[1])?'<em class="hv-essential">Essencial</em>':''}</small></div></summary><div class="tc-body"><p>${esc(TD[TI[i]][0])}</p><b>${esc(TD[TI[i]][1])}</b></div></details>`).join('')}</div></div>`;
 }).join('');
 
-function grid(){$('#grid').innerHTML=M.map((m,i)=>card(m,i,1)).join('');const p=total();$('#pg').textContent=p+'% concluído';$('#pgb').style.width=p+'%';$('#stats').innerHTML=stats();const inicial=(me()||'C').slice(0,1).toUpperCase();const foto=(USER&&USER.avatarUrl)?`<img src="${esc(USER.avatarUrl)}" alt="">`:`<span style="font-size:1rem">${esc(inicial)}</span>`;$('#hi').innerHTML=`<span style="display:inline-flex;align-items:center;gap:12px"><span class="pf-photo" style="width:42px;height:42px;border-radius:14px;flex:none">${foto}</span>Olá, ${esc(me()||'criador(a)')}</span>`;const temAI=!!(USER&&USER.hasAiAddon);$('#ai-widget').style.display=temAI?'block':'none';$('#ai-locked').style.display=temAI?'none':'block';$('#ai-fab').style.display=temAI?'':'none'}
+function grid(){$('#grid').innerHTML=M.map((m,i)=>card(m,i,1)).join('');const p=total();$('#pg').textContent=p+'% concluído';$('#pgb').style.width=p+'%';$('#stats').innerHTML=stats();const inicial=(me()||'C').slice(0,1).toUpperCase();const foto=(USER&&USER.avatarUrl)?`<img src="${esc(USER.avatarUrl)}" alt="">`:`<span style="font-size:1rem">${esc(inicial)}</span>`;$('#hi').innerHTML=`<span style="display:inline-flex;align-items:center;gap:12px"><span class="pf-photo" style="width:42px;height:42px;border-radius:14px;flex:none">${foto}</span>Olá, ${esc(me()||'criador(a)')}</span>`;const temAI=!!(USER&&USER.hasAiAddon);$('#ai-widget').style.display=temAI?'block':'none';$('#ai-locked').style.display=temAI?'none':'block';$('#ai-fab').style.display=temAI?'':'none';$('#pw-box').hidden=!(USER&&USER.hasPassword===false&&!localStorage.getItem('iv_pw_skip'))}
 function crm(n){const c=C[n],r=S.r[n]||[];let h=`<h3>${c.h}</h3><div class="fg"><label>${c.a}<input id="ra"></label><label>${c.b}<input id="rb"></label>${c.v?'<label>Valor (R$)<input id="rv" type="number"></label>':''}</div><button class="btn sm" data-add="${n}">Adicionar</button><div style="margin-top:12px">`;
  h+=r.length?r.map((x,i)=>`<div class="row"><span>${esc(x.a)} <small>${esc(x.b)}${x.v?' · '+brl(x.v):''}</small></span><select data-st="${n}:${i}" aria-label="Status">${c.st.map(s=>`<option${s===x.s?' selected':''}>${s}</option>`).join('')}</select><button class="btn ghost sm" data-del="${n}:${i}" aria-label="Remover">✕</button></div>`).join(''):'<p class="tag">Nenhum item ainda. Adicione o primeiro acima.</p>';
  const pago=r.filter(x=>x.s==='Pago'||x.s==='Fechado').length;return h+`</div><p class="tag">${r.length} itens · ${pago} ${n==='crm1'?'fechados':'pagos'}${c.v?' · total '+brl(r.reduce((a,x)=>a+(+x.v||0),0)):''}</p>`}
@@ -901,6 +954,7 @@ function route(){
   const rawHash = location.hash.slice(1) || 'home';
   const h = rawHash.split('?')[0];
   const params = new URLSearchParams(rawHash.includes('?') ? rawHash.split('?')[1] : '');
+  if (h === 'acesso') { handleMagic(params.get('t')); return; }
   let v = h;
   document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
 
@@ -937,11 +991,8 @@ function route(){
   if (v === 'app') {
     grid();
     aiContext = 'Painel inicial do aluno';
-    const paymentId = params.get('paymentId');
-    if (paymentId) {
-      rememberPayment(paymentId);
-      toast(params.get('payment') === 'failure' ? 'Pagamento não concluído. Verifique no Mercado Pago.' : 'Pagamento em confirmação. O acesso libera automaticamente.');
-      checkPaymentStatus();
+    if (params.get('retorno') === '1') {
+      toast('Pagamento em confirmação. A Versia libera assim que o Mercado Pago aprovar.');
       history.replaceState(null, '', location.pathname + location.search + '#app');
     }
   }
@@ -950,24 +1001,8 @@ function route(){
     renderProfile();
   }
   if (v === 'checkout') {
-    if (USER && USER.hasAccess) { forgetPayment(); location.hash = 'app'; return; }
-    resetCheckoutButton();
-    go(USER && USER.emailVerified ? 2 : 0);
-    const comIA = params.get('ai') === '1';
-    $('#iv-ai').checked = comIA;
-    $('#tot').textContent = comIA ? 'R$ 39,80' : 'R$ 24,90';
-    const pendingPaymentId = localStorage.getItem('iv_payment_id');
-    if (pendingPaymentId && USER && USER.emailVerified) {
-      rememberPayment(pendingPaymentId);
-      $('#pay-note').style.display = 'block';
-      if (params.get('payment') === 'failure') {
-        clearInterval(pollInterval);
-        $('#pay-note').textContent = 'Pagamento não concluído no Mercado Pago. Verifique novamente ou tente outra vez.';
-      } else {
-        $('#pay-note').textContent = 'Pagamento iniciado no Mercado Pago. Aguardando confirmação automática...';
-        checkPaymentStatus();
-      }
-    }
+    if (USER && USER.hasAccess) { stopPolling(); saveCk(null); location.hash = 'app'; return; }
+    enterCheckout(params);
   }
   if (isTool) {
     v = 'ferramentas';
@@ -988,6 +1023,7 @@ function route(){
   syncHeader();
   document.body.classList.toggle('portal', pt);
   document.body.classList.toggle('home-view', v === 'home' && !pt);
+  document.body.classList.toggle('checkout-view', v === 'checkout');
   fechaMenu();
   if (pt) side();
   ($('#v-' + v) || $('#v-home')).classList.add('on');
@@ -1332,177 +1368,234 @@ document.querySelectorAll('[data-s]').forEach(a => a.onclick = e => {
   setTimeout(() => { const t = document.getElementById(a.dataset.s); t && t.scrollIntoView(); }, 50);
 });
 
-function go(n) {
-  document.querySelectorAll('.cs').forEach((x, i) => x.classList.toggle('on', i === n));
-  document.querySelectorAll('#stp li').forEach((x, i) => { x.className = i === n ? 'on' : i < n ? 'ok' : ''; });
+// ===== Rastreamento: UTMs, Pixel =====
+const PRICE = { mapa: 24.9, versia: 14.9 };
+const fmtBRL = n => (+n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+(function captureUtm() {
+  const src = new URLSearchParams(location.search);
+  const h = location.hash.includes('?') ? new URLSearchParams(location.hash.split('?')[1]) : null;
+  const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'src', 'sck', 'fbclid'];
+  const found = {};
+  keys.forEach(k => { const v = src.get(k) || (h && h.get(k)); if (v) found[k] = v.slice(0, 200); });
+  if (Object.keys(found).length) localStorage.setItem('iv_utm', JSON.stringify(found));
+})();
+const getUtm = () => { try { return JSON.parse(localStorage.getItem('iv_utm') || 'null'); } catch (e) { return null; } };
+const cookie = n => (document.cookie.match('(?:^|; )' + n + '=([^;]*)') || [])[1] || null;
+function trackingPayload() {
+  return { utm: getUtm(), fbp: cookie('_fbp'), fbc: cookie('_fbc'), url: location.origin + location.pathname };
+}
+function px(evento, params, eventID) {
+  if (typeof fbq !== 'function') return;
+  eventID ? fbq('track', evento, params, { eventID }) : fbq('track', evento, params);
+}
+function trackPurchase(paymentId, valor) {
+  const k = 'iv_px_' + paymentId;
+  if (localStorage.getItem(k)) return;
+  localStorage.setItem(k, '1');
+  px('Purchase', { value: +(+valor).toFixed(2), currency: 'BRL' }, 'purchase-' + paymentId);
+}
+
+// ===== Checkout =====
+let pollTimer = null, countdownTimer = null, initiateSent = false;
+const ckTotal = () => $('#iv-ai').checked ? PRICE.mapa + PRICE.versia : PRICE.mapa;
+function ckUpdateTotal() {
+  $('#tot').textContent = fmtBRL(ckTotal());
+  $('#ck-ai-line').hidden = !$('#iv-ai').checked;
+}
+function ckStep(id) {
+  ['ck-form', 'ck-pix', 'ck-done'].forEach(x => $('#' + x).classList.toggle('on', x === id));
   $('#err').textContent = '';
 }
+function stopPolling() { clearInterval(pollTimer); clearInterval(countdownTimer); pollTimer = countdownTimer = null; }
+const saveCk = d => d ? localStorage.setItem('iv_ck', JSON.stringify(d)) : localStorage.removeItem('iv_ck');
+const loadCk = () => { try { return JSON.parse(localStorage.getItem('iv_ck') || 'null'); } catch (e) { return null; } };
 
-let pendingEmail = '';
-let pollInterval = null;
-
-$('#b1').onclick = async () => {
-  const name = $('#n').value.trim(), email = $('#e').value.trim().toLowerCase(), password = $('#pw').value, err = $('#err');
-  if (password !== $('#pw2').value) { err.textContent = 'As senhas não são iguais.'; return; }
-  try {
-    $('#b1').disabled = true;
-    const res = await api('/api/auth?action=register', {
-      method: 'POST',
-      body: JSON.stringify({ name, email, password })
-    });
-    forgetPayment();
-    setToken(res.token);
-    USER = res.user;
-    pendingEmail = email;
-    $('#em').textContent = email;
-    if (res.devCode) {
-      $('#demo').style.display = 'block';
-      $('#demo').textContent = 'Modo sem RESEND_API_KEY: seu código de verificação é ' + res.devCode;
+function enterCheckout(params) {
+  if (!initiateSent) { initiateSent = true; px('InitiateCheckout', { value: ckTotal(), currency: 'BRL' }); }
+  if (params.get('ai') === '1') $('#iv-ai').checked = true;
+  if (USER && !$('#n').value) { $('#n').value = USER.name || ''; $('#e').value = USER.email || ''; }
+  ckUpdateTotal();
+  const ck = loadCk();
+  if (ck && ck.t) {
+    if (ck.qrCode && ck.expiresAt && new Date(ck.expiresAt) > new Date()) showPix(ck);
+    else {
+      ckStep('ck-form');
+      $('#ck-note').hidden = false;
+      $('#ck-note').textContent = 'Estamos confirmando o seu pagamento. Assim que o Mercado Pago aprovar, seu acesso abre aqui.';
+      startPolling(ck);
     }
-    go(1);
-  } catch (e) {
-    err.textContent = e.message;
-  } finally {
-    $('#b1').disabled = false;
-  }
-};
-
-$('#b2').onclick = async () => {
-  const code = $('#cd').value.trim(), err = $('#err');
-  try {
-    $('#b2').disabled = true;
-    await api('/api/auth?action=verify', {
-      method: 'POST',
-      body: JSON.stringify({ email: pendingEmail || (USER && USER.email), code })
-    });
-    if (USER) USER.emailVerified = true;
-    go(2);
-  } catch (e) {
-    err.textContent = e.message;
-  } finally {
-    $('#b2').disabled = false;
-  }
-};
-
-$('#rs').onclick = async () => {
-  try {
-    const res = await api('/api/auth?action=resend', {
-      method: 'POST',
-      body: JSON.stringify({ email: pendingEmail || (USER && USER.email) })
-    });
-    if (res.devCode) {
-      $('#demo').style.display = 'block';
-      $('#demo').textContent = 'Novo código (modo dev): ' + res.devCode;
-    }
-    toast('Novo código enviado!');
-  } catch (e) {
-    $('#err').textContent = e.message;
-  }
-};
-
-$('#iv-ai').onchange = e => $('#tot').textContent = e.target.checked ? 'R$ 39,80' : 'R$ 24,90';
-
-let currentPaymentId = '';
-
-function resetCheckoutButton() {
-  $('#gen').disabled = false;
-  $('#gen').textContent = 'Ir para o checkout do Mercado Pago';
-}
-
-function rememberPayment(paymentId) {
-  currentPaymentId = paymentId;
-  localStorage.setItem('iv_payment_id', paymentId);
-  clearInterval(pollInterval);
-  pollInterval = setInterval(checkPaymentStatus, 4000);
-  $('#check-pay').style.display = 'inline-block';
-}
-
-function forgetPayment() {
-  clearInterval(pollInterval);
-  localStorage.removeItem('iv_payment_id');
-  currentPaymentId = '';
-  $('#pay-note').style.display = 'none';
-  $('#check-pay').style.display = 'none';
-}
-
-async function checkPaymentStatus() {
-  if (!currentPaymentId) return false;
-  try {
-    const res = await api('/api/mercadopago?action=status&paymentId=' + encodeURIComponent(currentPaymentId));
-    if (res.status === 'approved') {
-      forgetPayment();
-      await hydrateSession();
-      grid();
-      toast('Pagamento aprovado pelo Mercado Pago! Bem-vindo(a)!');
-      if (location.hash.split('?')[0] !== '#app') location.hash = 'app';
-      return true;
-    }
-    return false;
-  } catch (e) {
-    return false;
+  } else {
+    ckStep('ck-form');
   }
 }
 
-$('#gen').onclick = async () => {
+async function onApproved(ck, res) {
+  stopPolling();
+  saveCk(null);
+  trackPurchase(res.paymentId || ck.paymentId, res.amount || ck.amount);
+  if (res.session) {
+    setToken(res.session.token);
+    USER = res.session.user;
+    if (USER.progressState && typeof USER.progressState === 'object') S = Object.assign(S, USER.progressState);
+    syncHeader();
+  } else {
+    await hydrateSession();
+  }
+  ckStep('ck-done');
+  setTimeout(() => { if (location.hash.startsWith('#checkout')) location.hash = 'app'; }, 1800);
+}
+
+function startPolling(ck) {
+  stopPolling();
+  const tick = async () => {
+    try {
+      const res = await api('/api/mercadopago?action=status&t=' + encodeURIComponent(ck.t));
+      if (res.status === 'approved') return onApproved(ck, res);
+      if (['cancelled', 'rejected', 'expired'].includes(res.status)) {
+        stopPolling(); saveCk(null);
+        $('#ck-note').hidden = true;
+        ckStep('ck-form');
+        $('#err').textContent = res.status === 'rejected' ? 'Pagamento recusado. Tente de novo ou use outra forma de pagamento.' : 'O Pix expirou. Gere um novo para continuar.';
+      }
+    } catch (e) { /* tenta de novo no próximo ciclo */ }
+  };
+  pollTimer = setInterval(tick, 4000);
+  tick();
+}
+
+function showPix(ck) {
+  ckStep('ck-pix');
+  $('#pix-code').value = ck.qrCode || '';
+  const img = $('#pix-qr');
+  if (ck.qrBase64) { img.src = 'data:image/png;base64,' + ck.qrBase64; img.hidden = false; } else img.hidden = true;
+  $('#pix-total').textContent = fmtBRL(ck.amount);
+  const fim = new Date(ck.expiresAt).getTime();
+  const tickTimer = () => {
+    const s = Math.max(0, Math.round((fim - Date.now()) / 1000));
+    $('#pix-timer').textContent = `· expira em ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  };
+  startPolling(ck);
+  tickTimer();
+  countdownTimer = setInterval(tickTimer, 1000);
+}
+
+function ckFormData() {
+  const name = $('#n').value.trim(), email = $('#e').value.trim().toLowerCase();
+  if (name.length < 2) throw new Error('Digite seu nome.');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Confira o seu e-mail.');
+  const body = Object.assign({ name, email, includeAi: $('#iv-ai').checked }, trackingPayload());
   const cpf = $('#c').value.replace(/\D/g, '');
-  if (cpf.length !== 11) { $('#err').textContent = 'Digite um CPF válido com 11 dígitos.'; return; }
-  $('#err').textContent = '';
-  try {
-    $('#gen').disabled = true;
-    $('#gen').textContent = 'Abrindo checkout do Mercado Pago...';
-    const res = await api('/api/mercadopago?action=create-checkout', {
-      method: 'POST',
-      body: JSON.stringify({ cpf, includeAi: $('#iv-ai').checked })
-    });
-    rememberPayment(res.paymentId);
-    $('#pay-note').style.display = 'block';
-    $('#pay-note').textContent = 'Checkout aberto. Volte para esta página após concluir o pagamento.';
-    window.location.href = res.checkoutUrl;
-  } catch (e) {
-    $('#err').textContent = e.message;
-    $('#gen').disabled = false;
-    $('#gen').textContent = 'Ir para o checkout do Mercado Pago';
+  if (!$('#cpf-wrap').hidden) {
+    if (cpf.length !== 11) throw new Error('Digite um CPF válido com 11 dígitos.');
+    body.cpf = cpf;
   }
-};
+  return body;
+}
 
-$('#check-pay').onclick = async () => {
-  $('#pay-note').textContent = 'Consultando Mercado Pago...';
-  const ok = await checkPaymentStatus();
-  if (!ok) $('#pay-note').textContent = 'Ainda sem confirmação. O acesso libera automaticamente assim que o Mercado Pago aprovar.';
-};
+async function ckSubmit(btn, label, fn) {
+  $('#err').textContent = '';
+  let body;
+  try { body = ckFormData(); } catch (e) { $('#err').textContent = e.message; return; }
+  btn.disabled = true; const txt = btn.textContent; btn.textContent = label;
+  try { await fn(body); }
+  catch (e) {
+    if (e.data && e.data.needCpf) { $('#cpf-wrap').hidden = false; $('#c').focus(); }
+    $('#err').innerHTML = esc(e.message) + (e.data && e.data.hasAccess ? ' <a href="#entrar">Entrar</a>' : '');
+  } finally { btn.disabled = false; btn.textContent = txt; }
+}
 
+$('#iv-ai').onchange = ckUpdateTotal;
+$('#gen').onclick = () => ckSubmit($('#gen'), 'Gerando Pix…', async body => {
+  const res = await api('/api/mercadopago?action=create-pix', { method: 'POST', body: JSON.stringify(body) });
+  const ck = { t: res.checkoutToken, paymentId: res.paymentId, amount: res.amount, qrCode: res.qrCode, qrBase64: res.qrBase64, expiresAt: res.expiresAt };
+  saveCk(ck);
+  px('AddPaymentInfo', { value: res.amount, currency: 'BRL', payment_type: 'pix' });
+  showPix(ck);
+});
+$('#card-btn').onclick = () => ckSubmit($('#card-btn'), 'Abrindo o Mercado Pago…', async body => {
+  const res = await api('/api/mercadopago?action=create-checkout', { method: 'POST', body: JSON.stringify(body) });
+  saveCk({ t: res.checkoutToken, paymentId: res.paymentId, amount: res.amount });
+  px('AddPaymentInfo', { value: res.amount, currency: 'BRL', payment_type: 'card' });
+  location.href = res.checkoutUrl;
+});
+$('#pix-copy').onclick = async () => {
+  const code = $('#pix-code').value;
+  try { await navigator.clipboard.writeText(code); } catch (e) { $('#pix-code').select(); document.execCommand('copy'); }
+  $('#pix-copy').textContent = 'Código copiado!';
+  toast('Código Pix copiado. Cole no app do seu banco.');
+  setTimeout(() => { $('#pix-copy').textContent = 'Copiar código Pix'; }, 2500);
+};
+$('#pix-back').onclick = () => { stopPolling(); saveCk(null); $('#ck-note').hidden = true; ckStep('ck-form'); };
+
+// ===== Versia avulsa para quem já é aluno =====
+let addonPoll = null;
 $('#ai-addon-btn').onclick = async () => {
-  const cpf = $('#ai-addon-cpf').value.replace(/\D/g, '');
-  if (cpf.length !== 11) return toast('Digite um CPF válido com 11 dígitos.');
   const botao = $('#ai-addon-btn');
-  botao.disabled = true;
-  botao.textContent = 'Abrindo checkout...';
+  botao.disabled = true; botao.textContent = 'Gerando Pix…';
   try {
-    const res = await api('/api/mercadopago?action=create-ai-addon', { method: 'POST', body: JSON.stringify({ cpf }) });
-    rememberPayment(res.paymentId);
-    toast('Checkout da Versia aberto. Volte para confirmar.');
-    window.location.href = res.checkoutUrl;
+    const res = await api('/api/mercadopago?action=create-pix', { method: 'POST', body: JSON.stringify(Object.assign({ addon: true }, trackingPayload())) });
+    $('#addon-pix').hidden = false;
+    $('#addon-code').value = res.qrCode || '';
+    if (res.qrBase64) $('#addon-qr').src = 'data:image/png;base64,' + res.qrBase64;
+    botao.hidden = true;
+    clearInterval(addonPoll);
+    addonPoll = setInterval(async () => {
+      try {
+        const st = await api('/api/mercadopago?action=status&paymentId=' + encodeURIComponent(res.paymentId));
+        if (st.status === 'approved') {
+          clearInterval(addonPoll);
+          trackPurchase(res.paymentId, res.amount);
+          await hydrateSession();
+          grid();
+          toast('Versia liberada!');
+        }
+      } catch (e) { /* tenta de novo */ }
+    }, 4000);
   } catch (e) {
     toast(e.message);
-    botao.disabled = false;
-    botao.textContent = 'Adicionar Versia';
+    botao.disabled = false; botao.textContent = 'Adicionar Versia por R$ 14,90';
   }
 };
+$('#addon-copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('#addon-code').value); } catch (e) { $('#addon-code').select(); document.execCommand('copy'); }
+  toast('Código Pix copiado.');
+};
 
-$('#restart').onclick = e => {
-  e.preventDefault();
-  forgetPayment();
-  setToken('');
-  USER = null;
-  pendingEmail = '';
-  S = {done:{},chk:{},v:{},r:{},q:{},tx:{},acts:{},sk:{d:'',n:0}};
-  $('#demo').style.display = 'none';
-  $('#demo').textContent = '';
-  ['#n', '#e', '#pw', '#pw2', '#cd', '#c'].forEach(s => { $(s).value = ''; });
-  $('#iv-ai').checked = false;
-  $('#tot').textContent = 'R$ 24,90';
-  syncHeader();
-  go(0);
+// ===== Acesso por link e senha opcional =====
+async function handleMagic(t) {
+  try {
+    const res = await api('/api/auth?action=magic', { method: 'POST', body: JSON.stringify({ token: t }) });
+    setToken(res.token);
+    USER = res.user;
+    if (USER.progressState && typeof USER.progressState === 'object') S = Object.assign(S, USER.progressState);
+    syncHeader();
+    history.replaceState(null, '', location.pathname + location.search + '#app');
+    location.hash = USER.hasAccess ? 'app' : 'checkout';
+    route();
+  } catch (e) {
+    history.replaceState(null, '', location.pathname + location.search + '#entrar');
+    route();
+    $('#lerr').textContent = e.message;
+  }
+}
+$('#pw-save').onclick = async () => {
+  const pw = $('#pw-new').value;
+  try {
+    await api('/api/auth?action=set-password', { method: 'POST', body: JSON.stringify({ password: pw }) });
+    USER.hasPassword = true;
+    $('#pw-box').hidden = true;
+    toast('Senha criada. Você pode entrar com e-mail e senha.');
+  } catch (e) { toast(e.message); }
+};
+$('#pw-skip').onclick = () => { localStorage.setItem('iv_pw_skip', '1'); $('#pw-box').hidden = true; };
+$('#ll').onclick = async () => {
+  const email = $('#le').value.trim().toLowerCase();
+  if (!email) { $('#lerr').textContent = 'Digite o seu e-mail para receber o link.'; return; }
+  try {
+    await api('/api/auth?action=send-link', { method: 'POST', body: JSON.stringify({ email }) });
+    $('#lerr').textContent = '';
+    $('#lok').textContent = 'Se este e-mail tiver acesso, o link chega em instantes. Confira também o spam.';
+  } catch (e) { $('#lerr').textContent = e.message; }
 };
 
 $('#lb').onclick = async () => {
@@ -1518,16 +1611,9 @@ $('#lb').onclick = async () => {
     if (USER.progressState && typeof USER.progressState === 'object') {
       S = Object.assign(S, USER.progressState);
     }
-    if (!USER.emailVerified) {
-      pendingEmail = USER.email;
-      $('#em').textContent = USER.email;
-      location.hash = 'checkout';
-      go(1);
-      return;
-    }
     if (!USER.hasAccess) {
+      syncHeader();
       location.hash = 'checkout';
-      go(2);
       return;
     }
     syncHeader();
@@ -1540,7 +1626,7 @@ $('#lb').onclick = async () => {
 };
 
 function sair() {
-  forgetPayment();
+  stopPolling();
   setToken('');
   USER = null;
   aiHistory = [];
@@ -1592,16 +1678,7 @@ $('#side').addEventListener('input',e=>{if(e.target.id==='side-search')filterSid
 $('#side').addEventListener('click',e=>{if(e.target.closest('a'))fechaMenu()});
 
 addEventListener('pageshow', e => {
-  const rotaAtual = location.hash.split('?')[0];
-  if (!e.persisted || (rotaAtual !== '#checkout' && rotaAtual !== '#app')) return;
-  resetCheckoutButton();
-  const pendingPaymentId = localStorage.getItem('iv_payment_id');
-  if (pendingPaymentId && USER && USER.emailVerified) {
-    rememberPayment(pendingPaymentId);
-    $('#pay-note').style.display = 'block';
-    $('#pay-note').textContent = 'Pagamento iniciado no Mercado Pago. Aguardando confirmação automática...';
-    checkPaymentStatus();
-  }
+  if (e.persisted && location.hash.startsWith('#checkout')) route();
 });
 
 (async () => {

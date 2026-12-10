@@ -11,7 +11,7 @@ model User {
   id               String    @id @default(cuid())
   name             String
   email            String    @unique
-  passwordHash     String
+  passwordHash     String?
   cpf              String?
   emailVerified    Boolean   @default(false)
   verificationCode String?
@@ -29,9 +29,16 @@ model User {
   objective        String?
   followers        Int?
   progressState    Json      @default("{}")
+  // Colunas legadas da antiga conexão com o Instagram: mantidas para não perder dados num db push.
+  igConnected      Boolean   @default(false)
+  igUserId         String?
+  igUsername       String?
+  igAccessToken    String?
+  igTokenExpiresAt DateTime?
+  igSnapshot       Json?
   payments         Payment[]
   createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  updatedAt        DateTime  @default(now()) @updatedAt
 }
 
 model Payment {
@@ -46,6 +53,16 @@ model Payment {
   includeAi     Boolean  @default(false)
   pixQrCode     String?
   pixQrBase64   String?  @db.Text
+  pixExpiresAt  DateTime?
+  utm           Json?
+  fbp           String?
+  fbc           String?
+  clientIp      String?
+  userAgent     String?  @db.Text
+  eventSourceUrl String? @db.Text
+  metaSentAt    DateTime?
+  utmifyPaidAt  DateTime?
+  accessEmailAt DateTime?
   createdAt     DateTime @default(now())
-  updatedAt     DateTime @updatedAt
+  updatedAt     DateTime @default(now()) @updatedAt
 }

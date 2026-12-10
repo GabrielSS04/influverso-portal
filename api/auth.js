@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
-const crypto = require('crypto');
 const { prisma } = require('../lib/db');
-const { signToken, verifyToken } = require('../lib/auth');
+const { signToken, verifyToken, verifyPurpose } = require('../lib/auth');
+const { sendAccessEmail } = require('../lib/email');
 
 const rateLimits = new Map();
 function isRateLimited(key, max) {
@@ -16,120 +16,60 @@ function isRateLimited(key, max) {
   return false;
 }
 
-function codeMatches(expected, provided) {
-  const a = String(expected || '');
-  const b = String(provided || '');
-  if (a.length !== b.length) return false;
-  return crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
-}
-
-async function sendVerificationEmail(email, name, code) {
-  if (!process.env.RESEND_API_KEY) {
-    console.log(`[DEV EMAIL] Código para ${email}: ${code}`);
-    return { sent: false, devCode: code };
-  }
-  const { Resend } = require('resend');
-  const resend = new Resend(process.env.RESEND_API_KEY);
-  await resend.emails.send({
-    from: process.env.EMAIL_FROM || 'InfluVerso <onboarding@resend.dev>',
-    to: email,
-    subject: `${code} é o seu código de acesso ao InfluVerso`,
-    html: `<div style="font-family:sans-serif;max-width:480px;margin:auto;padding:24px;border-radius:16px;background:#FFF8FB;color:#1B0B2E"><h2>Olá, ${name}! ✨</h2><p>Use o código abaixo para confirmar seu e-mail no <b>InfluVerso · Mapa do Criador</b>:</p><div style="font-size:32px;font-weight:800;letter-spacing:6px;padding:16px;background:#12081F;color:#D7FF4A;border-radius:12px;text-align:center;margin:20px 0">${code}</div><p style="font-size:13px;color:#6B5A7E">O código expira em 30 minutos.</p></div>`
-  });
-  return { sent: true };
-}
+const publicUser = user => ({
+  id: user.id, name: user.name, email: user.email, hasPassword: !!user.passwordHash,
+  hasAccess: user.hasAccess, hasBumpAgenda: user.hasBumpAgenda, hasAiAddon: user.hasAiAddon,
+  progressState: user.progressState, avatarUrl: user.avatarUrl, phone: user.phone,
+  niche: user.niche, bio: user.bio, city: user.city, socialUrl: user.socialUrl,
+  objective: user.objective, followers: user.followers
+});
 
 module.exports = async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   const { action } = req.query;
 
   try {
-    if (req.method === 'POST' && action === 'register') {
-      const { name, email, password } = req.body || {};
-      const cleanEmail = String(email || '').trim().toLowerCase();
-      const cleanName = String(name || '').trim();
-
-      if (cleanName.length < 3) return res.status(400).json({ error: 'Digite seu nome completo.' });
-      if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) return res.status(400).json({ error: 'E-mail inválido.' });
-      if (String(password || '').length < 8) return res.status(400).json({ error: 'A senha precisa ter no mínimo 8 caracteres.' });
-
-      const existing = await prisma.user.findUnique({ where: { email: cleanEmail } });
-      if (existing && existing.hasAccess) return res.status(409).json({ error: 'Este e-mail já possui conta ativa. Faça login.' });
-
-      const passwordHash = await bcrypt.hash(password, 10);
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      const codeExpiresAt = new Date(Date.now() + 30 * 60 * 1000);
-
-      const user = existing
-        ? await prisma.user.update({ where: { email: cleanEmail }, data: { name: cleanName, passwordHash, verificationCode: code, codeExpiresAt, emailVerified: false } })
-        : await prisma.user.create({ data: { name: cleanName, email: cleanEmail, passwordHash, verificationCode: code, codeExpiresAt } });
-
-      const mailRes = await sendVerificationEmail(cleanEmail, cleanName.split(' ')[0], code);
-      const token = signToken({ userId: user.id, email: user.email });
-
-      return res.status(200).json({
-        token,
-        user: { id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified, hasAccess: user.hasAccess, hasAiAddon: false },
-        devCode: mailRes.devCode || undefined
-      });
-    }
-
-    if (req.method === 'POST' && action === 'verify') {
-      const { email, code } = req.body || {};
-      const cleanEmail = String(email || '').trim().toLowerCase();
-      const decoded = verifyToken(req);
-      if (!decoded || decoded.email !== cleanEmail) return res.status(401).json({ error: 'Não autenticado.' });
-
-      const rateKey = 'verify:' + cleanEmail;
-      if (isRateLimited(rateKey, 10)) return res.status(429).json({ error: 'Muitas tentativas. Tente novamente em alguns minutos.' });
-
-      const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
-      if (!user) return res.status(404).json({ error: 'Conta não encontrada.' });
-      if (!codeMatches(user.verificationCode, String(code || '').trim())) return res.status(400).json({ error: 'Código incorreto.' });
-      if (user.codeExpiresAt && new Date() > user.codeExpiresAt) return res.status(400).json({ error: 'Código expirado.' });
-
-      rateLimits.delete(rateKey);
-      await prisma.user.update({ where: { id: user.id }, data: { emailVerified: true, verificationCode: null, codeExpiresAt: null } });
-      return res.status(200).json({ ok: true });
-    }
-
-    if (req.method === 'POST' && action === 'resend') {
-      const { email } = req.body || {};
-      const cleanEmail = String(email || '').trim().toLowerCase();
-      const decoded = verifyToken(req);
-      if (!decoded || decoded.email !== cleanEmail) return res.status(401).json({ error: 'Não autenticado.' });
-      if (isRateLimited('resend:' + cleanEmail, 5)) return res.status(429).json({ error: 'Muitos reenvios. Tente novamente em alguns minutos.' });
-
-      const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
-      if (!user) return res.status(404).json({ error: 'Conta não encontrada.' });
-
-      const code = String(Math.floor(100000 + Math.random() * 900000));
-      const codeExpiresAt = new Date(Date.now() + 30 * 60 * 1000);
-      await prisma.user.update({ where: { id: user.id }, data: { verificationCode: code, codeExpiresAt } });
-
-      const mailRes = await sendVerificationEmail(cleanEmail, user.name.split(' ')[0], code);
-      return res.status(200).json({ ok: true, devCode: mailRes.devCode || undefined });
-    }
-
     if (req.method === 'POST' && action === 'login') {
       const { email, password } = req.body || {};
       const cleanEmail = String(email || '').trim().toLowerCase();
+      if (isRateLimited('login:' + cleanEmail, 15)) return res.status(429).json({ error: 'Muitas tentativas. Tente novamente em alguns minutos.' });
       const user = await prisma.user.findUnique({ where: { email: cleanEmail } });
+      if (user && !user.passwordHash) {
+        return res.status(401).json({ error: 'Sua conta entra por link. Clique em "Receber link de acesso".', noPassword: true });
+      }
       if (!user || !(await bcrypt.compare(String(password || ''), user.passwordHash))) {
         return res.status(401).json({ error: 'E-mail ou senha incorretos.' });
       }
-
       const token = signToken({ userId: user.id, email: user.email });
-      return res.status(200).json({
-        token,
-        user: {
-          id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified,
-          hasAccess: user.hasAccess, hasBumpAgenda: user.hasBumpAgenda, hasAiAddon: user.hasAiAddon,
-          progressState: user.progressState, avatarUrl: user.avatarUrl, phone: user.phone,
-          niche: user.niche, bio: user.bio, city: user.city, socialUrl: user.socialUrl,
-          objective: user.objective, followers: user.followers
-        }
-      });
+      return res.status(200).json({ token, user: publicUser(user) });
+    }
+
+    // Link mágico enviado por e-mail depois do pagamento ou a pedido.
+    if (req.method === 'POST' && action === 'magic') {
+      const data = verifyPurpose('magic', (req.body || {}).token);
+      if (!data) return res.status(401).json({ error: 'Link expirado ou inválido. Peça um novo na tela de login.' });
+      const user = await prisma.user.findUnique({ where: { id: data.userId } });
+      if (!user || user.email !== data.email) return res.status(401).json({ error: 'Link inválido.' });
+      if (!user.emailVerified) await prisma.user.update({ where: { id: user.id }, data: { emailVerified: true } });
+      return res.status(200).json({ token: signToken({ userId: user.id, email: user.email }), user: publicUser(user) });
+    }
+
+    // Sempre responde ok, para não revelar quais e-mails têm conta.
+    if (req.method === 'POST' && action === 'send-link') {
+      const cleanEmail = String((req.body || {}).email || '').trim().toLowerCase();
+      if (isRateLimited('link:' + cleanEmail, 5)) return res.status(429).json({ error: 'Muitos pedidos. Tente novamente em alguns minutos.' });
+      const user = cleanEmail ? await prisma.user.findUnique({ where: { email: cleanEmail } }) : null;
+      if (user && user.hasAccess) await sendAccessEmail(user, req, { firstPurchase: false });
+      return res.status(200).json({ ok: true });
+    }
+
+    if (req.method === 'POST' && action === 'set-password') {
+      const decoded = verifyToken(req);
+      if (!decoded) return res.status(401).json({ error: 'Não autenticado.' });
+      const password = String((req.body || {}).password || '');
+      if (password.length < 8) return res.status(400).json({ error: 'A senha precisa ter no mínimo 8 caracteres.' });
+      await prisma.user.update({ where: { id: decoded.userId }, data: { passwordHash: await bcrypt.hash(password, 10) } });
+      return res.status(200).json({ ok: true });
     }
 
     if (req.method === 'GET' && action === 'me') {
@@ -137,16 +77,7 @@ module.exports = async function handler(req, res) {
       if (!decoded) return res.status(401).json({ error: 'Não autenticado.' });
       const user = await prisma.user.findUnique({ where: { id: decoded.userId } });
       if (!user) return res.status(404).json({ error: 'Usuário não encontrado.' });
-
-      return res.status(200).json({
-        user: {
-          id: user.id, name: user.name, email: user.email, emailVerified: user.emailVerified,
-          hasAccess: user.hasAccess, hasBumpAgenda: user.hasBumpAgenda, hasAiAddon: user.hasAiAddon,
-          progressState: user.progressState, avatarUrl: user.avatarUrl, phone: user.phone,
-          niche: user.niche, bio: user.bio, city: user.city, socialUrl: user.socialUrl,
-          objective: user.objective, followers: user.followers
-        }
-      });
+      return res.status(200).json({ user: publicUser(user) });
     }
 
     return res.status(400).json({ error: 'Ação inválida.' });

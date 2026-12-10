@@ -25,7 +25,7 @@ module.exports = async function handler(req, res) {
       recentPayments: recentPayments.map(p => ({
         name: p.user?.name || 'Aluno',
         email: p.user?.email || '',
-        method: p.method === 'pix' ? 'Pix' : 'Cartão',
+        method: p.method === 'checkout-pro' ? 'Cartão' : p.method === 'ai-addon' ? 'Versia' : 'Pix',
         status: p.status === 'approved' ? 'Pago' : p.status === 'pending' ? 'Pendente' : p.status,
         amount: p.amount
       }))

@@ -66,3 +66,21 @@ model Payment {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @default(now()) @updatedAt
 }
+
+// Recuperação de checkout: quem preencheu o e-mail no checkout e ainda não pagou.
+// Um registro por e-mail, então o lembrete sai no máximo uma vez.
+model CheckoutLead {
+  id             String    @id @default(cuid())
+  email          String    @unique
+  name           String?
+  includeAi      Boolean   @default(false)
+  utm            Json?
+  token          String    @unique
+  lastSeenAt     DateTime  @default(now())
+  reminderSentAt DateTime?
+  convertedAt    DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @default(now()) @updatedAt
+
+  @@index([reminderSentAt, convertedAt, lastSeenAt])
+}

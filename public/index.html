@@ -287,13 +287,14 @@ body.home-view{background:var(--bg)}
 @media(max-width:520px){.lp-calc{box-shadow:5px 5px 0 var(--pink)}.lp-cta{width:100%;text-align:center}.lp-hero h1{font-size:2.3rem}}
 /* checkout */
 body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
-.ck{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,44px);align-items:start;max-width:980px;margin:0 auto}
-.ck-sum{background:var(--blush);border:1.5px solid var(--ink);border-radius:14px;padding:24px;position:sticky;top:90px}
-.ck-line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1.5px dashed rgba(42,20,24,.18);font-weight:700}
-.ck-line b{white-space:nowrap}.ck-line small{display:block;font-weight:500;color:var(--mut);font-size:.82rem}
-.ck-total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 6px}.ck-total span{font-weight:700}
-.ck-total b{font:900 1.9rem 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em}
-.ck-safe{margin:12px 0 0;font-size:.8rem;color:var(--mut)}
+.ck{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:560px;margin:0 auto}
+.ck-sum{background:var(--blush);border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px}
+.ck-sum p{margin:0;max-width:none}
+.ck-sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:800}
+.ck-sum-row b{font:900 1.3rem 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em;white-space:nowrap}
+.ck-sum-meta{font-size:.8rem;color:var(--mut);margin-top:2px!important}.ck-sum-meta b{color:var(--berry)}
+.ck-trust{font-size:.8rem;color:var(--mut);text-align:center;margin:10px auto 0;max-width:none}
+.ck-support{font-size:.8rem;color:var(--mut);text-align:center;margin:4px auto 0;max-width:none}.ck-support:empty{display:none}.ck-support a{color:var(--berry);font-weight:700}
 .ck-box{background:var(--surf);border:1.5px solid var(--ink);border-radius:14px;padding:clamp(20px,4vw,32px);box-shadow:var(--stamp)}
 .ck-box h2{font-size:clamp(1.5rem,3vw,2rem)}
 .ck-hint{font-size:.82rem;color:var(--mut);margin:6px 0 0}
@@ -311,7 +312,7 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 @keyframes ckpulse{50%{opacity:.25}}
 #ck-done{text-align:left}#ck-done h2{color:var(--berry)}
 #ck-note{margin:0 0 10px}
-@media(max-width:860px){.ck{grid-template-columns:1fr}.ck-sum{position:static;padding:18px 20px}.ck:has(#ck-pix.on) .ck-sum,.ck:has(#ck-done.on) .ck-sum{order:2}.ck-sum .lp-seal{margin-top:4px}.ck-safe{display:none}}
+@media(max-width:600px){#v-checkout.view{padding-top:14px}.ck-box{padding:18px 16px}#ck-form h2{font-size:1.35rem;margin-bottom:6px}#ck-form>label{margin:8px 0 4px}#ck-form input[type=text],#ck-form input[type=email]{padding-top:10px;padding-bottom:10px}#ck-form .ck-hint{margin-top:4px}#ck-form .bump{margin:12px 0;padding:10px 12px;font-size:.84rem;line-height:1.35}#ck-form .bump .chk input{width:20px;height:20px;margin-top:1px}#ck-form .bump .chk b{font-size:.92rem}.ck-sum{padding:10px 14px}#ck-form .ck-card{margin-top:6px}}
 @media (prefers-reduced-motion:reduce){.ck-wait i{animation:none}}
 /* versia avulsa e senha */
 #addon-pix{margin-top:14px;display:grid;gap:10px;max-width:420px}#addon-pix textarea{min-height:0;font:500 .78rem ui-monospace,monospace;word-break:break-all;resize:none}#addon-pix img{width:180px;height:180px}
@@ -333,8 +334,8 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <section class="lp-hero" id="home-top">
 <div class="lp-hero-copy">
 <span class="lp-kick">Mapa do Criador · InfluVerso</span>
-<h1>Pare de esperar a marca chamar. <mark>Vá buscar a parceria.</mark></h1>
-<p class="lp-sub">6 módulos curtos e 25 ferramentas para montar seu mídia kit, saber quanto cobrar e mandar a proposta certa. Tudo no celular, sem mensalidade.</p>
+<h1>Descubra quanto cobrar por uma publi <mark>em 2 minutos.</mark></h1>
+<p class="lp-sub">Coloque a média de views dos seus Reels e a calculadora mostra o seu cachê. Depois, monte o mídia kit e mande a proposta certa. Tudo no celular, sem mensalidade.</p>
 <a class="btn lime lp-cta" href="#checkout">Quero o Mapa por R$ 24,90</a>
 <p class="lp-price"><b>Pagamento único</b> · Pix ou cartão · <span class="lp-guarantee">Garantia de 7 dias</span></p>
 </div>
@@ -417,13 +418,9 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 
 <div class="view" id="v-checkout">
 <div class="ck">
-<aside class="ck-sum">
-<span class="lp-kick">Seu pedido</span>
-<div class="ck-line"><span>Mapa do Criador<small>Acesso vitalício · 6 módulos e 25 ferramentas</small></span><b>R$ 24,90</b></div>
-<div class="ck-line" id="ck-ai-line" hidden><span>Versia<small>Assistente dentro do Mapa</small></span><b>R$ 14,90</b></div>
-<div class="ck-total"><span>Total</span><b id="tot">R$ 24,90</b></div>
-<div class="lp-seal"><b>Garantia de 7 dias</b><span>Não gostou? Peça o reembolso em até 7 dias e devolvemos 100% do valor.</span></div>
-<p class="ck-safe">Pagamento processado pelo Mercado Pago.</p>
+<aside class="ck-sum" aria-label="Seu pedido">
+<p class="ck-sum-row"><span>Mapa do Criador<span id="ck-ai-line" hidden> + assistente de IA</span></span><b id="tot">R$ 24,90</b></p>
+<p class="ck-sum-meta">Pagamento único · <b>Garantia de 7 dias</b></p>
 </aside>
 <div class="ck-box">
 <div class="cs on" id="ck-form">
@@ -433,8 +430,10 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <label for="e">E-mail</label><input type="email" id="e" autocomplete="email" inputmode="email" autocapitalize="off">
 <p class="ck-hint">Seu acesso chega neste e-mail.</p>
 <div id="cpf-wrap" hidden><label for="c">CPF</label><input type="text" id="c" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><p class="ck-hint">O Mercado Pago pediu o CPF para gerar o seu Pix.</p></div>
-<div class="bump"><label class="chk"><input type="checkbox" id="iv-ai"><span><b>Adicionar a Versia por <span style="white-space:nowrap">+ R$ 14,90</span></b><br>Assistente dentro dos módulos e das ferramentas, que usa os dados do seu perfil.</span></label></div>
+<div class="bump"><label class="chk"><input type="checkbox" id="iv-ai"><span><b>Adicionar assistente de IA por <span style="white-space:nowrap">+ R$ 14,90</span></b><br>Uma IA dentro dos módulos e ferramentas que usa os dados do seu perfil para montar mídia kit, propostas e respostas pra você.</span></label></div>
 <button class="btn lime ck-go" id="gen">Gerar Pix</button>
+<p class="ck-trust">🔒 Pagamento seguro pelo Mercado Pago · Acesso liberado na hora no seu e-mail</p>
+<p class="ck-support" id="ck-support"></p>
 <button class="ck-card" id="card-btn" type="button">Prefiro pagar com cartão</button>
 </div>
 <div class="cs" id="ck-pix">
@@ -513,6 +512,9 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <button class="ai-fab" id="ai-fab">Versia</button>
 
 <script>
+// ===== Contato de suporte do checkout: troque [SUPORTE] pelo e-mail ou WhatsApp =====
+// Ex.: 'suporte@seudominio.com.br' (vira link de e-mail) ou '11999998888' (vira link de WhatsApp).
+const SUPORTE = '[SUPORTE]';
 const G=['#D81F58,#D81F58','#8C1C43,#8C1C43','#F08A5D,#F08A5D','#A47864,#A47864','#2A1418,#2A1418','#E8628E,#E8628E'];
 const M=[
 {s:'modulo-0',e:'🚀',t:'Do zero absoluto: tornando-se um criador',tag:'Módulo 0',d:'Nicho, posicionamento, bio e banco de ideias para atrair marcas.',L:[
@@ -1415,6 +1417,7 @@ function enterCheckout(params) {
   if (!initiateSent) { initiateSent = true; px('InitiateCheckout', { value: ckTotal(), currency: 'BRL' }); }
   if (params.get('ai') === '1') $('#iv-ai').checked = true;
   if (USER && !$('#n').value) { $('#n').value = USER.name || ''; $('#e').value = USER.email || ''; }
+  if (params.get('r')) prefillLead(params.get('r'));
   ckUpdateTotal();
   const ck = loadCk();
   if (ck && ck.t) {
@@ -1495,6 +1498,7 @@ function ckFormData() {
 
 async function ckSubmit(btn, label, fn) {
   $('#err').textContent = '';
+  saveLead();
   let body;
   try { body = ckFormData(); } catch (e) { $('#err').textContent = e.message; return; }
   btn.disabled = true; const txt = btn.textContent; btn.textContent = label;
@@ -1505,7 +1509,47 @@ async function ckSubmit(btn, label, fn) {
   } finally { btn.disabled = false; btn.textContent = txt; }
 }
 
-$('#iv-ai').onchange = ckUpdateTotal;
+$('#iv-ai').onchange = () => { ckUpdateTotal(); if (leadKey) saveLead(); };
+
+// ===== Recuperação de checkout: salva o lead quando o e-mail fica válido =====
+let leadKey = '';
+function saveLead() {
+  if (USER && USER.hasAccess) return;
+  const email = $('#e').value.trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
+  const body = { name: $('#n').value.trim(), email, includeAi: $('#iv-ai').checked, utm: getUtm() };
+  const key = JSON.stringify(body);
+  if (key === leadKey) return;
+  leadKey = key;
+  fetch('/api/leads?action=save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: key, keepalive: true }).catch(() => {});
+}
+$('#e').addEventListener('blur', saveLead);
+$('#n').addEventListener('blur', () => { if (leadKey) saveLead(); });
+
+// Link do e-mail de lembrete: #checkout?r=<código>. Preenche nome e e-mail e tira o código da URL.
+async function prefillLead(r) {
+  history.replaceState(null, '', location.pathname + location.search + '#checkout');
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(r)) return;
+  try {
+    const d = await api('/api/leads?action=prefill&r=' + encodeURIComponent(r));
+    if (!$('#n').value && d.name) $('#n').value = d.name;
+    if (!$('#e').value && d.email) $('#e').value = d.email;
+    if (d.includeAi) $('#iv-ai').checked = true;
+    if (d.utm && !getUtm()) localStorage.setItem('iv_utm', JSON.stringify(d.utm));
+    ckUpdateTotal();
+  } catch (e) { /* link vencido ou inválido: segue com o formulário vazio */ }
+}
+
+(function renderSupport() {
+  const el = $('#ck-support'), v = String(SUPORTE || '').trim();
+  if (!el || !v) return;
+  const digits = v.replace(/\D/g, '');
+  let href = '';
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) href = 'mailto:' + v;
+  else if (/^https?:\/\//.test(v)) href = v;
+  else if (digits.length >= 10 && digits.length <= 13) href = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits);
+  el.innerHTML = 'Dúvidas? Fale com a gente: ' + (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(v) + '</a>' : esc(v));
+})();
 $('#gen').onclick = () => ckSubmit($('#gen'), 'Gerando Pix…', async body => {
   const res = await api('/api/mercadopago?action=create-pix', { method: 'POST', body: JSON.stringify(body) });
   const ck = { t: res.checkoutToken, paymentId: res.paymentId, amount: res.amount, qrCode: res.qrCode, qrBase64: res.qrBase64, expiresAt: res.expiresAt };

@@ -90,8 +90,10 @@ async function createPix(req, res) {
   const body = req.body || {};
   const addon = body.addon === true;
   const user = addon ? await resolveAddonBuyer(req) : await resolveBuyer(body);
-  const includeAi = addon ? true : body.includeAi === true;
-  const amount = addon ? PRICE_VERSIA : (includeAi ? +(PRICE_MAPA + PRICE_VERSIA).toFixed(2) : PRICE_MAPA);
+  // A Versia vem incluída no Mapa: o pedido é sempre R$ 24,90 e não há mais adicional pago.
+  // includeAi fica false para manter o nome e o id do produto na Meta e na UTMify.
+  const includeAi = addon;
+  const amount = addon ? PRICE_VERSIA : PRICE_MAPA;
   const cpf = String(body.cpf || '').replace(/\D/g, '');
   if (body.cpf && cpf.length !== 11) throw new HttpError(400, 'CPF inválido (11 dígitos).');
   if (cpf) await prisma.user.update({ where: { id: user.id }, data: { cpf } });
@@ -152,8 +154,10 @@ async function createCardCheckout(req, res) {
   const body = req.body || {};
   const addon = body.addon === true;
   const user = addon ? await resolveAddonBuyer(req) : await resolveBuyer(body);
-  const includeAi = addon ? true : body.includeAi === true;
-  const amount = addon ? PRICE_VERSIA : (includeAi ? +(PRICE_MAPA + PRICE_VERSIA).toFixed(2) : PRICE_MAPA);
+  // A Versia vem incluída no Mapa: o pedido é sempre R$ 24,90 e não há mais adicional pago.
+  // includeAi fica false para manter o nome e o id do produto na Meta e na UTMify.
+  const includeAi = addon;
+  const amount = addon ? PRICE_VERSIA : PRICE_MAPA;
 
   const dbPayment = await prisma.payment.create({
     data: { userId: user.id, method: addon ? 'ai-addon' : 'checkout-pro', status: 'pending', amount, includeAi, ...trackingFields(req, body) }
@@ -193,7 +197,8 @@ async function approvePayment(dbPay, mpId, req) {
   const addon = dbPay.method === 'ai-addon';
   const user = await prisma.user.update({
     where: { id: dbPay.userId },
-    data: addon ? { hasAiAddon: true } : { hasAccess: true, emailVerified: true, ...(dbPay.includeAi ? { hasAiAddon: true } : {}) }
+    // Toda compra do Mapa libera a Versia junto (incluída no mesmo preço).
+    data: addon ? { hasAiAddon: true } : { hasAccess: true, emailVerified: true, hasAiAddon: true }
   });
   const payment = await prisma.payment.findUnique({ where: { id: dbPay.id } });
 

@@ -84,3 +84,13 @@ model CheckoutLead {
 
   @@index([reminderSentAt, convertedAt, lastSeenAt])
 }
+
+// Mensagens da Versia por usuário por dia (limite de custo da IA).
+model AiUsage {
+  userId    String
+  day       String
+  count     Int      @default(0)
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@id([userId, day])
+}

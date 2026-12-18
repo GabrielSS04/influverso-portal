@@ -2,11 +2,32 @@ const { verifyToken } = require('../lib/auth');
 const { prisma } = require('../lib/db');
 const { buildKnowledgeContext, buildFallbackAnswer } = require('../lib/influverso-knowledge');
 
+// ===== Limite de uso da Versia (controle de custo da IA) =====
+// Mensagens por usuário por dia. Troque aqui para aumentar ou diminuir.
+const VERSIA_LIMITE_DIA = 30;
+const MSG_LIMITE_DIA = 'Você chegou ao limite de hoje, volte amanhã.';
+
 const quotas = new Map();
 const LIMITES = {
   minuto: Math.max(1, Number(process.env.VERSIA_LIMIT_MINUTE) || 6),
-  dia: Math.max(1, Number(process.env.VERSIA_LIMIT_DAY) || 80)
+  dia: VERSIA_LIMITE_DIA
 };
+
+// Conta as mensagens do dia no banco (vale para todas as instâncias do servidor).
+// Dia no horário de Brasília. Se a tabela não existir, devolve null e vale o limite em memória.
+async function consumirDiaNoBanco(userId) {
+  const day = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+  try {
+    const r = await prisma.aiUsage.upsert({
+      where: { userId_day: { userId, day } },
+      create: { userId, day, count: 1 },
+      update: { count: { increment: 1 } }
+    });
+    return { bloqueado: r.count > VERSIA_LIMITE_DIA, restanteDia: Math.max(0, VERSIA_LIMITE_DIA - r.count) };
+  } catch (err) {
+    return null;
+  }
+}
 
 const PRESETS = {
   geral: 'Responda como a Versia, mentora próxima e prática do InfluVerso. Comece pela resposta, use o histórico e feche com um próximo passo concreto.',
@@ -236,7 +257,7 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: 'Erro ao verificar seu acesso.' });
   }
   if (!conta || !conta.hasAccess) return res.status(403).json({ error: 'Libere seu acesso para usar a Versia.' });
-  if (!conta.hasAiAddon) return res.status(403).json({ error: 'A Versia é um adicional do checkout. Adicione-a na compra para liberar.' });
+  if (!conta.hasAiAddon) return res.status(403).json({ error: 'A Versia ainda não foi liberada na sua conta. Saia e entre de novo ou fale com o suporte.' });
 
   const corpo = req.body || {};
   const mensagem = normalizar(corpo.message);
@@ -248,14 +269,20 @@ module.exports = async function handler(req, res) {
   if (quota.bloqueado) {
     const espera = quota.escopo === 'minuto'
       ? `Aguarde ${quota.retryAfter}s e tente novamente.`
-      : 'O limite diário foi atingido. Volte amanhã para continuar.';
+      : MSG_LIMITE_DIA;
     if (typeof res.setHeader === 'function') res.setHeader('Retry-After', String(quota.retryAfter));
     return res.status(429).json({
-      error: `Limite da Versia atingido. ${espera}`,
+      error: quota.escopo === 'dia' ? MSG_LIMITE_DIA : `Limite da Versia atingido. ${espera}`,
       retryAfter: quota.retryAfter,
       limit: quota.escopo,
       limits: limitesResposta(quota)
     });
+  }
+  const diaBanco = await consumirDiaNoBanco(userId);
+  if (diaBanco) quota.restanteDia = diaBanco.restanteDia;
+  if (diaBanco && diaBanco.bloqueado) {
+    if (typeof res.setHeader === 'function') res.setHeader('Retry-After', '3600');
+    return res.status(429).json({ error: MSG_LIMITE_DIA, limit: 'dia', limits: limitesResposta(quota) });
   }
   const limits = limitesResposta(quota);
 

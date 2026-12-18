@@ -285,6 +285,48 @@ body.home-view{background:var(--bg)}
 @media(max-width:860px){.lp-hero{grid-template-columns:1fr}.lp-calc{transform:none}.lp-versia{grid-template-columns:1fr}.lp-chat{transform:none}}
 @media(max-width:700px){.lp-steps{grid-template-columns:1fr}.lp-steps div{border-right:0;border-bottom:1.5px solid var(--line)}.lp-steps div:last-child{border-bottom:0}.lp-tracks,.lp-compare{grid-template-columns:1fr}}
 @media(max-width:520px){.lp-calc{box-shadow:5px 5px 0 var(--pink)}.lp-cta{width:100%;text-align:center}.lp-hero h1{font-size:2.3rem}}
+/* calculadora grátis da landing */
+#lc-form{transform:none;align-self:start}
+.lc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.lc-grid label{margin:0;font-size:.84rem;color:var(--ink);font-weight:700;display:grid;grid-template-rows:2.5em auto auto;align-items:end;align-content:start;line-height:1.25}
+.lc-grid input{margin-top:5px;padding:12px 13px;font-size:1rem}
+.lc-grid small{display:block;font-weight:500;color:var(--mut);font-size:.72rem;margin-top:3px}
+.lc-err{color:#B3123F;font-size:.84rem;font-weight:700;margin:8px 0 0;max-width:none}.lc-err:empty{display:none}
+.lc-go{display:block;width:100%;text-align:center;margin-top:12px;padding:16px;font-size:1.05rem}
+.lc-res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start;scroll-margin-top:84px;margin-bottom:8px}
+.lc-free{background:var(--surf);border:1.5px solid var(--ink);border-radius:10px;padding:18px 18px 12px;box-shadow:var(--stamp)}
+.lc-free .lp-kick{margin-bottom:8px}
+.lc-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lc-nums>div{display:grid;grid-template-rows:2.6em auto;align-items:start;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;font-size:.8rem;font-weight:700;color:var(--mut);line-height:1.3}
+.lc-nums b{display:block;margin-top:4px;font:900 1.7rem 'Archivo',sans-serif;font-stretch:112%;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.lc-nums .lc-ideal{background:var(--blush);border-color:var(--ink)}.lc-nums .lc-ideal b{color:var(--berry)}
+.lc-msg{margin:12px 0 4px;font-weight:700;max-width:none}
+.lc-again{background:none;border:0;padding:6px 0;color:var(--mut);font:600 .84rem 'Public Sans',sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lc-locked{background:var(--blush);border:1.5px solid var(--ink);border-radius:10px;padding:16px;display:grid;gap:10px}
+.lc-lock{background:var(--surf);border:1.5px dashed var(--berry);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lc-lock b{font-size:.92rem}
+.lc-blur{filter:blur(6px);user-select:none;-webkit-user-select:none;pointer-events:none;font-weight:800;color:var(--ink)}
+.lc-text{display:block}.lc-text p{margin:8px 0 0;font-size:.88rem;max-width:none;line-height:1.45}.lc-text p.lc-blur{font-weight:500}
+.lc-locked .lc-go{margin-top:4px}
+.lc-terms{margin:2px 0 0;font-size:.8rem;color:var(--mut);text-align:center;max-width:none}
+.lp-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.lp-shots figure{margin:0}
+.lp-shots img{display:block;width:100%;height:auto;aspect-ratio:450/875;object-fit:cover;object-position:top;border:1.5px solid var(--ink);border-radius:12px;box-shadow:var(--stamp);background:var(--surf)}
+.lp-shots figcaption{margin-top:12px;font-size:.92rem;font-weight:600;line-height:1.4}
+.lp-versia-one{grid-template-columns:1fr}.lp-versia-one .btn{margin-top:6px}
+.lp-list{list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:720px}
+.lp-list li{background:var(--surf);border:1.5px solid var(--ink);border-radius:10px;padding:16px 18px}
+.lp-list b{display:block;font:800 1.1rem 'Archivo',sans-serif;font-stretch:112%;margin-bottom:2px}.lp-list b::first-letter{color:var(--pink)}
+.lp-list span{color:var(--mut);font-size:.94rem}
+.lp-offer-one{grid-template-columns:1fr;max-width:620px}
+.lp-incl{font-weight:800;color:var(--berry)!important}
+.lp-final{text-align:center;max-width:560px;margin-left:auto;margin-right:auto}.lp-final h2{margin-bottom:16px}
+.lp-sticky{display:none}
+@media(max-width:860px){.lp-shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 14px;margin:0 -4px}.lp-shots figure{scroll-snap-align:start}}
+@media(max-width:760px){body.home-view.lc-ok .lp-sticky:not([hidden]){display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--pink);color:#fff;text-align:center;font:800 1rem 'Public Sans',sans-serif;padding:15px;border-radius:10px;text-decoration:none;box-shadow:var(--stamp)}body.home-view.lc-ok footer{padding-bottom:84px}}
+@media(max-width:520px){#v-home{padding-top:4px}.lp-hero{gap:14px;padding-top:6px;padding-bottom:20px}.lp-hero .lp-kick{margin-bottom:6px;font-size:.7rem}.lp-hero h1{font-size:1.95rem;margin-bottom:8px}.lp-sub{font-size:.95rem;line-height:1.45;margin-bottom:0}#lc-form{padding:14px 14px 16px;box-shadow:5px 5px 0 var(--pink)}.lp-calc-top{margin-bottom:10px}.lc-nums b{font-size:1.45rem}#v-home .s{margin-top:56px}}
+.ck-cache{background:var(--lime);border-radius:10px;padding:9px 12px;font-size:.86rem;margin:0 0 12px;max-width:none;line-height:1.4}
+.ck-sum-row small{font-weight:600;color:var(--mut);font-size:.8rem}
 /* checkout */
 body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 .ck{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:560px;margin:0 auto}
@@ -322,7 +364,7 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <body>
 <div id="prog"></div>
 <header class="top" id="header-public"><div class="wrap"><a class="logo" href="#home">influ<i>/</i>verso</a>
-<nav><a href="#home" data-s="modulos">Módulos</a><a href="#home" data-s="oferta">Oferta</a><a href="#home" data-s="duvidas">Dúvidas</a></nav>
+<nav><a href="#home" data-s="home-top">Calculadora</a><a href="#home" data-s="oferta">Oferta</a><a href="#home" data-s="duvidas">Dúvidas</a></nav>
 <a class="navlink" id="nav-auth" href="#entrar">Entrar</a></div></header>
 <header class="top" id="header-member" hidden><div class="wrap"><button class="hb" id="hb" aria-label="Abrir menu" aria-expanded="false">☰</button><a class="logo" href="#app">influ<i>/</i>verso</a><span class="lp">Área do aluno</span>
 <nav class="member-nav"><a href="#app" data-m="app">Início</a><a href="#modulo-0" data-m="modulos">Módulos</a><a href="#ferramentas" data-m="ferramentas">Ferramentas</a><a href="#perfil" data-m="perfil">Perfil</a></nav>
@@ -335,102 +377,108 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <div class="lp-hero-copy">
 <span class="lp-kick">Mapa do Criador · InfluVerso</span>
 <h1>Descubra quanto cobrar por uma publi <mark>em 2 minutos.</mark></h1>
-<p class="lp-sub">Coloque a média de views dos seus Reels e a calculadora mostra o seu cachê. Depois, monte o mídia kit e mande a proposta certa. Tudo no celular, sem mensalidade.</p>
-<a class="btn lime lp-cta" href="#checkout">Quero o Mapa por R$ 24,90</a>
-<p class="lp-price"><b>Pagamento único</b> · Pix ou cartão · <span class="lp-guarantee">Garantia de 7 dias</span></p>
+<p class="lp-sub">Coloque seus seguidores e seu engajamento. A calculadora mostra seu piso e seu preço ideal, de graça. Depois, destrave o texto pronto pra mandar pra marca.</p>
 </div>
-<div class="lp-calc" aria-label="Calculadora de cachê">
-<div class="lp-calc-top"><i></i><i></i><i></i><span>Calculadora de cachê</span></div>
-<label for="sl">Seus seguidores: <b id="slv">5.000</b></label>
-<input type="range" id="sl" min="500" max="100000" step="500" value="5000">
-<div class="lp-calc-row"><span>1 Reels</span><b class="ln" id="d1"></b></div>
-<div class="lp-calc-row"><span>3 Stories</span><b class="ln" id="d2"></b></div>
-<div class="lp-calc-row lp-calc-total"><span>Combo Reels + Stories</span><b class="ln" id="d3"></b></div>
-<p class="lp-calc-note">Estimativa inicial. Dentro do Mapa você ajusta engajamento, nicho e horas de produção.</p>
+<form class="lp-calc" id="lc-form" novalidate aria-label="Calculadora de cachê grátis">
+<div class="lp-calc-top"><i></i><i></i><i></i><span>Calculadora de cachê · grátis</span></div>
+<div class="lc-grid">
+<label for="lc-s">Seguidores<input id="lc-s" type="text" inputmode="numeric" autocomplete="off" placeholder="ex.: 3000"></label>
+<label for="lc-g">Engajamento médio (%)<input id="lc-g" type="text" inputmode="decimal" autocomplete="off" placeholder="ex.: 4"><small>curtidas + comentários ÷ seguidores</small></label>
+<label for="lc-h">Horas para produzir um Reels<input id="lc-h" type="text" inputmode="decimal" autocomplete="off" value="3"></label>
+<label for="lc-vh">Quanto vale sua hora (R$)<input id="lc-vh" type="text" inputmode="decimal" autocomplete="off" value="30"></label>
+</div>
+<p class="lc-err" id="lc-err" role="alert"></p>
+<button class="btn lime lc-go" type="submit">Calcular meu cachê</button>
+</form>
+</section>
+
+<section class="lc-res" id="lc-res" hidden aria-live="polite">
+<div class="lc-free">
+<span class="lp-kick">Seu cachê por 1 Reels</span>
+<div class="lc-nums"><div>Piso (não cobre abaixo disso)<b id="lc-piso"></b></div><div class="lc-ideal">Preço ideal<b id="lc-ideal"></b></div></div>
+<p class="lc-msg" id="lc-msg"></p>
+<button class="lc-again" id="lc-again" type="button">Refazer o cálculo</button>
+</div>
+<div class="lc-locked" id="lc-locked">
+<div class="lc-lock"><b>🔒 Preço com exclusividade</b><span class="lc-blur" aria-hidden="true">R$ 000</span></div>
+<div class="lc-lock"><b>🔒 Combo Reels + Stories</b><span class="lc-blur" aria-hidden="true">R$ 000</span></div>
+<div class="lc-lock lc-text"><b>🔒 Texto pronto pra mandar pra marca</b><p id="lc-line1"></p><p class="lc-blur" aria-hidden="true">Para este trabalho, o valor é R$ 000. Se houver exclusividade de imagem, o adicional é R$ 000. Posso enviar as opções de pacote para você escolher.</p></div>
+<a class="btn lime lc-go" href="#checkout">Destravar tudo por R$ 24,90</a>
+<p class="lc-terms">Pagamento único · Acesso na hora · Assistente de IA incluso · Garantia de 7 dias</p>
 </div>
 </section>
 
-<div class="lp-steps">
-<div><b>01 · Posicione</b><span>Nicho, bio e mídia kit prontos, sem travar na página em branco.</span></div>
-<div><b>02 · Precifique</b><span>Piso, combos e permuta calculados para não se desvalorizar.</span></div>
-<div><b>03 · Feche</b><span>Script, proposta, contrato e relatório que puxam renovação.</span></div>
-</div>
-
-<section class="s lp-start">
-<h2>Por onde você começa</h2>
-<div class="lp-tracks">
-<div class="lp-track"><span class="lp-tag">Trilha inicial</span><h3>Ainda não comecei</h3><p>Comece pelo Módulo 0: nicho, bio e as primeiras ideias de post.</p></div>
-<div class="lp-track lp-track-alt"><span class="lp-tag">Trilha de monetização</span><h3>Já posto e quero ganhar com marcas</h3><p>Siga dos Módulos 1 a 5: mídia kit, preço, prospecção, campanhas e relatório.</p></div>
-</div>
-</section>
-
-<section class="s" id="modulos">
-<div class="lp-head"><span class="lp-kick">Etapa por etapa</span><h2>6 módulos para seguir no seu ritmo</h2><p>Aulas curtas, laboratórios com entrega real, missões e quiz. Seu progresso fica salvo e você continua de onde parou.</p></div>
-<div class="grid" id="vit"></div>
-<div class="lp-head lp-head-tools"><span class="lp-kick">Caixa de ferramentas</span><h2>25 ferramentas, 14 essenciais para começar</h2><p>Abra uma para ver o que ela entrega. Use dentro dos módulos ou direto pela caixa, e saia com algo pronto para copiar.</p></div>
-<div id="ltools" class="hv-tool-groups"></div>
-</section>
-
-<section class="s" id="comparacao">
-<div class="lp-head"><span class="lp-kick">Antes e depois</span><h2>O mesmo perfil, com outra postura</h2></div>
-<div class="lp-compare">
-<div class="lp-before"><h3>Antes do Mapa</h3><ul><li>Posta e espera a marca chamar no direct.</li><li>Não sabe quanto cobrar e aceita o primeiro número.</li><li>Mídia kit espalhado em prints e mensagens soltas.</li><li>Negocia no improviso, sem sinal nem escopo.</li></ul></div>
-<div class="lp-after"><h3>Depois do Mapa</h3><ul><li>Lista de 20 marcas e 5 abordagens por semana.</li><li>Tabela com piso, combos e permuta calculada.</li><li>Mídia kit, prova social e proposta em uma tela.</li><li>Briefing, contrato e relatório que puxam renovação.</li></ul></div>
+<section class="s" id="destrava">
+<div class="lp-head"><span class="lp-kick">Telas reais do Mapa</span><h2>O que você destrava</h2></div>
+<div class="lp-shots">
+<figure><img src="/img/tela-preco.webp" width="450" height="875" loading="lazy" decoding="async" alt="Calculadora de preço do Mapa com piso, preço ideal, exclusividade, combos e o texto Como explicar o valor"><figcaption>Piso, preço ideal, exclusividade e combos, mais o texto pronto explicando o seu valor pra marca.</figcaption></figure>
+<figure><img src="/img/tela-permuta.webp" width="450" height="875" loading="lazy" decoding="async" alt="Calculadora de permuta do Mapa com o valor do trabalho, a diferença e o texto Como responder à marca"><figcaption>A marca ofereceu permuta? A calculadora mostra se compensa e te dá a resposta pronta.</figcaption></figure>
+<figure><img src="/img/tela-midia-kit.webp" width="450" height="875" loading="lazy" decoding="async" alt="Ferramenta de mídia kit do Mapa com o texto pronto para enviar"><figcaption>Mídia kit montado com os seus números, pronto pra copiar e mandar.</figcaption></figure>
+<figure><img src="/img/tela-versia.webp" width="450" height="875" loading="lazy" decoding="async" alt="Tela da Versia, a assistente de IA do Mapa, com os atalhos de bio, mídia kit, cachê e abordagem"><figcaption>A Versia usa os dados do seu perfil para montar mídia kit, propostas e respostas pra marca.</figcaption></figure>
 </div>
 </section>
 
 <section class="s" id="versia">
-<div class="lp-versia">
+<div class="lp-versia lp-versia-one">
 <div>
-<span class="lp-kick">Adicional opcional · R$ 14,90</span>
-<h2>Versia, a assistente que conhece o seu Mapa</h2>
-<p>Ela responde dentro do portal usando o método dos 6 módulos, a ferramenta aberta e os dados do seu perfil.</p>
-<ul><li>Reescreve bio, mídia kit, DMs e propostas no seu tom.</li><li>Ajuda a precificar e montar combos com o seu alcance real.</li><li>Explica cada etapa do módulo sem sair da página.</li></ul>
-<a class="lp-link" href="#checkout?ai=1">Quero o Mapa com a Versia →</a>
-</div>
-<div class="lp-chat" aria-label="Exemplo de conversa com a Versia">
-<div class="lp-chat-top"><b>Versia</b><small>exemplo de conversa</small></div>
-<p class="lp-bubble eu">Como faço para cobrar mais sem perder a marca?</p>
-<p class="lp-bubble ia">Use o piso como mínimo, inclua o valor do uso de imagem e ofereça dois combos. Quer que eu monte a proposta com os seus números?</p>
+<span class="lp-kick">Incluída no Mapa</span>
+<h2>Versia, a assistente de IA que conhece o seu perfil</h2>
+<p>Ela usa os dados do seu perfil e a ferramenta aberta para montar mídia kit, propostas e respostas pra marca. Vem junto com o Mapa, sem custo extra.</p>
+<a class="btn lime" href="#checkout">Quero o Mapa com a Versia</a>
 </div>
 </div>
 </section>
 
+<section class="s" id="mapa">
+<div class="lp-head"><span class="lp-kick">O que vem no Mapa</span><h2>Tudo pra cobrar e fechar com marcas</h2></div>
+<ul class="lp-list">
+<li><b>6 módulos curtos</b><span>Nicho, mídia kit, preço, prospecção, campanha e relatório, no seu ritmo.</span></li>
+<li><b>25 ferramentas</b><span>Calculadora de preço e de permuta, mídia kit, propostas e scripts prontos pra copiar.</span></li>
+<li><b>Versia</b><span>Assistente de IA que usa os dados do seu perfil para montar mídia kit, propostas e respostas pra marca.</span></li>
+</ul>
+</section>
+
 <section class="s" id="oferta">
-<div class="lp-offer">
+<div class="lp-offer lp-offer-one">
 <div class="lp-offer-l">
-<span class="lp-tag">Acesso completo</span>
+<span class="lp-tag">Mapa do Criador + Versia, assistente de IA</span>
 <div class="pv">R$ 24,90</div>
 <p>Pagamento único, sem mensalidade. Pix ou cartão pelo Mercado Pago.</p>
-<a class="btn lime" href="#checkout">Quero acesso imediato</a>
-<a class="lp-link" href="#checkout?ai=1">ou incluir a Versia por + R$ 14,90</a>
+<p class="lp-incl">Versia incluída (antes vendida à parte por R$ 14,90)</p>
+<a class="btn lime" href="#checkout">Quero o Mapa por R$ 24,90</a>
 <div class="lp-seal"><b>Garantia de 7 dias</b><span>Não gostou? Peça o reembolso em até 7 dias após a compra e devolvemos 100% do valor.</span></div>
 </div>
-<ul class="plan-r"><li>6 módulos com aulas, laboratórios, missões, quiz e progresso salvo</li><li>25 ferramentas com saídas prontas para copiar</li><li>Agenda das Marcas inclusa, sem custo extra</li><li>Perfil com foto e dados que alimentam as ferramentas</li><li>Scripts, propostas e contratos prontos para adaptar</li><li>Acesso imediato pelo celular ou computador</li><li>Atualizações futuras incluídas</li></ul>
 </div>
 </section>
 
 <section class="s" id="duvidas">
 <div class="lp-head"><span class="lp-kick">Dúvidas</span><h2>Perguntas frequentes</h2></div>
-<div class="faq"><details><summary>O que é o InfluVerso?</summary><p>O InfluVerso é a plataforma de ferramentas para criadores. O Mapa do Criador é o programa que você compra, e ele libera todos os módulos e ferramentas da plataforma.</p></details><details><summary>E se eu não gostar?</summary><p>Você tem garantia de 7 dias. Se não fizer sentido para você, peça o reembolso pelo suporte em até 7 dias após a compra e devolvemos 100% do valor.</p></details><details><summary>Quando recebo o acesso?</summary><p>Na hora. Assim que o pagamento é confirmado pelo Mercado Pago, seu acesso vitalício libera automaticamente no próprio site.</p></details><details><summary>É mensalidade?</summary><p>Não. O pagamento é único, e as atualizações futuras estão incluídas.</p></details><details><summary>Funciona com poucos seguidores?</summary><p>Sim. As ferramentas se ajustam ao seu tamanho atual, e o Módulo 1 mostra como montar um mídia kit convincente mesmo começando pequeno.</p></details><details><summary>O que é a Versia?</summary><p>É a assistente do portal. Ela usa o conteúdo dos módulos, a ferramenta aberta e os dados que você preencheu no perfil para responder no seu contexto. É um adicional opcional de R$ 14,90, pago uma única vez.</p></details><details><summary>A Versia substitui as ferramentas?</summary><p>Não. Ela ajuda a usar as 25 ferramentas e a interpretar os resultados. Quem executa e decide o que enviar é você.</p></details><details><summary>O InfluVerso acessa o meu Instagram?</summary><p>Não. Você preenche manualmente os dados do seu perfil no Diagnóstico do Instagram. Nenhuma conexão com o Meta é necessária.</p></details><details><summary>Preciso baixar algum aplicativo?</summary><p>Não. Tudo funciona no navegador do celular ou do computador. Se quiser, dá para adicionar o site à tela inicial do celular.</p></details></div>
+<div class="faq"><details><summary>Funciona com poucos seguidores?</summary><p>Sim. A calculadora usa os seus números de hoje, e o Mapa mostra como montar o mídia kit mesmo começando pequeno.</p></details><details><summary>É assinatura?</summary><p>Não. É um pagamento único de R$ 24,90, sem mensalidade.</p></details><details><summary>A Versia está incluída?</summary><p>Sim. A assistente de IA vem junto com o Mapa, sem custo extra.</p></details><details><summary>Como recebo o acesso?</summary><p>Na hora. Assim que o pagamento é aprovado, o acesso abre no site e o link chega no seu e-mail.</p></details><details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Peça o reembolso nesse prazo e devolvemos 100% do valor.</p></details></div>
 </section>
+
+<section class="s lp-final">
+<h2>Pronto pra cobrar o valor certo?</h2>
+<a class="btn lime lc-go" href="#checkout">Destravar tudo por R$ 24,90</a>
+<p class="lc-terms">Pagamento único · Acesso na hora · Assistente de IA incluso · Garantia de 7 dias</p>
+</section>
+<a class="lp-sticky" id="lp-sticky" href="#checkout" hidden>Destravar tudo · R$ 24,90</a>
 </div>
 
 <div class="view" id="v-checkout">
 <div class="ck">
 <aside class="ck-sum" aria-label="Seu pedido">
-<p class="ck-sum-row"><span>Mapa do Criador<span id="ck-ai-line" hidden> + assistente de IA</span></span><b id="tot">R$ 24,90</b></p>
+<p class="ck-sum-row"><span>Mapa do Criador + Versia <small>(assistente de IA)</small></span><b id="tot">R$ 24,90</b></p>
 <p class="ck-sum-meta">Pagamento único · <b>Garantia de 7 dias</b></p>
 </aside>
 <div class="ck-box">
 <div class="cs on" id="ck-form">
+<p class="ck-cache" id="ck-cache" hidden></p>
 <h2>Finalize em 1 minuto</h2>
 <p class="note" id="ck-note" hidden></p>
 <label for="n">Nome</label><input type="text" id="n" autocomplete="name" autocapitalize="words">
 <label for="e">E-mail</label><input type="email" id="e" autocomplete="email" inputmode="email" autocapitalize="off">
 <p class="ck-hint">Seu acesso chega neste e-mail.</p>
 <div id="cpf-wrap" hidden><label for="c">CPF</label><input type="text" id="c" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><p class="ck-hint">O Mercado Pago pediu o CPF para gerar o seu Pix.</p></div>
-<div class="bump"><label class="chk"><input type="checkbox" id="iv-ai"><span><b>Adicionar assistente de IA por <span style="white-space:nowrap">+ R$ 14,90</span></b><br>Uma IA dentro dos módulos e ferramentas que usa os dados do seu perfil para montar mídia kit, propostas e respostas pra você.</span></label></div>
 <button class="btn lime ck-go" id="gen">Gerar Pix</button>
 <p class="ck-trust">🔒 Pagamento seguro pelo Mercado Pago · Acesso liberado na hora no seu e-mail</p>
 <p class="ck-support" id="ck-support"></p>
@@ -479,7 +527,7 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <form class="ai-form" id="ai-form"><textarea id="ai-q" rows="1" enterkeyhint="send" placeholder="Ex.: como precificar um Reels para uma marca local?" required></textarea><button class="btn lime" id="ai-send" type="submit">Perguntar</button></form>
 <div class="ai-foot" id="ai-foot">Ao enviar, a conversa completa abre com o seu histórico.</div>
 </div>
-<div class="box" id="ai-locked" style="display:none;margin-bottom:22px"><b>Versia</b><p class="sub2">Ative a Versia dentro dos módulos e ferramentas por R$ 14,90, pagamento único no Pix.</p><button class="btn lime sm" id="ai-addon-btn">Adicionar Versia por R$ 14,90</button><div id="addon-pix" hidden><button class="btn sm" id="addon-copy">Copiar código Pix</button><textarea id="addon-code" readonly rows="3" aria-label="Código Pix copia e cola"></textarea><img id="addon-qr" alt="QR Code do Pix"><p class="ck-wait"><i></i>Aguardando pagamento</p></div></div><div class="box" id="pw-box" hidden style="margin-bottom:22px"><b>Crie uma senha (opcional)</b><p class="sub2">Hoje você entra pelo link do e-mail. Com uma senha, dá para entrar direto pela tela de login.</p><input type="password" id="pw-new" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"><div class="acts"><button class="btn sm" id="pw-save">Salvar senha</button><button class="btn ghost sm" id="pw-skip">Agora não</button></div></div>
+<div class="box" id="ai-locked" style="display:none;margin-bottom:22px"><b>Versia</b><p class="sub2">A Versia agora vem incluída no Mapa. Se ela ainda não apareceu na sua conta, saia e entre de novo. Se continuar sem aparecer, fale com o suporte: <a class="sup-link" href="#app"></a></p></div><div class="box" id="pw-box" hidden style="margin-bottom:22px"><b>Crie uma senha (opcional)</b><p class="sub2">Hoje você entra pelo link do e-mail. Com uma senha, dá para entrar direto pela tela de login.</p><input type="password" id="pw-new" autocomplete="new-password" placeholder="Mínimo de 8 caracteres"><div class="acts"><button class="btn sm" id="pw-save">Salvar senha</button><button class="btn ghost sm" id="pw-skip">Agora não</button></div></div>
 <div class="grid" id="grid"></div></div>
 
 <div class="view" id="v-ia">
@@ -488,7 +536,7 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <div class="ai-presets"><button type="button" class="ai-chip on" data-ai-preset="geral">Geral</button><button type="button" class="ai-chip" data-ai-preset="nicho">Nicho</button><button type="button" class="ai-chip" data-ai-preset="bio">Bio</button><button type="button" class="ai-chip" data-ai-preset="kit">Mídia kit</button><button type="button" class="ai-chip" data-ai-preset="preco">Preço</button><button type="button" class="ai-chip" data-ai-preset="prospeccao">Prospecção</button><button type="button" class="ai-chip" data-ai-preset="contrato">Contrato</button><button type="button" class="ai-chip" data-ai-preset="conteudo">Conteúdo</button><button type="button" class="ai-chip" data-ai-preset="relatorio">Relatório</button></div>
 <div class="ai-log" id="ail-log" role="log" aria-live="polite"><div class="ai-msg ia">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. A Versia usa o contexto da tela e o seu perfil.</div></div>
 <form class="ai-form" id="ail-form"><textarea id="ail-q" rows="1" enterkeyhint="send" placeholder="Ex.: como adaptar esta entrega para uma marca local?" required></textarea><button class="btn lime" id="ail-send" type="submit">Perguntar</button></form>
-<div class="ai-foot" id="ail-foot">Enter envia · Shift+Enter quebra linha · até 6 perguntas por minuto e 80 por dia.</div>
+<div class="ai-foot" id="ail-foot">Enter envia · Shift+Enter quebra linha · até 30 perguntas por dia.</div>
 </div>
 </div>
 
@@ -507,11 +555,20 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
   <div class="box" style="overflow-x:auto"><table><thead><tr><th>Aluno</th><th>E-mail</th><th>Método</th><th>Status</th><th>Valor</th></tr></thead><tbody id="adm-rows"></tbody></table></div>
 </div></div>
 </main>
-<footer><div class="wrap">InfluVerso · Mapa do Criador · Termos · Privacidade · Suporte por WhatsApp · <a href="#admin">Admin</a></div></footer>
+<footer><div class="wrap">InfluVerso · Mapa do Criador · Termos · Privacidade · <a id="foot-sup" href="#home">Suporte por e-mail</a></div></footer>
 <div id="toast" role="status"></div>
 <button class="ai-fab" id="ai-fab">Versia</button>
 
 <script>
+// Navegadores internos (Instagram/Facebook) ou modo privado podem bloquear o armazenamento local.
+// Sem isso, o site cai num armazenamento em memória e continua funcionando.
+(function () {
+  const memoria = () => { const m = {}; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, removeItem: k => { delete m[k]; }, clear: () => { Object.keys(m).forEach(k => delete m[k]); } }; };
+  ['localStorage', 'sessionStorage'].forEach(nome => {
+    try { const t = '__iv'; window[nome].setItem(t, '1'); window[nome].removeItem(t); }
+    catch (e) { try { Object.defineProperty(window, nome, { configurable: true, value: memoria() }); } catch (_) { /* segue sem salvar */ } }
+  });
+})();
 // ===== Contato de suporte do checkout: troque [SUPORTE] pelo e-mail ou WhatsApp =====
 // Ex.: 'suporte@seudominio.com.br' (vira link de e-mail) ou '11999998888' (vira link de WhatsApp).
 const SUPORTE = 'gssouzasoftware@gmail.com';
@@ -671,6 +728,12 @@ const M=[
 const $=s=>document.querySelector(s);
 const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ===== Cálculo de preço: a MESMA função na calculadora grátis da landing e na ferramenta da área do aluno =====
+function calcPreco(v){const s=+v.s||0,g=+v.g||0,h=+v.h||0,vh=+v.vh||0,c=Math.min(3,Math.max(1,Math.round(+v.c||1))),e=+v.e||0,mult=[0,.85,1,1.35][c],base=h*vh+s/1000*(8+g*2),piso=Math.round(base*mult),ideal=Math.round(piso*1.35),premium=Math.round(ideal*(1+e/100)),st=Math.round(ideal*.4);return{s,g,h,vh,c,e,piso,ideal,premium,st,combo:ideal+st}}
+function precoLinha1(r){return`Meu preço considera ${r.h} horas de produção, o alcance estimado de ${r.s.toLocaleString('pt-BR')} seguidores com ${r.g}% de engajamento e a complexidade do conteúdo.`}
+// Respostas da calculadora grátis (landing), reaproveitadas no checkout e na ferramenta depois da compra.
+function lerCalc(){try{const c=JSON.parse(localStorage.getItem('iv_calc')||'null');return c&&c.s>0?c:null}catch(e){return null}}
+function salvarCalc(c){try{localStorage.setItem('iv_calc',JSON.stringify(c))}catch(e){}}
 const blk=(h,x)=>`<b>${h}</b><div class="script">${esc(x)}</div><button class="btn ghost sm" data-cp>Copiar</button>`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 
@@ -729,7 +792,7 @@ const nl=a=>a.map((x,i)=>`${i+1}. ${x}`).join('\n');
 const T={
  bio:{h:'✍️ Gerador de bio',f:[['n','Seu nome ou projeto','Ana Souza'],['x','Seu nicho','receitas rápidas'],['p','Quem você ajuda','quem tem pouco tempo'],['r','Resultado que entrega','comer bem em 20 minutos'],['d','Seu diferencial','marmitas prontas em 15 minutos'],['k','Contato para parcerias','link na bio / e-mail'],['e','Tom (direto, caloroso, engraçado)','direto']],o:v=>{const n=v.n||'[seu nome]',x=v.x||'seu nicho',p=v.p||'seu público',r=v.r||'seu resultado',d=v.d||'seu diferencial',k=v.k||'contato na bio';return blk('4 bios prontas para escolher',`1) DIRETA\n${n} · ${x} para ${p}. Ajudo você a ${r} com ${d}. Parcerias: ${k}\n\n2) PROVA + RESULTADO\nJá ajudei ${p} a ${r}. Mostro o caminho sem complicar: ${d}. Fale comigo: ${k}\n\n3) CONVERSACIONAL\nSe você também vive na correria, este é o seu lugar: ${x} sem enrolação. Aqui você aprende a ${r}. Orçamentos e parcerias: ${k}\n\n4) AUTORIDADE\nEspecialista em ${x}. Ajudo ${p} a ${r} com ${d}. Conteúdo prático, sem promessa vazia.\n${k}\n\nDica: leia em voz alta e escolha a que soa mais como você. Tom sugerido: ${v.e||'direto'}.`)}},
  kit:{h:'🎞️ Gerador de mídia kit',f:[['n','Seu nome','Ana Souza'],['u','@ do perfil','@anacria'],['x','Nicho','lifestyle'],['s','Seguidores','3500','number'],['g','Engajamento (%)','5','number'],['p','Seu público','mulheres 18-30'],['d','Diferencial','conteúdo prático e próximo'],['c','Cidade/região','Curitiba'],['f','Formatos que entrega','Reels, Stories e carrossel'],['v','Valores a partir de (R$)','300','number']],o:v=>{const s=(+v.s||0).toLocaleString('pt-BR');return`<div class="kitc"><h3>${esc(v.n)}</h3>${esc(v.u)} · ${esc(v.x)}<div><span>👥 ${s} seguidores</span><span>❤️ ${esc(v.g)}% engajamento</span></div><p style="margin:12px 0 0">Público: ${esc(v.p)}</p></div>`+blk('Apresentação curta (DM)',`Oi! Sou ${v.n} (${v.u}), crio conteúdo de ${v.x} para ${v.p}. Tenho ${v.s} seguidores e ${v.g}% de engajamento. Meu diferencial: ${v.d}. Posso enviar o mídia kit?`)+blk('Texto completo (e-mail)',`Olá! Me chamo ${v.n} e crio conteúdo sobre ${v.x} em ${v.c}.\n\nPúblico: ${v.p}\nSeguidores: ${v.s}\nEngajamento médio: ${v.g}%\nFormatos: ${v.f}\nDiferencial: ${v.d}\nInvestimentos a partir de ${brl(v.v)}.\n\nTrabalho com briefing simples, prazo combinado e relatório no fim. Posso enviar uma proposta alinhada ao objetivo da marca?\n\nAbraço, ${v.n}`)+blk('Linha de assinatura',`${v.n} · ${v.u} · ${v.x} · ${v.c} · parcerias: ${v.k||'me chame no direct'}`)}},
- price:{h:'🧮 Calculadora de preço',f:[['s','Seguidores','3500','number'],['g','Engajamento (%)','5','number'],['h','Horas por vídeo','3','number'],['vh','Seu valor por hora (R$)','30','number'],['c','Complexidade (1 a 3)','1','number'],['e','Adicional exclusividade (%)','30','number']],o:v=>{const s=+v.s||0,g=+v.g||0,h=+v.h||0,vh=+v.vh||0,c=Math.min(3,Math.max(1,Math.round(+v.c||1))),e=+v.e||0,mult=[0,.85,1,1.35][c],base=h*vh+s/1000*(8+g*2),piso=Math.round(base*mult),ideal=Math.round(piso*1.35),premium=Math.round(ideal*(1+e/100)),st=Math.round(ideal*.4);return`<div class="res"><div>Piso (não cobre abaixo disso)<b>${brl(piso)}</b></div><div>Preço ideal<b>${brl(ideal)}</b></div><div>Com exclusividade<b>${brl(premium)}</b></div><div>3 Stories avulsos<b>${brl(st)}</b></div><div>Combo ideal + Stories<b>${brl(ideal+st)}</b></div></div>`+blk('Como explicar o valor',`Meu preço considera ${h} horas de produção, o alcance estimado de ${s.toLocaleString('pt-BR')} seguidores com ${g}% de engajamento e a complexidade do conteúdo.\n\nPara este trabalho, o valor é ${brl(ideal)}. Se houver exclusividade de imagem, o adicional é ${brl(premium-ideal)}.\n\nPosso enviar as opções de pacote para você escolher.`)}},
+ price:{h:'🧮 Calculadora de preço',f:[['s','Seguidores','3500','number'],['g','Engajamento (%)','5','number'],['h','Horas por vídeo','3','number'],['vh','Seu valor por hora (R$)','30','number'],['c','Complexidade (1 a 3)','1','number'],['e','Adicional exclusividade (%)','30','number']],o:v=>{const r=calcPreco(v);return`<div class="res"><div>Piso (não cobre abaixo disso)<b>${brl(r.piso)}</b></div><div>Preço ideal<b>${brl(r.ideal)}</b></div><div>Com exclusividade<b>${brl(r.premium)}</b></div><div>3 Stories avulsos<b>${brl(r.st)}</b></div><div>Combo ideal + Stories<b>${brl(r.combo)}</b></div></div>`+blk('Como explicar o valor',`${precoLinha1(r)}\n\nPara este trabalho, o valor é ${brl(r.ideal)}. Se houver exclusividade de imagem, o adicional é ${brl(r.premium-r.ideal)}.\n\nPosso enviar as opções de pacote para você escolher.`)}},
  script:{h:'💬 Gerador de scripts',f:[['m','Nome da marca','Loja Aurora'],['pr','Produto que você curte','os kits de skincare'],['x','Seu nicho','beleza'],['o','Objetivo da abordagem','enviar uma proposta'],['t','Tom (descontraído, profissional)','descontraído']],o:v=>{const n=me()||'[seu nome]';return blk('DM curta',`Oi, equipe ${v.m}! Acompanho vocês e adorei ${v.pr}. Sou ${n}, criador(a) de ${v.x}, e meu público combina com a marca. Queria ${v.o}. Posso enviar?`)+blk('DM completa',`Oi! Tudo bem?\n\nSou ${n}, crio conteúdo sobre ${v.x} e tenho acompanhado o trabalho de ${v.m}. O que mais me chamou atenção foi ${v.pr}.\n\nMeu público tem o perfil que a marca quer alcançar, e eu gostaria de ${v.o}. Preparei ideias com formatos, prazo e valores.\n\nPosso mandar em um arquivo curto?`)+blk('E-mail',`Assunto: parceria com ${v.m} — ideias de ${v.x}\n\nOlá, equipe ${v.m}!\n\nMe chamo ${n} e crio conteúdo sobre ${v.x}. Uso e recomendo ${v.pr}, e vejo muito encaixe com meu público.\n\nGostaria de ${v.o}. Anexei um resumo com formatos, prazo e investimento.\n\nPosso ajustar a proposta ao objetivo de vocês.\n\nAbraço, ${n}`)+blk('Follow-up (3 dias)',`Oi! Passando para saber se a mensagem chegou bem. Se fizer sentido, posso adaptar a proposta de ${v.m} para o momento de vocês. Tom: ${v.t||'descontraído'}.`)}},
  rel:{h:'📊 Relatório pós-campanha',f:[['m','Marca','Loja Aurora'],['a','Alcance','18000','number'],['i','Interações','1250','number'],['c','Cliques no link','340','number'],['s','Salvos','420','number'],['k','Compartilhamentos','180','number'],['v','Conversões ou vendas','26','number']],o:v=>{const a=+v.a||0,i=+v.i||0,c=+v.c||0,s=+v.s||0,k=+v.k||0,vv=+v.v||0,er=a?i/a*100:0,ctr=a?c/a*100:0,sv=a?s/a*100:0;return`<div class="res"><div>Alcance<b>${a.toLocaleString('pt-BR')}</b></div><div>Taxa de engajamento<b>${er.toFixed(1)}%</b></div><div>CTR do link<b>${ctr.toFixed(1)}%</b></div><div>Taxa de salvamento<b>${sv.toFixed(1)}%</b></div><div>Compartilhamentos<b>${k.toLocaleString('pt-BR')}</b></div><div>Conversões<b>${vv.toLocaleString('pt-BR')}</b></div></div>`+blk('Relatório para enviar',`Relatório da campanha com ${v.m}\n\nAlcance: ${a.toLocaleString('pt-BR')}\nInterações: ${i.toLocaleString('pt-BR')} (${er.toFixed(1)}%)\nCliques no link: ${c.toLocaleString('pt-BR')} (${ctr.toFixed(1)}%)\nSalvos: ${s.toLocaleString('pt-BR')}\nCompartilhamentos: ${k.toLocaleString('pt-BR')}\nConversões: ${vv.toLocaleString('pt-BR')}\n\nLeitura: ${er>=6?'o engajamento ficou acima da média, mostrando que o formato conectou com o público.':er>=3?'o engajamento foi bom e pode ser aprimorado com ganchos mais específicos.':'o alcance aconteceu, mas a interação pode melhorar com perguntas e chamadas para salvar.'}\nOs salvamentos mostram utilidade prática, e os cliques mostram interesse em conhecer mais.\n\nComo próximo passo, proponho um pacote mensal com ${Math.max(2,Math.round(i/500))} peças para manter o resultado e testar novos formatos.`)}},
   hooks:{h:'🎣 Gerador de ganchos',f:[['t','Tema do vídeo','minha rotina de skincare'],['n','Seu nicho','beleza'],['p','Quem você quer alcançar','quem está começando'],['o','Objetivo','salvar o vídeo'],['f','Formato','Reels']],o:v=>{const t=v.t||'seu tema',n=v.n||'seu nicho',p=v.p||'seu público',o=v.o||'engajar',f=v.f||'vídeo';const G=[['PERGUNTA QUE PRENDE',[`Você também erra ${t} sem perceber?`,`O que ninguém te explicou sobre ${t}?`,`Quanto tempo você perde com ${t}?`,`Qual desses erros você comete em ${t}?`,`Se ${p} pudesse saber só uma coisa sobre ${t}, qual seria?`]],['CONTRASTE / POLÊMICA',[`Pare de fazer ${t} do jeito que todo mundo faz.`,`Esse é o jeito mais rápido de errar em ${t}.`,`Eu fazia ${t} errado — até descobrir isso.`,`Todo mundo ensina ${t} assim. Eu faço diferente.`,`Esqueça o que você sabe sobre ${t} por 30 segundos.`]],['PROMESSA / RESULTADO',[`Em 30 segundos você entende ${t} de uma vez.`,`3 ajustes em ${t} que mudam o resultado.`,`Faça ${t} assim e economize tempo.`,`O atalho de ${t} que quase ninguém usa.`,`Testei ${t} por 7 dias: olha o que aconteceu.`]],['IDENTIFICAÇÃO',[`Se você é ${p}, este vídeo é para você.`,`Quem vive ${t} sabe exatamente o que eu falo.`,`Isso vai doer um pouco para quem trabalha com ${n}.`,`Você não está sozinho: ${p} passa por isso todo dia.`,`A cena que todo criador de ${n} reconhece.`]],['CURIOSIDADE / PROVA',[`A parte de ${t} que quase ninguém conta.`,`Eu errei ${t} tantas vezes que decidi gravar isso.`,`Antes e depois de ${t} em 15 segundos.`,`A evidência que mudou minha opinião sobre ${t}.`,`O número que explica por que ${t} funciona.`]],['ERRO / CHECKLIST',[`5 erros em ${t} que custam caro.`,`O erro silencioso em ${t}.`,`Antes de ${t}, confira isso.`,`Se ${t} não der certo, comece por aqui.`,`Salve este checklist de ${t} antes que ele suma.`]]];return blk('30 ganchos + 5 fechos',G.map(g=>g[0]+'\n'+nl(g[1])).join('\n\n')+`\n\nFECHOS PARA ${o.toUpperCase()}\n`+nl([`Salve este ${f} e teste ainda hoje.`,`Comenta aqui se você também passa por isso em ${t}.`,`Me manda uma mensagem se quiser o passo a passo de ${t}.`,`Marca alguém de ${p} que precisa ver isso.`,`Siga mais ${n} prático para o seu dia a dia.`])+`\n\nRegra: fale o gancho nos primeiros 2 segundos, com corte rápido e sem enrolação.`)}},
@@ -768,6 +831,10 @@ const val=n=>{
     }
     if (n === 'price') o.s = USER.followers || o.s;
   }
+  if (n === 'price') {
+    const c = lerCalc();
+    if (c) { o.s = String(c.s); o.g = String(c.g); o.h = String(c.h); o.vh = String(c.vh); }
+  }
   return Object.assign(o,S.v[n]);
 };
 
@@ -776,7 +843,7 @@ function total(){let d=0,n=0;M.forEach(m=>{const p=mp(m);d+=p[0];n+=p[1]});retur
 const card=(m,i,pr)=>{const[d,n]=mp(m);return`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${G[i]})"><span>${String(i).padStart(2,'0')}</span><b>${m.tag}</b></div><div class="in"><h3>${m.t}</h3><p>${m.d}</p>${pr?`<div class="bar"><i style="width:${d/n*100}%"></i></div><span class="tag">${d} de ${n} etapas concluídas</span><a class="btn sm" href="#${m.s}">Acessar módulo</a>`:''}</div></article>`};
 const TN={bio:'Gerador de bio',kit:'Mídia kit',price:'Calculadora de preço',script:'Scripts para marcas',crm1:'CRM de prospecção',crm2:'Gestão de campanhas',cal:'Calendário de 30 dias',rel:'Relatório pós-campanha',radar:'Radar de marcas',hooks:'Gerador de ganchos',permuta:'Calculadora de permuta',prop:'Gerador de proposta',niche:'Laboratório do nicho',pillars:'Plano de 3 pilares',proof:'Gerador de prova social',pitch:'Mensagem de acompanhamento',combo:'Montador de combos',follow:'Sequência de follow-up',brief:'Briefing blindado',contract:'Contrato simples',roteiro:'Roteiro de 30 segundos',metrics:'Diagnóstico de métricas',caption:'Gerador de descrições e hashtags'};
 const vcard=(m,i)=>{const tl=[...new Set(m.L.flatMap(l=>l.b.filter(b=>b.tool||b.sc).map(b=>b.tool?TN[b.tool]:'Script de negociação')))];return`<article class="card"><div class="cover" style="background:linear-gradient(135deg,${G[i]})"><span>${String(i).padStart(2,'0')}</span><b>${m.tag}</b></div><div class="in"><h3>${m.t}</h3><p>${m.d}</p><div>${tl.map(x=>`<span class="pl">${x}</span>`).join('')}</div><span class="tag">${m.L.length} etapas · aulas, laboratórios e missões</span></div></article>`};
-$('#vit').innerHTML=M.map((m,i)=>vcard(m,i)).join('');
+if($('#vit'))$('#vit').innerHTML=M.map((m,i)=>vcard(m,i)).join('');
 const LT=[['📸','Diagnóstico do Instagram','Nota real, prioridades e melhorias','Caixa de ferramentas'],['🧭','Laboratório do nicho','3 recortes e posicionamento','Módulo 0'],['🗂️','Plano de 3 pilares','30 ideias com formato','Módulo 0'],['✍️','Gerador de bio','4 versões para copiar','Módulo 0'],['🎞️','Mídia kit','Cartão, DM e e-mail','Módulo 1'],['🏅','Gerador de prova social','Provas para kit, post e DM','Módulo 1'],['📨','Mensagem de acompanhamento','DMs e e-mail com diferencial','Módulo 1'],['🧮','Calculadora de preço','Piso, ideal e exclusividade','Módulo 2'],['🎁','Montador de combos','4 opções de pacote','Módulo 2'],['💬','Scripts para marcas','DM curta, completa e e-mail','Módulo 3'],['🔁','Sequência de follow-up','4 mensagens e reativação','Módulo 3'],['🔎','CRM de prospecção','Acompanhe cada marca até fechar','Módulo 3'],['📋','Briefing blindado','8 itens + checklist','Módulo 4'],['🤝','Gestão de campanhas','Valores, etapas e pagamentos','Módulo 4'],['📄','Contrato simples','Sinal, ajustes e direitos','Módulo 4'],['📅','Calendário de 30 dias','40 temas e 4 formatos','Módulo 5'],['🎬','Roteiro de 30 segundos','3 versões com B-roll','Módulo 5'],['📊','Diagnóstico de métricas','Engajamento, CTR e salvamentos','Módulo 5'],['📊','Relatório pós-campanha','Números e renovação','Módulo 5'],['🛰️','Radar de marcas','20 nichos na sua cidade','Caixa de ferramentas'],['🎣','Gerador de ganchos','30 ganchos e 5 fechos','Caixa de ferramentas'],['#️⃣','Gerador de descrições e hashtags','Legendas, CTAs e hashtags por objetivo','Caixa de ferramentas'],['⚖️','Calculadora de permuta','Produto, frete e trabalho','Caixa de ferramentas'],['📄','Gerador de proposta','Proposta completa para a marca','Caixa de ferramentas'],['🗓️','Agenda das Marcas','20 nichos e datas de campanha','Caixa de ferramentas']];
 const TD={
   insta:['Você informa bio, seguidores, posts e média de interação. O diagnóstico aponta o que está travando seu perfil e o que ajustar primeiro.','Nota de 0 a 100, prioridades e sugestões prontas para aplicar.'],
@@ -809,7 +876,7 @@ const TI=Object.keys(TD);
 const HOME_TOOL_GLYPH={'Diagnóstico do Instagram':'IG','Laboratório do nicho':'NI','Plano de 3 pilares':'3P','Gerador de bio':'BIO','Mídia kit':'KIT','Gerador de prova social':'PR','Mensagem de acompanhamento':'DM','Calculadora de preço':'R$','Montador de combos':'CB','Scripts para marcas':'SC','Sequência de follow-up':'FU','CRM de prospecção':'CRM','Briefing blindado':'BR','Gestão de campanhas':'CP','Contrato simples':'CT','Calendário de 30 dias':'30','Roteiro de 30 segundos':'30S','Diagnóstico de métricas':'MX','Relatório pós-campanha':'RP','Radar de marcas':'RD','Gerador de ganchos':'HK','Gerador de descrições e hashtags':'#','Calculadora de permuta':'PX','Gerador de proposta':'PRP','Agenda das Marcas':'AG'};
 const HOME_TOOL_ORDER=['Caixa de ferramentas','Módulo 0','Módulo 1','Módulo 2','Módulo 3','Módulo 4','Módulo 5'];
 const HOME_ESSENTIALS=new Set(['Diagnóstico do Instagram','Gerador de bio','Mídia kit','Gerador de prova social','Calculadora de preço','Montador de combos','Calculadora de permuta','Scripts para marcas','Sequência de follow-up','Briefing blindado','Contrato simples','Gerador de ganchos','Gerador de descrições e hashtags','Relatório pós-campanha']);
-$('#ltools').innerHTML=HOME_TOOL_ORDER.map(grupo=>{
+if($('#ltools'))$('#ltools').innerHTML=HOME_TOOL_ORDER.map(grupo=>{
   const itens=LT.map((x,i)=>({x,i})).filter(item=>item.x[3]===grupo);
   if(!itens.length)return'';
   return`<div class="hv-tool-group"><h3>${esc(grupo)} <span>${itens.length} ferramentas</span></h3><div class="tg">${itens.map(({x,i})=>`<details class="tc"><summary><span class="ic">${HOME_TOOL_GLYPH[x[1]]||'IV'}</span><div><h3>${x[1]}</h3><p>${x[2]}</p><small>${x[3]}${HOME_ESSENTIALS.has(x[1])?'<em class="hv-essential">Essencial</em>':''}</small></div></summary><div class="tc-body"><p>${esc(TD[TI[i]][0])}</p><b>${esc(TD[TI[i]][1])}</b></div></details>`).join('')}</div></div>`;
@@ -976,7 +1043,7 @@ function route(){
       return;
     }
     if (h === 'ia' && !USER.hasAiAddon) {
-      toast('A Versia é um adicional do checkout.');
+      toast('A Versia ainda não foi liberada na sua conta. Saia e entre de novo ou fale com o suporte.');
       location.hash = 'app';
       return;
     }
@@ -1226,7 +1293,7 @@ function aiGrow(el) {
   el.style.height = Math.min(el.scrollHeight || 52, 180) + 'px';
 }
 function abrirVersiaComMensagem(pergunta, contexto = '') {
-  if (!USER || !USER.hasAiAddon) return toast('A Versia é um adicional do checkout.');
+  if (!USER || !USER.hasAiAddon) return toast('A Versia ainda não foi liberada na sua conta. Saia e entre de novo ou fale com o suporte.');
   aiPending = pergunta;
   aiPendingContext = contexto;
   if (location.hash === '#ia') {
@@ -1318,7 +1385,7 @@ document.addEventListener('click', e => {
   const chip = e.target.closest('[data-ai-preset]');
   if (chip) setAiPreset(chip.dataset.aiPreset);
   if (e.target.closest('#ai-fab')) {
-    if (!USER || !USER.hasAiAddon) return toast('A Versia é um adicional do checkout.');
+    if (!USER || !USER.hasAiAddon) return toast('A Versia ainda não foi liberada na sua conta. Saia e entre de novo ou fale com o suporte.');
     location.hash = 'ia';
   }
 });
@@ -1372,7 +1439,7 @@ document.querySelectorAll('[data-s]').forEach(a => a.onclick = e => {
 });
 
 // ===== Rastreamento: UTMs, Pixel =====
-const PRICE = { mapa: 24.9, versia: 14.9 };
+const PRICE = { mapa: 24.9 };
 const fmtBRL = n => (+n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 (function captureUtm() {
   const src = new URLSearchParams(location.search);
@@ -1400,10 +1467,9 @@ function trackPurchase(paymentId, valor) {
 
 // ===== Checkout =====
 let pollTimer = null, countdownTimer = null, initiateSent = false;
-const ckTotal = () => $('#iv-ai').checked ? PRICE.mapa + PRICE.versia : PRICE.mapa;
+const ckTotal = () => PRICE.mapa;
 function ckUpdateTotal() {
   $('#tot').textContent = fmtBRL(ckTotal());
-  $('#ck-ai-line').hidden = !$('#iv-ai').checked;
 }
 function ckStep(id) {
   ['ck-form', 'ck-pix', 'ck-done'].forEach(x => $('#' + x).classList.toggle('on', x === id));
@@ -1415,7 +1481,10 @@ const loadCk = () => { try { return JSON.parse(localStorage.getItem('iv_ck') || 
 
 function enterCheckout(params) {
   if (!initiateSent) { initiateSent = true; px('InitiateCheckout', { value: ckTotal(), currency: 'BRL' }); }
-  if (params.get('ai') === '1') $('#iv-ai').checked = true;
+  // #checkout?ai=1 (links antigos) abre o mesmo checkout: a Versia já vem incluída.
+  const calc = lerCalc();
+  $('#ck-cache').hidden = !calc;
+  if (calc) $('#ck-cache').innerHTML = `<b>Seu cachê:</b> piso ${brl(calc.piso)} · ideal ${brl(calc.ideal)}. Destrave o texto pronto, exclusividade e combos.`;
   if (USER && !$('#n').value) { $('#n').value = USER.name || ''; $('#e').value = USER.email || ''; }
   if (params.get('r')) prefillLead(params.get('r'));
   ckUpdateTotal();
@@ -1487,7 +1556,7 @@ function ckFormData() {
   const name = $('#n').value.trim(), email = $('#e').value.trim().toLowerCase();
   if (name.length < 2) throw new Error('Digite seu nome.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('Confira o seu e-mail.');
-  const body = Object.assign({ name, email, includeAi: $('#iv-ai').checked }, trackingPayload());
+  const body = Object.assign({ name, email, includeAi: false }, trackingPayload());
   const cpf = $('#c').value.replace(/\D/g, '');
   if (!$('#cpf-wrap').hidden) {
     if (cpf.length !== 11) throw new Error('Digite um CPF válido com 11 dígitos.');
@@ -1509,7 +1578,6 @@ async function ckSubmit(btn, label, fn) {
   } finally { btn.disabled = false; btn.textContent = txt; }
 }
 
-$('#iv-ai').onchange = () => { ckUpdateTotal(); if (leadKey) saveLead(); };
 
 // ===== Recuperação de checkout: salva o lead quando o e-mail fica válido =====
 let leadKey = '';
@@ -1517,7 +1585,7 @@ function saveLead() {
   if (USER && USER.hasAccess) return;
   const email = $('#e').value.trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return;
-  const body = { name: $('#n').value.trim(), email, includeAi: $('#iv-ai').checked, utm: getUtm() };
+  const body = { name: $('#n').value.trim(), email, includeAi: false, utm: getUtm() };
   const key = JSON.stringify(body);
   if (key === leadKey) return;
   leadKey = key;
@@ -1534,7 +1602,6 @@ async function prefillLead(r) {
     const d = await api('/api/leads?action=prefill&r=' + encodeURIComponent(r));
     if (!$('#n').value && d.name) $('#n').value = d.name;
     if (!$('#e').value && d.email) $('#e').value = d.email;
-    if (d.includeAi) $('#iv-ai').checked = true;
     if (d.utm && !getUtm()) localStorage.setItem('iv_utm', JSON.stringify(d.utm));
     ckUpdateTotal();
   } catch (e) { /* link vencido ou inválido: segue com o formulário vazio */ }
@@ -1549,6 +1616,8 @@ async function prefillLead(r) {
   else if (/^https?:\/\//.test(v)) href = v;
   else if (digits.length >= 10 && digits.length <= 13) href = 'https://wa.me/' + (digits.length <= 11 ? '55' + digits : digits);
   el.innerHTML = 'Dúvidas? Fale com a gente: ' + (href ? '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(v) + '</a>' : esc(v));
+  const foot = $('#foot-sup'); if (foot && href) { foot.href = href; foot.target = '_blank'; foot.rel = 'noopener'; }
+  document.querySelectorAll('.sup-link').forEach(a => { a.textContent = v; if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; } });
 })();
 $('#gen').onclick = () => ckSubmit($('#gen'), 'Gerando Pix…', async body => {
   const res = await api('/api/mercadopago?action=create-pix', { method: 'POST', body: JSON.stringify(body) });
@@ -1571,40 +1640,6 @@ $('#pix-copy').onclick = async () => {
   setTimeout(() => { $('#pix-copy').textContent = 'Copiar código Pix'; }, 2500);
 };
 $('#pix-back').onclick = () => { stopPolling(); saveCk(null); $('#ck-note').hidden = true; ckStep('ck-form'); };
-
-// ===== Versia avulsa para quem já é aluno =====
-let addonPoll = null;
-$('#ai-addon-btn').onclick = async () => {
-  const botao = $('#ai-addon-btn');
-  botao.disabled = true; botao.textContent = 'Gerando Pix…';
-  try {
-    const res = await api('/api/mercadopago?action=create-pix', { method: 'POST', body: JSON.stringify(Object.assign({ addon: true }, trackingPayload())) });
-    $('#addon-pix').hidden = false;
-    $('#addon-code').value = res.qrCode || '';
-    if (res.qrBase64) $('#addon-qr').src = 'data:image/png;base64,' + res.qrBase64;
-    botao.hidden = true;
-    clearInterval(addonPoll);
-    addonPoll = setInterval(async () => {
-      try {
-        const st = await api('/api/mercadopago?action=status&paymentId=' + encodeURIComponent(res.paymentId));
-        if (st.status === 'approved') {
-          clearInterval(addonPoll);
-          trackPurchase(res.paymentId, res.amount);
-          await hydrateSession();
-          grid();
-          toast('Versia liberada!');
-        }
-      } catch (e) { /* tenta de novo */ }
-    }, 4000);
-  } catch (e) {
-    toast(e.message);
-    botao.disabled = false; botao.textContent = 'Adicionar Versia por R$ 14,90';
-  }
-};
-$('#addon-copy').onclick = async () => {
-  try { await navigator.clipboard.writeText($('#addon-code').value); } catch (e) { $('#addon-code').select(); document.execCommand('copy'); }
-  toast('Código Pix copiado.');
-};
 
 // ===== Acesso por link e senha opcional =====
 async function handleMagic(t) {
@@ -1680,7 +1715,7 @@ function sair() {
   const logIa = $('#ail-log');
   if (logIa) logIa.innerHTML = '<div class="ai-msg ia">Pergunte sobre nicho, bio, preço, prospecção, contrato ou conteúdo. A Versia usa o contexto da tela e o seu perfil.</div>';
   const footIa = $('#ail-foot');
-  if (footIa) footIa.textContent = 'Enter envia · Shift+Enter quebra linha · até 6 perguntas por minuto e 80 por dia.';
+  if (footIa) footIa.textContent = 'Enter envia · Shift+Enter quebra linha · até 30 perguntas por dia.';
   syncHeader();
   if (location.hash !== '#home') location.hash = 'home';
   else route();
@@ -1712,7 +1747,62 @@ $('#adm-load').onclick = async () => {
 
 document.documentElement.classList.add('js');
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const sl=$('#sl'),fmt=()=>{const s=+sl.value,r=90+s/1000*18,st=r*.4;$('#slv').textContent=s.toLocaleString('pt-BR');$('#d1').textContent=brl(r);$('#d2').textContent=brl(st);$('#d3').textContent=brl(r+st*.9)};sl.oninput=fmt;fmt();
+// ===== Calculadora grátis da landing =====
+// Eventos personalizados do Pixel, no máximo 1 vez por sessão. Não mexem nos eventos padrão.
+const EV_ENVIADOS = new Set();
+function umaVezPorSessao(k) {
+  if (EV_ENVIADOS.has(k)) return false;
+  EV_ENVIADOS.add(k);
+  try { if (sessionStorage.getItem(k)) return false; sessionStorage.setItem(k, '1'); } catch (e) { /* sem storage: vale a memória */ }
+  return true;
+}
+function pxCustom(nome, params) {
+  if (typeof fbq !== 'function' || !umaVezPorSessao('iv_ev_' + nome)) return;
+  try { params ? fbq('trackCustom', nome, params) : fbq('trackCustom', nome); } catch (e) { /* ignora */ }
+}
+const numBR = v => { const t = String(v || '').trim().replace(/\s/g, ''); if (!t) return NaN; return Number(/,/.test(t) ? t.replace(/\./g, '').replace(',', '.') : t); };
+const intBR = v => { const d = String(v || '').replace(/\D/g, ''); return d ? Number(d) : NaN; };
+function mostrarCalc(r, rolar) {
+  $('#lc-piso').textContent = brl(r.piso);
+  $('#lc-ideal').textContent = brl(r.ideal);
+  $('#lc-msg').textContent = r.piso < 50
+    ? 'Seu perfil está começando. O Mapa mostra como montar o mídia kit e subir esse valor.'
+    : `Abaixo de ${brl(r.piso)} você está pagando pra trabalhar.`;
+  $('#lc-line1').textContent = precoLinha1(r);
+  $('#lc-res').hidden = false;
+  $('#lp-sticky').hidden = false;
+  document.body.classList.add('lc-ok');
+  if (rolar) setTimeout(() => $('#lc-res').scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+$('#lc-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const s = intBR($('#lc-s').value), g = numBR($('#lc-g').value);
+  const h = numBR($('#lc-h').value || '3'), vh = numBR($('#lc-vh').value || '30');
+  const erro = !(s >= 1) ? 'Coloque quantos seguidores você tem.'
+    : !(g > 0 && g <= 100) ? 'Coloque seu engajamento médio em %, por exemplo 4.'
+    : !(h > 0 && h <= 100) ? 'Coloque quantas horas você leva para produzir um Reels.'
+    : !(vh > 0 && vh <= 100000) ? 'Coloque quanto vale a sua hora, em reais.' : '';
+  $('#lc-err').textContent = erro;
+  if (erro) return;
+  document.activeElement && document.activeElement.blur && document.activeElement.blur();
+  const r = calcPreco({ s, g, h, vh, c: T.price.f[4][2], e: T.price.f[5][2] });
+  salvarCalc({ s, g, h, vh, piso: r.piso, ideal: r.ideal, t: Date.now() });
+  mostrarCalc(r, true);
+  pxCustom('CalculouCache', { value: r.piso, currency: 'BRL' });
+});
+$('#lc-again').onclick = () => { $('#home-top').scrollIntoView({ behavior: 'smooth' }); setTimeout(() => $('#lc-s').focus(), 400); };
+(function restaurarCalc() {
+  const c = lerCalc();
+  if (!c) return;
+  $('#lc-s').value = c.s; $('#lc-g').value = String(c.g).replace('.', ','); $('#lc-h').value = String(c.h).replace('.', ','); $('#lc-vh').value = String(c.vh).replace('.', ',');
+  mostrarCalc(calcPreco({ s: c.s, g: c.g, h: c.h, vh: c.vh, c: T.price.f[4][2], e: T.price.f[5][2] }), false);
+})();
+if ('IntersectionObserver' in window) {
+  const obs = new IntersectionObserver(ents => ents.forEach(en => {
+    if (en.isIntersecting && !$('#lc-res').hidden) { pxCustom('ViuBloqueado'); obs.disconnect(); }
+  }), { threshold: 0.35 });
+  obs.observe($('#lc-locked'));
+}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
 addEventListener('scroll',()=>{$('#prog').style.transform=`scaleX(${scrollY/((document.documentElement.scrollHeight-innerHeight)||1)})`},{passive:true});
 $('#hb').onclick=()=>{const o=document.body.classList.toggle('open');$('#hb').setAttribute('aria-expanded',o)};

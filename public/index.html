@@ -319,7 +319,8 @@ body.home-view{background:var(--bg)}
 .lp-list b{display:block;font:800 1.1rem 'Archivo',sans-serif;font-stretch:112%;margin-bottom:2px}.lp-list b::first-letter{color:var(--pink)}
 .lp-list span{color:var(--mut);font-size:.94rem}
 .lp-offer-one{grid-template-columns:1fr;max-width:620px}
-.lp-incl{font-weight:800;color:var(--berry)!important}
+.pv-de{display:block;margin:0 0 4px;font:800 1.25rem 'Archivo',sans-serif;color:var(--mut);text-decoration-thickness:2px}
+.ck-tot{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;line-height:1.1}.ck-de{font-weight:700;font-size:.85rem;color:var(--mut)}
 .lp-final{text-align:center;max-width:560px;margin-left:auto;margin-right:auto}.lp-final h2{margin-bottom:16px}
 .lp-sticky{display:none}
 @media(max-width:860px){.lp-shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 14px;margin:0 -4px}.lp-shots figure{scroll-snap-align:start}}
@@ -421,9 +422,9 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <section class="s" id="versia">
 <div class="lp-versia lp-versia-one">
 <div>
-<span class="lp-kick">Incluída no Mapa</span>
+<span class="lp-kick">Assistente de IA</span>
 <h2>Versia, a assistente de IA que conhece o seu perfil</h2>
-<p>Ela usa os dados do seu perfil e a ferramenta aberta para montar mídia kit, propostas e respostas pra marca. Vem junto com o Mapa, sem custo extra.</p>
+<p>Ela usa os dados do seu perfil e a ferramenta aberta para montar mídia kit, propostas e respostas pra marca.</p>
 <a class="btn lime" href="#checkout">Quero o Mapa com a Versia</a>
 </div>
 </div>
@@ -442,9 +443,9 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <div class="lp-offer lp-offer-one">
 <div class="lp-offer-l">
 <span class="lp-tag">Mapa do Criador + Versia, assistente de IA</span>
+<s class="pv-de" aria-label="Preço anterior">R$ 39,80</s>
 <div class="pv">R$ 24,90</div>
 <p>Pagamento único, sem mensalidade. Pix ou cartão pelo Mercado Pago.</p>
-<p class="lp-incl">Versia incluída (antes vendida à parte por R$ 14,90)</p>
 <a class="btn lime" href="#checkout">Quero o Mapa por R$ 24,90</a>
 <div class="lp-seal"><b>Garantia de 7 dias</b><span>Não gostou? Peça o reembolso em até 7 dias após a compra e devolvemos 100% do valor.</span></div>
 </div>
@@ -467,7 +468,7 @@ body.checkout-view #header-public nav,body.checkout-view #nav-auth{display:none}
 <div class="view" id="v-checkout">
 <div class="ck">
 <aside class="ck-sum" aria-label="Seu pedido">
-<p class="ck-sum-row"><span>Mapa do Criador + Versia <small>(assistente de IA)</small></span><b id="tot">R$ 24,90</b></p>
+<p class="ck-sum-row"><span>Mapa do Criador + Versia <small>(assistente de IA)</small></span><span class="ck-tot"><s class="ck-de">R$ 39,80</s> <b id="tot">R$ 24,90</b></span></p>
 <p class="ck-sum-meta">Pagamento único · <b>Garantia de 7 dias</b></p>
 </aside>
 <div class="ck-box">
